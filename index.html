@@ -1,344 +1,420 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Magna Carta Tattoo - Estúdio de tatuagem e piercing em Lisboa. Transforma a tua história numa obra de arte.">
-    <meta name="keywords" content="tatuagem, tattoo, piercing, Lisboa, Parque das Nações, arte corporal">
-    <title>Magna Carta Tattoo | Estúdio de Tatuagem Lisboa</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magna Carta Tattoo — Lisboa | Parque das Nações</title>
+  <meta name="description" content="Estúdio de tatuagem de alta fidelidade artística no Parque das Nações, Lisboa. Cinco residentes especializados e convidados internacionais em micro-realismo, fine line cirúrgico e blackwork.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚔️</text></svg>">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo">MAGNA CARTA</a>
-            <button class="nav-toggle" id="navToggle">
-                <i class="fas fa-bars"></i>
+
+  <!-- ========================================== -->
+  <!-- CONFIDENTIAL PREVIEW GATE (Password Protected) -->
+  <!-- ========================================== -->
+  <div id="preview-gate-modal" class="preview-gate-backdrop" style="display: none;">
+    <div class="preview-gate-box">
+      <img src="assets/images/logo_light_text.png" alt="Magna Carta Tattoo" class="gate-logo-img">
+      <div class="gate-badge" data-i18n="gate.badge">ACESSO RESTRITO</div>
+      <h2 class="gate-title" data-i18n="gate.title">Magna Carta Tattoo</h2>
+      <p class="gate-subtitle" data-i18n="gate.subtitle">Área de Pré-Visualização Privada para Validação de Projeto</p>
+      
+      <form id="preview-gate-form" class="gate-form">
+        <input type="password" id="preview-gate-password" class="gate-input" data-i18n="gate.pass_placeholder" placeholder="Introduza a password..." autofocus required>
+        <p id="preview-gate-error" class="gate-error" data-i18n="gate.error_msg">Password incorreta. Tente novamente.</p>
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;" data-i18n="gate.btn_enter">Entrar no Estúdio</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- TOP EDITORIAL HEADER & NAVIGATION          -->
+  <!-- ========================================== -->
+  <header class="header-editorial">
+    <div class="container">
+      <div class="nav-wrapper">
+        
+        <!-- Brand Identity -->
+        <a href="index.html" class="brand-block">
+          <div class="brand-logo-wrap"><img src="assets/images/logo_light_text.png" alt="Magna Carta Tattoo" class="brand-logo-img logo-for-dark"><img src="assets/images/logo_dark_text.png" alt="Magna Carta Tattoo" class="brand-logo-img logo-for-light"></div>
+          <div class="brand-text">
+            <h2>Magna Carta</h2>
+            <span>Tattoo • Lisboa</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <ul class="nav-links">
+          <li><a href="#inicio" class="nav-link active" data-i18n="nav.home">Início</a></li>
+          <li><a href="#destaques" class="nav-link" data-i18n="nav.guest_artists">Guest Artists</a></li>
+          <li><a href="#artistas" class="nav-link" data-i18n="nav.artists">Artistas Residentes</a></li>
+          <li><a href="#protocolo" class="nav-link" data-i18n="nav.protocol">O Protocolo</a></li>
+          <li><a href="#contacto" class="nav-link" data-i18n="nav.contact">Contactos</a></li>
+        </ul>
+
+        <!-- Right Controls: Language Dropdown, Dark/Light Mode, CTA -->
+        <div class="nav-actions">
+          
+          <!-- Compact Language Selector -->
+          <div class="lang-dropdown-container">
+            <button id="lang-trigger-btn" class="lang-trigger-btn" type="button" aria-label="Selecionar Idioma">
+              <span id="current-lang-code">PT</span>
+              <span class="material-symbols-outlined" style="font-size: 14px;">expand_more</span>
             </button>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="#home" class="nav-link active">Início</a></li>
-                <li><a href="#about" class="nav-link">Sobre</a></li>
-                <li><a href="artists.html" class="nav-link">Artistas</a></li>
-                <li><a href="#gallery" class="nav-link">Galeria</a></li>
-                <li><a href="contact.html" class="nav-link">Contacto</a></li>
-            </ul>
-        </div>
-    </nav>
+            <div id="lang-menu-dropdown" class="lang-menu-dropdown">
+              <button class="lang-option-btn active" data-lang="pt">PT</button>
+              <button class="lang-option-btn" data-lang="es">ES</button>
+              <button class="lang-option-btn" data-lang="fr">FR</button>
+              <button class="lang-option-btn" data-lang="en">UK</button>
+            </div>
+          </div>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <div class="hero-logo float-animation">
-                <h1 class="hero-title">MAGNA CARTA</h1>
-                <p class="hero-subtitle">TATTOO</p>
-            </div>
-            <p class="hero-tagline text-accent">Transforma a tua história numa obra de arte ✨</p>
-            <div class="hero-buttons">
-                <a href="artists.html" class="btn btn-primary">Ver Artistas</a>
-                <a href="contact.html" class="btn btn-outline">Marcar Consulta</a>
-            </div>
-            <div class="hero-scroll">
-                <i class="fas fa-chevron-down"></i>
-            </div>
-        </div>
-    </section>
+          <!-- Minimalist Sun/Moon Theme Toggle -->
+          <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" aria-label="Alternar Modo Claro / Escuro">
+            <span id="theme-toggle-icon" class="material-symbols-outlined">light_mode</span>
+          </button>
 
-    <!-- About Section -->
-    <section id="about" class="section section-dark">
-        <div class="container">
-            <div class="about-grid">
-                <div class="about-content">
-                    <h2 class="section-title">
-                        <span class="text-gradient">Sobre Nós</span>
-                    </h2>
-                    <p class="about-text">
-                        Bem-vindo à <strong>Magna Carta Tattoo</strong>, o teu estúdio de tatuagem e piercing no coração do Parque das Nações, Lisboa.
-                    </p>
-                    <p class="about-text">
-                        Somos uma equipa de 5 artistas talentosos, cada um com o seu estilo único e paixão pela arte corporal. 
-                        Transformamos as tuas ideias em obras de arte permanentes, com profissionalismo, higiene impecável e atenção aos detalhes.
-                    </p>
-                    <p class="about-text">
-                        Quer estejas à procura da tua primeira tatuagem ou a adicionar à tua coleção, estamos aqui para criar algo verdadeiramente especial contigo.
-                    </p>
-                    <div class="about-features">
-                        <div class="feature-item">
-                            <i class="fas fa-award"></i>
-                            <h4>Artistas Experientes</h4>
-                            <p>5 tatuadores profissionais com estilos únicos</p>
-                        </div>
-                        <div class="feature-item">
-                            <i class="fas fa-shield-alt"></i>
-                            <h4>Higiene & Segurança</h4>
-                            <p>Normas rigorosas de esterilização</p>
-                        </div>
-                        <div class="feature-item">
-                            <i class="fas fa-palette"></i>
-                            <h4>Arte Personalizada</h4>
-                            <p>Cada tatuagem é uma peça única</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-image">
-                    <div class="image-frame">
-                        <div class="placeholder-image">
-                            <i class="fas fa-image"></i>
-                            <p>Foto do Estúdio</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+          <!-- Request Quote CTA -->
+          <a href="#orcamento" class="btn-primary" style="display: none;" data-desktop-cta data-i18n="nav.get_quote">Pedir Orçamento</a>
 
-    <!-- Artists Preview Section -->
-    <section id="artists-preview" class="section section-darker">
-        <div class="container">
-            <h2 class="section-title text-center">
-                <span class="text-gradient">Os Nossos Artistas</span>
-            </h2>
-            <p class="section-subtitle text-center">
-                Conhece a equipa de tatuadores que vai dar vida às tuas ideias
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-toggle" class="mobile-menu-btn" type="button" aria-label="Menu">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-drawer" class="mobile-drawer">
+    <a href="#inicio" class="nav-link" data-i18n="nav.home">Início</a>
+    <a href="#destaques" class="nav-link" data-i18n="nav.guest_artists">Guest Artists</a>
+    <a href="#artistas" class="nav-link" data-i18n="nav.artists">Artistas Residentes</a>
+    <a href="#protocolo" class="nav-link" data-i18n="nav.protocol">O Protocolo</a>
+    <a href="#contacto" class="nav-link" data-i18n="nav.contact">Contactos</a>
+    <a href="#orcamento" class="btn-primary" style="margin-top: 1rem; text-align: center; justify-content: center;" data-i18n="nav.get_quote">Pedir Orçamento</a>
+  </div>
+
+  <main>
+    <!-- ========================================== -->
+    <!-- 1. HERO SECTION                            -->
+    <!-- ========================================== -->
+    <section id="inicio" class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          
+          <div>
+            <div class="hero-meta-badge">
+              <span class="badge-dot"></span>
+              <span class="label-caps" data-i18n="hero.tag">MAGNA CARTA TATTOO • LISBOA</span>
+              <span style="color: var(--border-strong);">|</span>
+              <span class="label-caps" style="color: var(--text-muted);" data-i18n="hero.location">Parque das Nações</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span data-i18n="hero.title_line1">Precisão Anatómica.</span><br>
+              <span class="italic-accent" data-i18n="hero.title_line2">Arte na Pele.</span>
+            </h1>
+
+            <p class="hero-lead" data-i18n="hero.description">
+              Estúdio de alta fidelidade artística no Passeio dos Cruzados, Parque das Nações. Cinco mestres residentes e convidados internacionais de renome dedicados ao micro-realismo, fine line cirúrgico, blackwork e peças neoclássicas.
             </p>
-            
-            <div class="artists-grid grid grid-3">
-                <!-- Artist 1 -->
-                <div class="artist-card card">
-                    <div class="artist-image">
-                        <div class="placeholder-image">
-                            <i class="fas fa-user"></i>
-                        </div>
-                    </div>
-                    <div class="artist-info">
-                        <h3 class="artist-name">Artista 1</h3>
-                        <p class="artist-specialty">Especialidade: Realismo</p>
-                        <a href="artists.html#artist1" class="btn btn-outline btn-sm">Ver Portfolio</a>
-                    </div>
-                </div>
 
-                <!-- Artist 2 -->
-                <div class="artist-card card">
-                    <div class="artist-image">
-                        <div class="placeholder-image">
-                            <i class="fas fa-user"></i>
-                        </div>
-                    </div>
-                    <div class="artist-info">
-                        <h3 class="artist-name">Artista 2</h3>
-                        <p class="artist-specialty">Especialidade: Tradicional</p>
-                        <a href="artists.html#artist2" class="btn btn-outline btn-sm">Ver Portfolio</a>
-                    </div>
-                </div>
-
-                <!-- Artist 3 -->
-                <div class="artist-card card">
-                    <div class="artist-image">
-                        <div class="placeholder-image">
-                            <i class="fas fa-user"></i>
-                        </div>
-                    </div>
-                    <div class="artist-info">
-                        <h3 class="artist-name">Artista 3</h3>
-                        <p class="artist-specialty">Especialidade: Geométrico</p>
-                        <a href="artists.html#artist3" class="btn btn-outline btn-sm">Ver Portfolio</a>
-                    </div>
-                </div>
-
-                <!-- Artist 4 -->
-                <div class="artist-card card">
-                    <div class="artist-image">
-                        <div class="placeholder-image">
-                            <i class="fas fa-user"></i>
-                        </div>
-                    </div>
-                    <div class="artist-info">
-                        <h3 class="artist-name">Artista 4</h3>
-                        <p class="artist-specialty">Especialidade: Oriental</p>
-                        <a href="artists.html#artist4" class="btn btn-outline btn-sm">Ver Portfolio</a>
-                    </div>
-                </div>
-
-                <!-- Artist 5 -->
-                <div class="artist-card card">
-                    <div class="artist-image">
-                        <div class="placeholder-image">
-                            <i class="fas fa-user"></i>
-                        </div>
-                    </div>
-                    <div class="artist-info">
-                        <h3 class="artist-name">Artista 5</h3>
-                        <p class="artist-specialty">Especialidade: Blackwork</p>
-                        <a href="artists.html#artist5" class="btn btn-outline btn-sm">Ver Portfolio</a>
-                    </div>
-                </div>
+            <div class="hero-ctas">
+              <a href="#orcamento" class="btn-primary" data-i18n="hero.cta_quote">Pedir Orçamento</a>
+              <a href="#artistas" class="btn-outline" data-i18n="hero.cta_artists">Conhecer Artistas</a>
             </div>
 
-            <div class="text-center mt-3">
-                <a href="artists.html" class="btn btn-primary">Ver Todos os Artistas</a>
+            <div class="hero-trust-strip">
+              <div class="trust-item">
+                <span class="material-symbols-outlined">health_and_safety</span>
+                <span data-i18n="hero.seal_hygiene">Esterilização & EU Reach</span>
+              </div>
+              <div class="trust-item">
+                <span class="material-symbols-outlined">verified</span>
+                <span data-i18n="hero.seal_artists">5 Residentes Mestres</span>
+              </div>
+              <div class="trust-item">
+                <span class="material-symbols-outlined">draw</span>
+                <span data-i18n="hero.seal_custom">100% Criação à Medida</span>
+              </div>
             </div>
+          </div>
+
+          <!-- Hero Atmospheric Visual -->
+          <div class="hero-visual-frame">
+            <img src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=1000&q=80" alt="Magna Carta Tattoo Lisboa" loading="eager">
+            <div style="position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem; background: rgba(17, 17, 18, 0.88); backdrop-filter: blur(10px); padding: 1rem; border: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <span class="label-caps" style="color: var(--accent-gold); display: block;">PASSEIO DOS CRUZADOS, 8C</span>
+                <span style="font-size: 0.75rem; color: var(--text-secondary);">Parque das Nações • Lisboa</span>
+              </div>
+              <span class="label-caps" style="color: var(--text-muted);">REG. #014/LX</span>
+            </div>
+          </div>
+
         </div>
+      </div>
     </section>
 
-    <!-- Gallery Highlight Section -->
-    <section id="gallery" class="section section-dark">
-        <div class="container">
-            <h2 class="section-title text-center">
-                <span class="text-gradient">Galeria de Trabalhos</span>
-            </h2>
-            <p class="section-subtitle text-center">
-                Alguns dos nossos trabalhos mais recentes
-            </p>
-            
-            <div class="gallery-grid grid grid-4">
-                <div class="gallery-item">
-                    <div class="placeholder-image">
-                        <i class="fas fa-image"></i>
-                        <p>Trabalho 1</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <div class="placeholder-image">
-                        <i class="fas fa-image"></i>
-                        <p>Trabalho 2</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <div class="placeholder-image">
-                        <i class="fas fa-image"></i>
-                        <p>Trabalho 3</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <div class="placeholder-image">
-                        <i class="fas fa-image"></i>
-                        <p>Trabalho 4</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <div class="placeholder-image">
-                        <i class="fas fa-image"></i>
-                        <p>Trabalho 5</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <div class="placeholder-image">
-                        <i class="fas fa-image"></i>
-                        <p>Trabalho 6</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <div class="placeholder-image">
-                        <i class="fas fa-image"></i>
-                        <p>Trabalho 7</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <div class="placeholder-image">
-                        <i class="fas fa-image"></i>
-                        <p>Trabalho 8</p>
-                    </div>
-                </div>
-            </div>
+    <!-- ========================================== -->
+    <!-- 2. HIGHLIGHTS & AGENDA (Guests / Events)   -->
+    <!-- ========================================== -->
+    <section id="destaques" class="section-editorial">
+      <div class="container">
+        
+        <div class="section-head">
+          <div>
+            <span class="label-caps section-tag" data-i18n="highlights.section_tag">DESTAQUES & AGENDA</span>
+            <h2 class="section-title" data-i18n="highlights.title">Guest Artists & Convenções</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="highlights.subtitle">
+            Residências temporárias de artistas internacionais e presenças em eventos de alta relevância.
+          </p>
         </div>
+
+        <!-- Rendered dynamically from data/highlights.json -->
+        <div id="highlights-container"></div>
+
+      </div>
     </section>
 
-    <!-- Location Section -->
-    <section id="location" class="section section-darker">
-        <div class="container">
-            <h2 class="section-title text-center">
-                <span class="text-gradient">Visita-nos</span>
-            </h2>
-            
-            <div class="location-grid">
-                <div class="location-info">
-                    <div class="info-card card-glass">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <h3>Localização</h3>
-                        <p>Passeio dos Cruzados, loja 8C</p>
-                        <p>Parque das Nações</p>
-                        <p>1990-070 Lisboa, Portugal</p>
-                    </div>
-                    
-                    <div class="info-card card-glass">
-                        <i class="fas fa-clock"></i>
-                        <h3>Horário</h3>
-                        <p><strong>Terça a Sábado</strong></p>
-                        <p>10:00 - 18:00</p>
-                        <p class="text-accent">Domingo e Segunda: Fechado</p>
-                    </div>
-                    
-                    <div class="info-card card-glass">
-                        <i class="fas fa-phone"></i>
-                        <h3>Contacto</h3>
-                        <p>Telefone: +351 XXX XXX XXX</p>
-                        <p>Email: info@magnacartatattoo.pt</p>
-                        <div class="social-links">
-                            <a href="https://www.instagram.com/magnacartatattoo/" target="_blank" class="social-link">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://www.facebook.com/profile.php?id=100094173229953" target="_blank" class="social-link">
-                                <i class="fab fa-facebook"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="location-map">
-                    <div class="map-placeholder">
-                        <i class="fas fa-map"></i>
-                        <p>Mapa do Google Maps</p>
-                        <p class="text-accent">Será adicionado na próxima atualização</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="text-center mt-3">
-                <a href="contact.html" class="btn btn-gold">Marcar Consulta</a>
-            </div>
+    <!-- ========================================== -->
+    <!-- 3. THE PROTOCOL (Studio Method & Rigor)    -->
+    <!-- ========================================== -->
+    <section id="protocolo" class="section-editorial" style="background: var(--bg-elevated);">
+      <div class="container">
+        
+        <div class="section-head">
+          <div>
+            <span class="label-caps section-tag" data-i18n="protocol.section_tag">MÉTODO & RIGOR TÉCNICO</span>
+            <h2 class="section-title" data-i18n="protocol.title">O Protocolo Magna Carta Tattoo</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="protocol.subtitle">
+            Da triagem anatómica à cura final: elevamos a tatuagem aos mais altos padrões de segurança e arte médica contemporânea.
+          </p>
         </div>
+
+        <div class="protocol-grid">
+          
+          <div class="protocol-card">
+            <div>
+              <div class="protocol-step-num">01</div>
+              <h3 data-i18n="protocol.step1_title">Triagem & Estudo Anatómico</h3>
+              <p data-i18n="protocol.step1_desc">Análise da curvatura muscular, dinâmica de movimento e tom cutâneo para assegurar que o desenho envelhece com harmonia estrutural.</p>
+            </div>
+            <span class="label-caps" style="margin-top: 1.5rem; color: var(--text-muted);">FASE PREPARATÓRIA</span>
+          </div>
+
+          <div class="protocol-card">
+            <div>
+              <div class="protocol-step-num">02</div>
+              <h3 data-i18n="protocol.step2_title">Desenho Exclusivo & Revelação</h3>
+              <p data-i18n="protocol.step2_desc">Cada projeto é autoral. O cliente aprova as proporções exatas diretamente sobre o corpo com stencil milimétrico de alta definição.</p>
+            </div>
+            <span class="label-caps" style="margin-top: 1.5rem; color: var(--text-muted);">AUTORIA PERSONALIZADA</span>
+          </div>
+
+          <div class="protocol-card">
+            <div>
+              <div class="protocol-step-num">03</div>
+              <h3 data-i18n="protocol.step3_title">Execução & Biosegurança</h3>
+              <p data-i18n="protocol.step3_desc">Agulhas descartáveis micro-calibradas, barreira de proteção de grau médico e pigmentos estéreis 100% em conformidade com as normas EU Reach.</p>
+            </div>
+            <span class="label-caps" style="margin-top: 1.5rem; color: var(--text-muted);">GRAU HOSPITALAR</span>
+          </div>
+
+          <div class="protocol-card">
+            <div>
+              <div class="protocol-step-num">04</div>
+              <h3 data-i18n="protocol.step4_title">Kit de Cura & Auditoria</h3>
+              <p data-i18n="protocol.step4_desc">Acompanhamento do processo regenerativo com filme dérmico de segunda pele e consulta de revisão pós-cicatrização sem custos adicionais.</p>
+            </div>
+            <span class="label-caps" style="margin-top: 1.5rem; color: var(--text-muted);">PÓS-PROCEDIMENTO</span>
+          </div>
+
+        </div>
+
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <h3 class="footer-logo">MAGNA CARTA TATTOO</h3>
-                    <p class="text-accent">Transforma a tua história numa obra de arte ✨</p>
-                </div>
-                
-                <div class="footer-links">
-                    <h4>Links Rápidos</h4>
-                    <ul>
-                        <li><a href="#home">Início</a></li>
-                        <li><a href="#about">Sobre</a></li>
-                        <li><a href="artists.html">Artistas</a></li>
-                        <li><a href="contact.html">Contacto</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-social">
-                    <h4>Redes Sociais</h4>
-                    <div class="social-links">
-                        <a href="https://www.instagram.com/magnacartatattoo/" target="_blank" class="social-link">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                        <a href="https://www.facebook.com/profile.php?id=100094173229953" target="_blank" class="social-link">
-                            <i class="fab fa-facebook"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="footer-bottom">
-                <p>&copy; 2024 Magna Carta Tattoo. Todos os direitos reservados.</p>
-            </div>
+    <!-- ========================================== -->
+    <!-- 4. RESIDENT ARTISTS SECTION               -->
+    <!-- ========================================== -->
+    <section id="artistas" class="section-editorial">
+      <div class="container">
+        
+        <div class="section-head">
+          <div>
+            <span class="label-caps section-tag" data-i18n="residents.section_tag">A EQUIPA TITULAR</span>
+            <h2 class="section-title" data-i18n="residents.title">Artistas Residentes</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="residents.subtitle">
+            Cinco mestres com linguagens visuais distintas e rigor técnico partilhado.
+          </p>
         </div>
-    </footer>
 
-    <script src="script.js"></script>
+        <!-- Rendered dynamically from data/artists.json (Suarez, Cat, Patrícia, Marta, Ferraz) -->
+        <div id="artists-grid-container" class="artists-grid"></div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 5. CONSULTATION & QUOTE FORM               -->
+    <!-- ========================================== -->
+    <section id="orcamento" class="quote-section">
+      <div class="container">
+        
+        <div class="section-head">
+          <div>
+            <span class="label-caps section-tag" data-i18n="quote_form.section_tag">CONSULTA PRÉVIA</span>
+            <h2 class="section-title" data-i18n="quote_form.title">Solicitar Orçamento & Agendamento</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="quote_form.subtitle">
+            Descreve a tua ideia. A equipa Magna Carta Tattoo responderá com estimativa de sessão e disponibilidade.
+          </p>
+        </div>
+
+        <form id="quote-form" class="form-grid">
+          
+          <div class="form-group">
+            <label class="form-label" data-i18n="quote_form.name_label">Nome Completo</label>
+            <input type="text" class="form-control" data-i18n="quote_form.name_placeholder" placeholder="O teu nome" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="quote_form.email_label">Email de Contacto</label>
+            <input type="email" class="form-control" data-i18n="quote_form.email_placeholder" placeholder="o.teu.email@exemplo.com" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="quote_form.phone_label">Telemóvel / WhatsApp</label>
+            <input type="tel" class="form-control" data-i18n="quote_form.phone_placeholder" placeholder="+351 912 345 678" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="quote_form.artist_label">Artista Preferencial</label>
+            <select id="quote-artist-select" class="form-control">
+              <option value="" data-i18n="quote_form.any_artist">Sem preferência / Recomendação do estúdio</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label class="form-label" data-i18n="quote_form.body_location_label">Local do Corpo & Tamanho Aprox. (cm)</label>
+            <input type="text" class="form-control" data-i18n="quote_form.body_location_placeholder" placeholder="Ex: Antebraço exterior, aprox. 15cm" required>
+          </div>
+
+          <div class="form-group full-width">
+            <label class="form-label" data-i18n="quote_form.description_label">Descrição do Projeto & Ideia</label>
+            <textarea class="form-control" data-i18n="quote_form.description_placeholder" placeholder="Explica a ideia, estilo pretendido, referências ou elementos essenciais..." required></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <div id="form-success-alert" style="display: none; padding: 1rem 1.5rem; background: rgba(210, 196, 183, 0.15); border: 1px solid var(--accent-gold); margin-bottom: 1.5rem; color: var(--text-primary); font-size: 0.9rem;" data-i18n="quote_form.success_msg">
+              O teu pedido foi recebido com sucesso. Entraremos em contacto em menos de 24 horas úteis.
+            </div>
+            <button type="submit" class="btn-primary" style="padding: 1.1rem 2.5rem;" data-i18n="quote_form.submit_btn">
+              Enviar Pedido de Orçamento
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- ARTIST DOSSIER MONOGRAPH MODAL             -->
+  <!-- ========================================== -->
+  <div id="artist-modal" style="display: none; position: fixed; inset: 0; background: rgba(17, 17, 18, 0.92); backdrop-filter: blur(14px); z-index: 200; align-items: center; justify-content: center; padding: 2rem;">
+    <div style="position: relative; max-width: 1080px; width: 100%; max-height: 90vh; overflow-y: auto;">
+      <button onclick="closeArtistModal()" style="position: absolute; top: 1rem; right: 1rem; background: var(--bg-container); border: 1px solid var(--border-subtle); color: var(--text-primary); width: 36px; height: 36px; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10;">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+      <div id="artist-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- FOOTER & STUDIO CONTACTS                   -->
+  <!-- ========================================== -->
+  <footer id="contacto" class="footer-editorial">
+    <div class="container">
+      
+      <div class="footer-grid">
+        
+        <!-- Brand Narrative Column -->
+        <div class="footer-col">
+          <div class="brand-block" style="margin-bottom: 1.5rem;">
+            <div class="brand-logo-wrap"><img src="assets/images/logo_light_text.png" alt="Magna Carta Tattoo" class="brand-logo-img logo-for-dark"><img src="assets/images/logo_dark_text.png" alt="Magna Carta Tattoo" class="brand-logo-img logo-for-light"></div>
+            <div class="brand-text">
+              <h2>Magna Carta</h2>
+              <span>Tattoo • Lisboa</span>
+            </div>
+          </div>
+          <p style="font-size: 0.9rem; line-height: 1.7; max-width: 420px;" data-i18n="footer.about_text">
+            Magna Carta Tattoo — Estúdio de tatuagem de autor localizado no prestigiado Passeio dos Cruzados, Parque das Nações, Lisboa. Precisão, arte e rigor hospitalar.
+          </p>
+          <div class="footer-social-links">
+            <a href="https://www.instagram.com/magnacartatattoo/" target="_blank" class="social-icon-btn" aria-label="Instagram">
+              <span class="material-symbols-outlined" style="font-size: 20px;">photo_camera</span>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=100094173229953" target="_blank" class="social-icon-btn" aria-label="Facebook">
+              <span class="material-symbols-outlined" style="font-size: 20px;">public</span>
+            </a>
+            <a href="https://wa.me/351912345678" target="_blank" class="social-icon-btn" aria-label="WhatsApp">
+              <span class="material-symbols-outlined" style="font-size: 20px;">chat</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Schedule Column -->
+        <div class="footer-col">
+          <h4 data-i18n="footer.schedule_title">Horário de Atelier</h4>
+          <p style="font-size: 0.88rem; margin-bottom: 0.5rem;" data-i18n="footer.schedule_week">Terça a Sábado: 10:00 — 18:00</p>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.5rem;" data-i18n="footer.schedule_closed">Domingo e Segunda: Fechado</p>
+          <span class="label-caps" style="color: var(--accent-gold);">ATENDIMENTO SOB CONSULTA</span>
+        </div>
+
+        <!-- Location Column -->
+        <div class="footer-col">
+          <h4 data-i18n="footer.location_title">Localização & Acessos</h4>
+          <p style="font-size: 0.88rem; color: var(--text-primary); margin-bottom: 0.3rem;" data-i18n="footer.address_line1">Passeio dos Cruzados, Loja 8C (ou n.º 11)</p>
+          <p style="font-size: 0.88rem; margin-bottom: 0.8rem;" data-i18n="footer.address_line2">Parque das Nações, 1990-070 Lisboa</p>
+          <p style="font-size: 0.82rem; color: var(--text-muted);" data-i18n="footer.address_access">A 5 min. da Estação do Oriente e Vasco da Gama</p>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom-bar">
+        <span>© 2026 Magna Carta Tattoo. <span data-i18n="footer.rights">Todos os direitos reservados.</span></span>
+        <span class="label-caps" style="color: var(--text-muted);">PARQUE DAS NAÇÕES • LISBOA • PT</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/theme.js"></script>
+  <script src="js/fallback-i18n.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/preview-auth.js"></script>
+  <script src="js/fallback-data.js"></script>
+  <script src="js/app.js"></script>
+
+  <style>
+    @media (min-width: 993px) {
+      [data-desktop-cta] {
+        display: inline-flex !important;
+      }
+    }
+  </style>
 </body>
 </html>
+
+

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "guest-vasco-silva",
+    "badge": "Guest Artist Convidado",
+    "title": "Vasco Silva em Residência Especial",
+    "dates": "15 a 28 de Novembro 2026",
+    "category": "Micro-Realismo Anatómico & Escultura Clássica",
+    "description": "Mestre internacional de micro-realismo e chiaroscuro greco-romano. Residência exclusiva de apenas 2 semanas na Magna Carta Tattoo Lisboa.",
+    "image": "https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=1200&q=80",
+    "slots_left": "3 Vagas Restantes",
+    "cta_text": "Candidatura a Vaga Privada",
+    "cta_link": "#orcamento?guest=vasco-silva",
+    "active": true
+  },
+  {
+    "id": "convencao-lisboa-2026",
+    "badge": "Presença em Convenção",
+    "title": "Magna Carta na Lisbon Tattoo Convention",
+    "dates": "Outubro 2026 • MEO Arena",
+    "category": "Competição de Grande Escala & Prémio Best of Day",
+    "description": "Toda a equipa residente estará presente na maior convenção do país com demonstrações ao vivo e agendamentos especiais de convenção.",
+    "image": "https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=1200&q=80",
+    "slots_left": "Consultas no Stand",
+    "cta_text": "Ver Detalhes do Stand",
+    "cta_link": "#orcamento?event=lisbon-convention",
+    "active": true
+  }
+]

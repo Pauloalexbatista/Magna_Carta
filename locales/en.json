@@ -1,0 +1,88 @@
+{
+  "nav": {
+    "home": "Home",
+    "artists": "Resident Artists",
+    "guest_artists": "Guest Artists",
+    "protocol": "The Protocol",
+    "contact": "Contact",
+    "get_quote": "Request Quote"
+  },
+  "hero": {
+    "tag": "MAGNA CARTA TATTOO • LISBON",
+    "location": "Parque das Nações",
+    "title_line1": "Anatomical Precision.",
+    "title_line2": "Fine Art on Skin.",
+    "description": "High-fidelity bespoke tattoo studio in Passeio dos Cruzados, Parque das Nações. Five resident masters and esteemed international guests specializing in micro-realism, surgical fine line, blackwork, and neoclassical art.",
+    "cta_quote": "Request Quote",
+    "cta_artists": "Meet the Artists",
+    "seal_hygiene": "Hospital-Grade Sterilization & EU Reach",
+    "seal_artists": "5 Specialized Residents",
+    "seal_custom": "100% Bespoke Custom Artwork"
+  },
+  "highlights": {
+    "section_tag": "HIGHLIGHTS & AGENDA",
+    "title": "Guest Artists & Conventions",
+    "subtitle": "Temporary residencies by renowned international artists and appearances at major events.",
+    "slots_available": "Available Spots"
+  },
+  "protocol": {
+    "section_tag": "METHOD & RIGOR",
+    "title": "The Magna Carta Tattoo Protocol",
+    "subtitle": "From anatomical assessment to final healing: elevating tattoo craft to contemporary safety and gallery standards.",
+    "step1_title": "01. Anatomical Triage & Study",
+    "step1_desc": "Analysis of muscular curvature, motion dynamics, and skin undertones to ensure artwork ages with structural harmony.",
+    "step2_title": "02. Bespoke Design & Reveal",
+    "step2_desc": "Each project is unique. The client approves exact proportions directly on the body using millimeter-accurate stencils.",
+    "step3_title": "03. Execution & Biosecurity",
+    "step3_desc": "Micro-calibrated single-use needles, medical-grade barriers, and 100% EU Reach certified sterile pigments.",
+    "step4_title": "04. Healing Kit & Audit",
+    "step4_desc": "Comprehensive follow-up with second-skin medical film and an optional post-healing revision session at no extra fee."
+  },
+  "residents": {
+    "section_tag": "THE RESIDENT COLLECTIVE",
+    "title": "Resident Artists",
+    "subtitle": "Five masters with distinctive visual voices and a shared dedication to precision.",
+    "view_profile": "View Profile & Portfolio",
+    "book_artist": "Book with this Artist",
+    "experience": "Experience"
+  },
+  "quote_form": {
+    "section_tag": "PRIOR CONSULTATION",
+    "title": "Request a Quote & Appointment",
+    "subtitle": "Tell us about your project. The Magna Carta Tattoo team will get back to you with timeline and pricing estimates.",
+    "name_label": "Full Name",
+    "name_placeholder": "Your full name",
+    "email_label": "Email Address",
+    "email_placeholder": "your.email@example.com",
+    "phone_label": "Phone / WhatsApp",
+    "phone_placeholder": "+351 912 345 678",
+    "artist_label": "Preferred Artist",
+    "artist_placeholder": "Select an artist (or any)",
+    "any_artist": "No preference / Studio recommendation",
+    "body_location_label": "Placement & Approx. Size (cm)",
+    "body_location_placeholder": "e.g. Outer forearm, approx. 15cm",
+    "description_label": "Project Concept & Details",
+    "description_placeholder": "Explain the idea, desired style, reference concepts or specific elements...",
+    "submit_btn": "Submit Quote Request",
+    "success_msg": "Your request has been received. We will get back to you within 24 business hours."
+  },
+  "footer": {
+    "about_text": "Magna Carta Tattoo — Bespoke tattoo studio located at Passeio dos Cruzados, Parque das Nações, Lisbon. Precision, artistry, and medical-grade standards.",
+    "schedule_title": "Opening Hours",
+    "schedule_week": "Tuesday to Saturday: 10:00 — 18:00",
+    "schedule_closed": "Sunday & Monday: Closed",
+    "location_title": "Location & Access",
+    "address_line1": "Passeio dos Cruzados, Store 8C (or #11)",
+    "address_line2": "Parque das Nações, 1990-070 Lisbon",
+    "address_access": "5 minutes from Oriente Station & Vasco da Gama Mall",
+    "rights": "All rights reserved."
+  },
+  "gate": {
+    "badge": "RESTRICTED ACCESS",
+    "title": "Magna Carta Tattoo",
+    "subtitle": "Private Preview Area for Project Validation",
+    "pass_placeholder": "Enter preview password...",
+    "btn_enter": "Enter Studio Preview",
+    "error_msg": "Incorrect password. Please verify and try again."
+  }
+}

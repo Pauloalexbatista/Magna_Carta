@@ -1,0 +1,88 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "artists": "Artistas Residentes",
+    "guest_artists": "Guest Artists",
+    "protocol": "El Protocolo",
+    "contact": "Contacto",
+    "get_quote": "Pedir Presupuesto"
+  },
+  "hero": {
+    "tag": "MAGNA CARTA TATTOO • LISBOA",
+    "location": "Parque das Nações",
+    "title_line1": "Precisión Anatómica.",
+    "title_line2": "Arte en la Piel.",
+    "description": "Estudio de alta fidelidad artística en Passeio dos Cruzados, Parque das Nações. Cinco maestros residentes e invitados internacionales dedicados al micro-realismo, fine line quirúrgico, blackwork y piezas neoclásicas.",
+    "cta_quote": "Pedir Presupuesto",
+    "cta_artists": "Conocer Artistas",
+    "seal_hygiene": "Esterilización Hospitalaria y EU Reach",
+    "seal_artists": "5 Residentes Especializados",
+    "seal_custom": "Diseños 100% Exclusivos a Medida"
+  },
+  "highlights": {
+    "section_tag": "DESTACADOS Y AGENDA",
+    "title": "Guest Artists y Convenciones",
+    "subtitle": "Residencias temporales de artistas internacionales y presencia en eventos de alto nivel.",
+    "slots_available": "Plazas Disponibles"
+  },
+  "protocol": {
+    "section_tag": "MÉTODO Y RIGOR TÉCNICO",
+    "title": "El Protocolo Magna Carta Tattoo",
+    "subtitle": "Del triaje anatómico a la cura final: elevamos el tatuaje a los más altos estándares de bioseguridad y arte.",
+    "step1_title": "01. Triaje y Estudio Anatómico",
+    "step1_desc": "Análisis muscular y de movimiento para garantizar que la pieza envejece con perfecta armonía.",
+    "step2_title": "02. Diseño a Medida y Revelación",
+    "step2_desc": "Cada proyecto es único y se aprueba directamente sobre la piel con plantilla milimétrica.",
+    "step3_title": "03. Ejecución y Bioseguridad",
+    "step3_desc": "Agujas estériles de un solo uso y tintas certificadas bajo normativa europea EU Reach.",
+    "step4_title": "04. Kit de Regeneración y Seguimiento",
+    "step4_desc": "Seguimiento con apósito dérmico y revisión post-cicatrización sin coste añadido."
+  },
+  "residents": {
+    "section_tag": "EL EQUIPO RESIDENTE",
+    "title": "Artistas Residentes",
+    "subtitle": "Cinco maestros con estilos distintivos y un rigor técnico compartido.",
+    "view_profile": "Ver Perfil y Portafolio",
+    "book_artist": "Reservar con este Artista",
+    "experience": "Experiencia"
+  },
+  "quote_form": {
+    "section_tag": "CONSULTA PREVIA",
+    "title": "Solicitar Presupuesto y Cita",
+    "subtitle": "Cuéntanos tu proyecto. Te responderemos con presupuesto y fechas disponibles.",
+    "name_label": "Nombre Completo",
+    "name_placeholder": "Tu nombre y apellidos",
+    "email_label": "Correo Electrónico",
+    "email_placeholder": "tu.correo@ejemplo.com",
+    "phone_label": "Teléfono / WhatsApp",
+    "phone_placeholder": "+34 600 000 000",
+    "artist_label": "Artista Preferido",
+    "artist_placeholder": "Selecciona un artista (o cualquiera)",
+    "any_artist": "Sin preferencia / Recomendación del estudio",
+    "body_location_label": "Zona del Cuerpo y Tamaño (cm)",
+    "body_location_placeholder": "Ej: Antebrazo exterior, aprox. 15cm",
+    "description_label": "Descripción de la Idea",
+    "description_placeholder": "Describe el concepto, estilo deseado, referencias...",
+    "submit_btn": "Enviar Solicitud",
+    "success_msg": "Solicitud recibida con éxito. Responderemos en menos de 24 horas laborables."
+  },
+  "footer": {
+    "about_text": "Magna Carta Tattoo — Estudio de tatuaje de autor en Passeio dos Cruzados, Parque das Nações, Lisboa. Precisión, arte y rigor sanitario.",
+    "schedule_title": "Horario del Estudio",
+    "schedule_week": "Martes a Sábado: 10:00 — 18:00",
+    "schedule_closed": "Domingo y Lunes: Cerrado",
+    "location_title": "Ubicación y Accesos",
+    "address_line1": "Passeio dos Cruzados, Local 8C (o n.º 11)",
+    "address_line2": "Parque das Nações, 1990-070 Lisboa",
+    "address_access": "A 5 min de la Estación de Oriente",
+    "rights": "Todos los derechos reservados."
+  },
+  "gate": {
+    "badge": "ACCESO RESTRINGIDO",
+    "title": "Magna Carta Tattoo",
+    "subtitle": "Área de Previsualización Privada para Validación de Proyecto",
+    "pass_placeholder": "Introduzca la contraseña...",
+    "btn_enter": "Entrar a la Previsualización",
+    "error_msg": "Contraseña incorrecta. Por favor verifique e intente nuevamente."
+  }
+}

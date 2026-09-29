@@ -1,0 +1,88 @@
+{
+  "nav": {
+    "home": "Início",
+    "artists": "Artistas Residentes",
+    "guest_artists": "Guest Artists",
+    "protocol": "O Protocolo",
+    "contact": "Contactos",
+    "get_quote": "Pedir Orçamento"
+  },
+  "hero": {
+    "tag": "MAGNA CARTA TATTOO • LISBOA",
+    "location": "Parque das Nações",
+    "title_line1": "Precisão Anatómica.",
+    "title_line2": "Arte na Pele.",
+    "description": "Estúdio de alta fidelidade artística no Passeio dos Cruzados, Parque das Nações. Cinco mestres residentes e convidados internacionais de renome dedicados ao micro-realismo, fine line cirúrgico, blackwork e peças neoclássicas.",
+    "cta_quote": "Pedir Orçamento",
+    "cta_artists": "Conhecer Artistas",
+    "seal_hygiene": "Esterilização Hospitalar & EU Reach",
+    "seal_artists": "5 Residentes Especializados",
+    "seal_custom": "Criações Exclusivas à Medida"
+  },
+  "highlights": {
+    "section_tag": "DESTAQUES & AGENDA",
+    "title": "Guest Artists & Convenções",
+    "subtitle": "Residências temporárias de artistas internacionais e presenças em eventos de alta relevância.",
+    "slots_available": "Vagas Disponíveis"
+  },
+  "protocol": {
+    "section_tag": "MÉTODO & RIGOR TÉCNICO",
+    "title": "O Protocolo Magna Carta Tattoo",
+    "subtitle": "Da triagem anatómica à cura final: elevamos a tatuagem aos mais altos padrões de segurança e arte médica contemporânea.",
+    "step1_title": "01. Triagem & Estudo Anatómico",
+    "step1_desc": "Análise da curvatura muscular, dinâmica de movimento e tom cutâneo para assegurar que o desenho envelhece com harmonia estrutural.",
+    "step2_title": "02. Desenho Exclusivo & Revelação",
+    "step2_desc": "Cada projeto é autoral. O cliente aprova as proporções exatas diretamente sobre o corpo com stencil milimétrico de alta definição.",
+    "step3_title": "03. Execução & Biosegurança",
+    "step3_desc": "Agulhas descartáveis micro-calibradas, barreira de proteção de grau médico e pigmentos estéreis 100% em conformidade com as normas EU Reach.",
+    "step4_title": "04. Kit de Cura & Auditoria",
+    "step4_desc": "Acompanhamento do processo regenerativo com filme dérmico de segunda pele e consulta de revisão pós-cicatrização sem custos adicionais."
+  },
+  "residents": {
+    "section_tag": "A EQUIPA TITULAR",
+    "title": "Artistas Residentes",
+    "subtitle": "Cinco mestres com linguagens visuais distintas e rigor técnico partilhado.",
+    "view_profile": "Ver Perfil & Portfólio",
+    "book_artist": "Marcar com este Artista",
+    "experience": "Experiência"
+  },
+  "quote_form": {
+    "section_tag": "CONSULTA PRÉVIA",
+    "title": "Solicitar Orçamento & Agendamento",
+    "subtitle": "Descreve a tua ideia. A equipa Magna Carta Tattoo responderá com estimativa de sessão e disponibilidade.",
+    "name_label": "Nome Completo",
+    "name_placeholder": "O teu nome",
+    "email_label": "Email de Contacto",
+    "email_placeholder": "o.teu.email@exemplo.com",
+    "phone_label": "Telemóvel / WhatsApp",
+    "phone_placeholder": "+351 912 345 678",
+    "artist_label": "Artista Preferencial",
+    "artist_placeholder": "Seleciona um artista (ou qualquer um)",
+    "any_artist": "Sem preferência / Recomendação do estúdio",
+    "body_location_label": "Local do Corpo & Tamanho Aprox. (cm)",
+    "body_location_placeholder": "Ex: Antebraço exterior, aprox. 15cm",
+    "description_label": "Descrição do Projeto & Ideia",
+    "description_placeholder": "Explica a ideia, estilo pretendido, referências ou elementos essenciais...",
+    "submit_btn": "Enviar Pedido de Orçamento",
+    "success_msg": "O teu pedido foi recebido com sucesso. Entraremos em contacto em menos de 24 horas úteis."
+  },
+  "footer": {
+    "about_text": "Magna Carta Tattoo — Estúdio de tatuagem de autor localizado no prestigiado Passeio dos Cruzados, Parque das Nações, Lisboa. Precisão, arte e rigor hospitalar.",
+    "schedule_title": "Horário de Atelier",
+    "schedule_week": "Terça a Sábado: 10:00 — 18:00",
+    "schedule_closed": "Domingo e Segunda: Fechado",
+    "location_title": "Localização & Acessos",
+    "address_line1": "Passeio dos Cruzados, Loja 8C (ou n.º 11)",
+    "address_line2": "Parque das Nações, 1990-070 Lisboa",
+    "address_access": "A 5 min. da Estação do Oriente e Vasco da Gama",
+    "rights": "Todos os direitos reservados."
+  },
+  "gate": {
+    "badge": "ACESSO RESTRITO",
+    "title": "Magna Carta Tattoo",
+    "subtitle": "Área de Pré-Visualização Privada para Validação de Projeto",
+    "pass_placeholder": "Introduza a password de acesso...",
+    "btn_enter": "Entrar no Estúdio",
+    "error_msg": "Password incorreta. Por favor verifique e tente novamente."
+  }
+}

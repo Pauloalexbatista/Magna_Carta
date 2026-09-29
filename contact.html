@@ -1,307 +1,189 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Entre em contacto com a Magna Carta Tattoo. Marque a sua consulta gratuita em Lisboa, Parque das Nações.">
-    <title>Contacto | Magna Carta Tattoo</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contactos & Localização — Magna Carta Tattoo Lisboa</title>
+  <meta name="description" content="Localização e contactos da Magna Carta Tattoo no Passeio dos Cruzados, Parque das Nações, Lisboa. Solicite um orçamento ou agendamento.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚔️</text></svg>">
 </head>
-
 <body>
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo">MAGNA CARTA</a>
-            <button class="nav-toggle" id="navToggle">
-                <i class="fas fa-bars"></i>
+
+  <!-- TOP EDITORIAL HEADER -->
+  <header class="header-editorial">
+    <div class="container">
+      <div class="nav-wrapper">
+        <a href="index.html" class="brand-block">
+          <div class="brand-logo-wrap"><img src="assets/images/logo_light_text.png" alt="Magna Carta Tattoo" class="brand-logo-img logo-for-dark"><img src="assets/images/logo_dark_text.png" alt="Magna Carta Tattoo" class="brand-logo-img logo-for-light"></div>
+          <div class="brand-text">
+            <h2>Magna Carta</h2>
+            <span>Tattoo • Lisboa</span>
+          </div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link" data-i18n="nav.home">Início</a></li>
+          <li><a href="index.html#destaques" class="nav-link" data-i18n="nav.guest_artists">Guest Artists</a></li>
+          <li><a href="artists.html" class="nav-link" data-i18n="nav.artists">Artistas Residentes</a></li>
+          <li><a href="index.html#protocolo" class="nav-link" data-i18n="nav.protocol">O Protocolo</a></li>
+          <li><a href="contact.html" class="nav-link active" data-i18n="nav.contact">Contactos</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <div class="lang-dropdown-container">
+            <button id="lang-trigger-btn" class="lang-trigger-btn" type="button">
+              <span id="current-lang-code">PT</span>
+              <span class="material-symbols-outlined" style="font-size: 14px;">expand_more</span>
             </button>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="index.html" class="nav-link">Início</a></li>
-                <li><a href="index.html#about" class="nav-link">Sobre</a></li>
-                <li><a href="artists.html" class="nav-link">Artistas</a></li>
-                <li><a href="index.html#gallery" class="nav-link">Galeria</a></li>
-                <li><a href="contact.html" class="nav-link active">Contacto</a></li>
-            </ul>
-        </div>
-    </nav>
+            <div id="lang-menu-dropdown" class="lang-menu-dropdown">
+              <button class="lang-option-btn active" data-lang="pt">PT</button>
+              <button class="lang-option-btn" data-lang="es">ES</button>
+              <button class="lang-option-btn" data-lang="fr">FR</button>
+              <button class="lang-option-btn" data-lang="en">UK</button>
+            </div>
+          </div>
 
-    <!-- Page Header -->
-    <section class="page-header">
-        <div class="container">
-            <h1 class="page-title">
-                <span class="text-gradient">Contacta-nos</span>
-            </h1>
-            <p class="page-subtitle">
-                Marca a tua consulta gratuita ou esclarece as tuas dúvidas
+          <button id="theme-toggle-btn" class="theme-toggle-btn" type="button">
+            <span id="theme-toggle-icon" class="material-symbols-outlined">light_mode</span>
+          </button>
+
+          <a href="#orcamento" class="btn-primary" style="display: none;" data-desktop-cta data-i18n="nav.get_quote">Pedir Orçamento</a>
+          <button id="mobile-menu-toggle" class="mobile-menu-btn" type="button">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-top: 130px;">
+    <section class="section-editorial">
+      <div class="container">
+        
+        <div class="section-head">
+          <div>
+            <span class="label-caps section-tag" data-i18n="footer.location_title">LOCALIZAÇÃO & ACESSOS</span>
+            <h1 class="section-title">Magna Carta Tattoo Lisboa</h1>
+          </div>
+          <p class="section-subtitle">
+            Localizado no nobre Passeio dos Cruzados, Parque das Nações. Um espaço intimista de arte e rigor técnico.
+          </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 4rem;">
+          <div style="background: var(--bg-elevated); border: 1px solid var(--border-subtle); padding: 3rem;">
+            <span class="label-caps" style="color: var(--accent-gold); display: block; margin-bottom: 1rem;">COORDENADAS DE ATELIER</span>
+            <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Parque das Nações</h3>
+            <p style="font-size: 1rem; line-height: 1.8; margin-bottom: 1.5rem;">
+              <strong>Morada:</strong> Passeio dos Cruzados, Loja 8C (ou n.ºº 11)<br>
+              1990-070 Lisboa, Portugal<br>
+              <em>A 5 minutos a pé da Gare do Oriente e Centro Vasco da Gama.</em>
             </p>
+
+            <span class="label-caps" style="color: var(--accent-gold); display: block; margin-bottom: 0.8rem;">HORÁRIOS DE ATENDIMENTO</span>
+            <p style="font-size: 0.95rem; line-height: 1.8; margin-bottom: 2rem;">
+              Terça a Sábado: 10:00 — 18:00<br>
+              Domingo e Segunda: Fechado (Sessões Privadas Sob Agendamento)
+            </p>
+
+            <span class="label-caps" style="color: var(--accent-gold); display: block; margin-bottom: 0.8rem;">CONTACTO DIRETO</span>
+            <div style="display: flex; gap: 1rem;">
+              <a href="https://www.instagram.com/magnacartatattoo/" target="_blank" class="btn-outline">
+                <span class="material-symbols-outlined" style="font-size: 16px;">photo_camera</span> @magnacartatattoo
+              </a>
+              <a href="https://wa.me/351912345678" target="_blank" class="btn-primary">
+                <span class="material-symbols-outlined" style="font-size: 16px;">chat</span> WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Google Maps Embed -->
+          <div style="border: 1px solid var(--border-subtle); min-height: 380px; position: relative;">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3111.4587391969623!2d-9.0963365!3d38.7758774!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd1931835940c8eb%3A0xe96287c80538a7c2!2sPasseio%20dos%20Cruzados%208C%2C%201990-070%20Lisboa!5e0!3m2!1spt-PT!2spt!4v1700000000000!5m2!1spt-PT!2spt" 
+              width="100%" 
+              height="100%" 
+              style="border:0; filter: grayscale(90%) contrast(1.1) invert(90%);" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
         </div>
+
+      </div>
     </section>
 
-    <!-- Contact Section -->
-    <section class="section section-dark">
-        <div class="container">
-            <div class="contact-grid">
-
-                <!-- Contact Form -->
-                <div class="contact-form-container">
-                    <h2 class="section-title">Envia-nos uma Mensagem</h2>
-                    <p class="mb-2">Preenche o formulário abaixo e entraremos em contacto contigo brevemente.</p>
-
-                    <form id="contactForm" class="contact-form">
-                        <div class="form-group">
-                            <label for="name" class="form-label">Nome Completo *</label>
-                            <input type="text" id="name" name="name" class="form-input" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="email" class="form-label">Email *</label>
-                            <input type="email" id="email" name="email" class="form-input" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="phone" class="form-label">Telefone</label>
-                            <input type="tel" id="phone" name="phone" class="form-input">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="artist" class="form-label">Artista Preferido (Opcional)</label>
-                            <select id="artist" name="artist" class="form-input">
-                                <option value="">Selecione um artista</option>
-                                <option value="artist1">Artista 1</option>
-                                <option value="artist2">Artista 2</option>
-                                <option value="artist3">Artista 3</option>
-                                <option value="artist4">Artista 4</option>
-                                <option value="artist5">Artista 5</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="message" class="form-label">Mensagem *</label>
-                            <textarea id="message" name="message" class="form-textarea" required
-                                placeholder="Descreve a tua ideia de tatuagem, estilo preferido, tamanho aproximado, localização no corpo, etc."></textarea>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary btn-block">
-                            <i class="fas fa-paper-plane"></i> Enviar Mensagem
-                        </button>
-                    </form>
-
-                    <div id="formMessage" class="form-message"></div>
-                </div>
-
-                <!-- Contact Info -->
-                <div class="contact-info-container">
-                    <h2 class="section-title">Informações de Contacto</h2>
-
-                    <div class="contact-info-card card-glass">
-                        <div class="info-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div>
-                                <h4>Localização</h4>
-                                <p>Passeio dos Cruzados, loja 8C</p>
-                                <p>Parque das Nações</p>
-                                <p>1990-070 Lisboa, Portugal</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="contact-info-card card-glass">
-                        <div class="info-item">
-                            <i class="fas fa-clock"></i>
-                            <div>
-                                <h4>Horário de Funcionamento</h4>
-                                <p><strong>Terça a Sábado:</strong> 10:00 - 18:00</p>
-                                <p><strong>Domingo e Segunda:</strong> Fechado</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="contact-info-card card-glass">
-                        <div class="info-item">
-                            <i class="fas fa-phone"></i>
-                            <div>
-                                <h4>Telefone</h4>
-                                <p>+351 XXX XXX XXX</p>
-                                <p class="text-accent">Chamada para rede móvel nacional</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="contact-info-card card-glass">
-                        <div class="info-item">
-                            <i class="fas fa-envelope"></i>
-                            <div>
-                                <h4>Email</h4>
-                                <p>info@magnacartatattoo.pt</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="contact-info-card card-glass">
-                        <div class="info-item">
-                            <i class="fas fa-share-alt"></i>
-                            <div>
-                                <h4>Redes Sociais</h4>
-                                <div class="social-links-vertical">
-                                    <a href="https://www.instagram.com/magnacartatattoo/" target="_blank"
-                                        class="social-link">
-                                        <i class="fab fa-instagram"></i> @magnacartatattoo
-                                    </a>
-                                    <a href="https://www.facebook.com/profile.php?id=100094173229953" target="_blank"
-                                        class="social-link">
-                                        <i class="fab fa-facebook"></i> Magna Carta Tattoo
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+    <!-- Consultation Form Section -->
+    <section id="orcamento" class="quote-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="label-caps section-tag" data-i18n="quote_form.section_tag">CONSULTA PRÉVIA</span>
+            <h2 class="section-title" data-i18n="quote_form.title">Solicitar Orçamento & Agendamento</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="quote_form.subtitle">
+            Descreve a tua ideia. A equipa Magna Carta Tattoo responderá com estimativa de sessão e disponibilidade.
+          </p>
         </div>
+
+        <form id="quote-form" class="form-grid">
+          <div class="form-group">
+            <label class="form-label" data-i18n="quote_form.name_label">Nome Completo</label>
+            <input type="text" class="form-control" data-i18n="quote_form.name_placeholder" placeholder="O teu nome" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="quote_form.email_label">Email de Contacto</label>
+            <input type="email" class="form-control" data-i18n="quote_form.email_placeholder" placeholder="o.teu.email@exemplo.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="quote_form.phone_label">Telemóvel / WhatsApp</label>
+            <input type="tel" class="form-control" data-i18n="quote_form.phone_placeholder" placeholder="+351 912 345 678" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="quote_form.artist_label">Artista Preferencial</label>
+            <select id="quote-artist-select" class="form-control">
+              <option value="" data-i18n="quote_form.any_artist">Sem preferência / Recomendação do estúdio</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label class="form-label" data-i18n="quote_form.body_location_label">Local do Corpo & Tamanho Aprox. (cm)</label>
+            <input type="text" class="form-control" data-i18n="quote_form.body_location_placeholder" placeholder="Ex: Antebraço exterior, aprox. 15cm" required>
+          </div>
+          <div class="form-group full-width">
+            <label class="form-label" data-i18n="quote_form.description_label">Descrição do Projeto & Ideia</label>
+            <textarea class="form-control" data-i18n="quote_form.description_placeholder" placeholder="Explica a ideia, estilo pretendido, referências ou elementos essenciais..." required></textarea>
+          </div>
+          <div class="form-group full-width">
+            <div id="form-success-alert" style="display: none; padding: 1rem 1.5rem; background: rgba(210, 196, 183, 0.15); border: 1px solid var(--accent-gold); margin-bottom: 1.5rem; color: var(--text-primary); font-size: 0.9rem;" data-i18n="quote_form.success_msg">
+              O teu pedido foi recebido com sucesso. Entraremos em contacto em menos de 24 horas úteis.
+            </div>
+            <button type="submit" class="btn-primary" style="padding: 1.1rem 2.5rem;" data-i18n="quote_form.submit_btn">
+              Enviar Pedido de Orçamento
+            </button>
+          </div>
+        </form>
+      </div>
     </section>
+  </main>
 
-    <!-- Map Section -->
-    <section class="section section-darker">
-        <div class="container">
-            <h2 class="section-title text-center mb-2">
-                <span class="text-gradient">Como Chegar</span>
-            </h2>
+  <footer class="footer-editorial">
+    <div class="container">
+      <div class="footer-bottom-bar">
+        <span>© 2026 Magna Carta Tattoo. Todos os direitos reservados.</span>
+        <span class="label-caps" style="color: var(--text-muted);">PARQUE DAS NAÇÕES • LISBOA • PT</span>
+      </div>
+    </div>
+  </footer>
 
-            <div class="map-container">
-                <div class="map-placeholder">
-                    <i class="fas fa-map-marked-alt"></i>
-                    <h3>Mapa Interativo</h3>
-                    <p>Google Maps será integrado aqui</p>
-                    <p class="text-accent">Parque das Nações, Lisboa</p>
-                    <a href="https://www.google.com/maps/search/?api=1&query=Passeio+dos+Cruzados+loja+8C+Lisboa"
-                        target="_blank" class="btn btn-outline mt-2">
-                        <i class="fas fa-external-link-alt"></i> Abrir no Google Maps
-                    </a>
-                </div>
-            </div>
-
-            <div class="directions-info">
-                <h3 class="text-center mb-2">Transportes Públicos</h3>
-                <div class="transport-grid grid grid-3">
-                    <div class="transport-card card-glass">
-                        <i class="fas fa-subway"></i>
-                        <h4>Metro</h4>
-                        <p>Estação Oriente (Linha Vermelha)</p>
-                        <p class="text-accent">5 min a pé</p>
-                    </div>
-                    <div class="transport-card card-glass">
-                        <i class="fas fa-bus"></i>
-                        <h4>Autocarro</h4>
-                        <p>Várias linhas disponíveis</p>
-                        <p class="text-accent">Paragem próxima</p>
-                    </div>
-                    <div class="transport-card card-glass">
-                        <i class="fas fa-parking"></i>
-                        <h4>Estacionamento</h4>
-                        <p>Parque de estacionamento</p>
-                        <p class="text-accent">Disponível na zona</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section class="section section-dark">
-        <div class="container">
-            <h2 class="section-title text-center">
-                <span class="text-gradient">Perguntas Frequentes</span>
-            </h2>
-
-            <div class="faq-container">
-                <div class="faq-item card">
-                    <h4 class="faq-question">
-                        <i class="fas fa-question-circle"></i> Preciso marcar consulta?
-                    </h4>
-                    <p class="faq-answer">
-                        Sim, recomendamos que marques uma consulta prévia para garantir disponibilidade e tempo adequado
-                        para discutir o teu projeto.
-                    </p>
-                </div>
-
-                <div class="faq-item card">
-                    <h4 class="faq-question">
-                        <i class="fas fa-question-circle"></i> A consulta tem custo?
-                    </h4>
-                    <p class="faq-answer">
-                        Não, a consulta inicial é totalmente gratuita. É uma oportunidade para conheceres o artista e
-                        discutires a tua ideia.
-                    </p>
-                </div>
-
-                <div class="faq-item card">
-                    <h4 class="faq-question">
-                        <i class="fas fa-question-circle"></i> Quanto tempo demora uma tatuagem?
-                    </h4>
-                    <p class="faq-answer">
-                        Depende do tamanho e complexidade. Tatuagens pequenas podem demorar 1-2 horas, enquanto peças
-                        maiores podem requerer várias sessões.
-                    </p>
-                </div>
-
-                <div class="faq-item card">
-                    <h4 class="faq-question">
-                        <i class="fas fa-question-circle"></i> Fazem tatuagens personalizadas?
-                    </h4>
-                    <p class="faq-answer">
-                        Sim! Cada um dos nossos artistas trabalha contigo para criar um design único e personalizado que
-                        reflita a tua visão.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <h3 class="footer-logo">MAGNA CARTA TATTOO</h3>
-                    <p class="text-accent">Transforma a tua história numa obra de arte ✨</p>
-                </div>
-
-                <div class="footer-links">
-                    <h4>Links Rápidos</h4>
-                    <ul>
-                        <li><a href="index.html">Início</a></li>
-                        <li><a href="index.html#about">Sobre</a></li>
-                        <li><a href="artists.html">Artistas</a></li>
-                        <li><a href="contact.html">Contacto</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-social">
-                    <h4>Redes Sociais</h4>
-                    <div class="social-links">
-                        <a href="https://www.instagram.com/magnacartatattoo/" target="_blank" class="social-link">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                        <a href="https://www.facebook.com/profile.php?id=100094173229953" target="_blank"
-                            class="social-link">
-                            <i class="fab fa-facebook"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2024 Magna Carta Tattoo. Todos os direitos reservados.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/fallback-i18n.ºjs"></script>
+  <script src="js/i18n.ºjs"></script>
+  <script src="js/fallback-data.js"></script>
+  <script src="js/app.js"></script>
+  <style>
+    @media (min-width: 993px) { [data-desktop-cta] { display: inline-flex !important; } }
+  </style>
 </body>
-
 </html>

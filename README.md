@@ -1,110 +1,91 @@
-# Magna Carta Tattoo - Website
+﻿# Magna Carta Tattoo — Official Website & Digital Monograph
 
-Site oficial do estúdio de tatuagem Magna Carta Tattoo, localizado no Parque das Nações, Lisboa.
-
-## 🎨 Sobre o Projeto
-
-Website premium com design escuro e sofisticado, inspirado na identidade visual gótica da Magna Carta Tattoo. O site apresenta:
-
-- **Landing Page** com hero section, informações do estúdio, preview dos artistas e localização
-- **Página de Artistas** com portfolios individuais dos 5 tatuadores
-- **Página de Contacto** com formulário, mapa e informações completas
-
-## 🚀 Como Usar
-
-### Abrir Localmente
-
-1. Abra o arquivo `index.html` no seu navegador
-2. Navegue pelas páginas usando o menu de navegação
-
-### Estrutura de Ficheiros
-
-```
-PRJT MagnaCarta/
-├── index.html          # Página principal
-├── artists.html        # Página dos artistas
-├── contact.html        # Página de contacto
-├── styles.css          # Estilos e design system
-├── script.js           # Funcionalidades interativas
-└── README.md           # Este ficheiro
-```
-
-## 🎯 Funcionalidades
-
-### Design
-- ✨ Dark theme com acentos magenta e dourado
-- 🎨 Tipografia gótica elegante (Cinzel)
-- 💫 Animações suaves e micro-interações
-- 📱 Totalmente responsivo (mobile, tablet, desktop)
-
-### Interatividade
-- 🔄 Smooth scrolling entre secções
-- 📱 Menu mobile responsivo
-- ✉️ Formulário de contacto funcional
-- 🎭 Animações ao scroll
-- 🖼️ Galeria de imagens (preparada para lightbox)
-
-## 📝 Próximos Passos
-
-### Conteúdo a Adicionar
-1. **Fotos dos Artistas**
-   - Fotos de perfil dos 5 tatuadores
-   - Fotos dos trabalhos de cada artista (6-8 por artista)
-   
-2. **Informações dos Artistas**
-   - Nomes completos
-   - Especialidades
-   - Biografias
-   - Links para Instagram individual
-
-3. **Imagens do Estúdio**
-   - Foto do estúdio para a secção "Sobre"
-   - Fotos para a galeria principal
-
-4. **Informações de Contacto**
-   - Número de telefone
-   - Email oficial
-
-### Melhorias Técnicas
-- [ ] Integrar Google Maps na página de contacto
-- [ ] Configurar backend para o formulário de contacto
-- [ ] Adicionar lightbox para galeria de imagens
-- [ ] Otimizar imagens para web
-- [ ] Configurar SEO (meta tags, sitemap)
-- [ ] Adicionar Google Analytics
-
-## 🎨 Paleta de Cores
-
-- **Preto**: #0a0a0a
-- **Cinza Escuro**: #1a1a1a
-- **Magenta**: #FF1493
-- **Dourado**: #FFD700
-- **Branco**: #f5f5f5
-
-## 🔧 Tecnologias
-
-- HTML5
-- CSS3 (Custom Properties, Grid, Flexbox)
-- JavaScript (Vanilla)
-- Google Fonts (Cinzel, Inter, Playfair Display)
-- Font Awesome Icons
-
-## 📱 Redes Sociais
-
-- Instagram: [@magnacartatattoo](https://www.instagram.com/magnacartatattoo/)
-- Facebook: [Magna Carta Tattoo](https://www.facebook.com/profile.php?id=100094173229953)
-
-## 📍 Localização
-
-**Magna Carta Tattoo**  
-Passeio dos Cruzados, loja 8C  
-Parque das Nações  
-1990-070 Lisboa, Portugal
-
-**Horário:**  
-Terça a Sábado: 10:00 - 18:00  
-Domingo e Segunda: Fechado
+Website oficial de alta fidelidade artística do estúdio **Magna Carta Tattoo**, localizado no Passeio dos Cruzados, Parque das Nações, Lisboa.
 
 ---
 
-*Transforma a tua história numa obra de arte ✨*
+## 🏛️ Sobre o Projeto
+
+Design inspirado em monografias de arte suíças, alta-relojoaria e ateliers europeus privados, baseado no novo design system refinado:
+- **Branding:** Magna Carta Tattoo
+- **Estética:** Tipografia editorial (*Bodoni Moda* / *Playfair Display* e *Inter*), geometria de ângulo reto (zero radius), linhas finas de bronze e paleta carvão/marfim.
+- **Multilingue (i18n):** PT, EN (UK), ES, FR com seletor compacto dropdown.
+- **Modos de Visualização:** Modo Escuro (*Atelier Noir*) e Modo Claro (*Monografia Ivoire*), alternáveis com ícone minimalista de Sol ☀️ e Lua 🌙.
+- **Dossiê dos 5 Artistas Residentes:** Suarez (Fundador), Cat, Patrícia, Marta e Ferraz — com fotografias reais de ação no estúdio, manifesto estético, ficha técnica cirúrgica e galeria de portfólio.
+- **Zona de Destaque Dinâmica:** Módulo para Guest Artists internacionais em residência e presenças em convenções.
+- **O Protocolo do Estúdio:** Os 4 passos de rigor e segurança (Triagem Anatómica, Desenho Exclusivo, Execução & Biosegurança Hospitalar, Kit de Cura & Auditoria).
+- **Proteção de Pré-Visualização Privada:** Ecrã de entrada com password para testes confidenciais com o cliente na VPS.
+
+---
+
+## 🔒 Acesso de Pré-Visualização Privada
+
+Para testes na VPS e apresentação prévia ao cliente (Suarez):
+- **Password padrão:** `magnacarta2026` (ou `magna`)
+- O acesso é gravado na sessão e não volta a pedir enquanto a janela estiver ativa.
+
+---
+
+## 📁 Estrutura de Ficheiros
+
+```
+PRJT MagnaCarta/
+├── assets/
+│   ├── images/
+│   │   ├── artists/          # Fotos reais dos 5 residentes (suarez, cat, patricia, marta, ferraz)
+│   │   ├── portfolio/        # Imagens de alta resolução e capturas do Stitch
+│   │   └── studio/           # Atmosfera do estúdio
+├── css/
+│   └── styles.css            # Design System completo (Light / Dark mode, hairlines, zero radius)
+├── data/
+│   ├── artists.json          # Base de dados JSON dos artistas (API-Ready para o futuro Backoffice)
+│   └── highlights.json       # Base de dados JSON dos destaques / convidados
+├── locales/
+│   ├── pt.json               # Dicionário Português
+│   ├── en.json               # Dicionário Inglês
+│   ├── es.json               # Dicionário Espanhol
+│   └── fr.json               # Dicionário Francês
+├── js/
+│   ├── theme.js              # Gestor de tema Claro / Escuro (Sol / Lua)
+│   ├── i18n.js               # Motor de tradução dinâmica e dropdown
+│   ├── preview-auth.js       # Ecrã de password confidencial
+│   ├── fallback-data.js      # Dados de contingência para execução offline / file://
+│   ├── fallback-i18n.js      # Contingência de idiomas
+│   └── app.js                # Lógica principal, dossiês modais e formulário
+├── index.html                # Landing Page Principal
+├── artists.html              # Página dedicada do Coletivo Residente
+├── contact.html              # Página de Contactos, Mapa e Formulário
+├── Design stitch/            # Referências e arquivos originais exportados do Stitch
+└── _legacy_backup/           # Backup dos ficheiros antigos (Novembro 2025)
+```
+
+---
+
+## 🚀 Como Executar Localmente
+
+### Opção 1: Servidor Local (Recomendado)
+```bash
+# Com Python 3
+python -m http.server 8000
+# Abrir http://localhost:8000
+```
+
+### Opção 2: Abertura Direta
+Basta abrir o ficheiro `index.html` em qualquer navegador (totalmente suportado graças aos fallbacks embutidos).
+
+---
+
+## 📍 Localização & Horários Reais
+
+**Magna Carta Tattoo**  
+Passeio dos Cruzados, Loja 8C (ou n.º 11)  
+Parque das Nações, 1990-070 Lisboa, Portugal  
+*(A 5 min. da Estação do Oriente e C.C. Vasco da Gama)*
+
+**Horário:**  
+Terça a Sábado: 10:00 — 18:00  
+Domingo e Segunda: Fechado (Sessões Privadas)
+
+**Redes:**  
+Instagram: [@magnacartatattoo](https://www.instagram.com/magnacartatattoo/)  
+Instagram do Fundador: [@suarez.tattoos](https://www.instagram.com/suarez.tattoos/)

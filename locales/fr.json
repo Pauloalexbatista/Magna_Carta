@@ -1,0 +1,88 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "artists": "Artistes Résidents",
+    "guest_artists": "Guest Artists",
+    "protocol": "Le Protocole",
+    "contact": "Contact",
+    "get_quote": "Devis & Rendez-vous"
+  },
+  "hero": {
+    "tag": "MAGNA CARTA TATTOO • LISBONNE",
+    "location": "Parque das Nações",
+    "title_line1": "Précision Anatomique.",
+    "title_line2": "Art sur la Peau.",
+    "description": "Studio de tatouage sur mesure d'haute fidélité à Passeio dos Cruzados, Parque das Nações. Cinq maîtres résidents et invités internationaux de renom spécialisés en micro-réalisme, fine line chirurgical, blackwork et pièces néoclassiques.",
+    "cta_quote": "Demander un Devis",
+    "cta_artists": "Découvrir les Artistes",
+    "seal_hygiene": "Stérilisation Médicale & EU Reach",
+    "seal_artists": "5 Résidents Spécialisés",
+    "seal_custom": "Créations 100% Sur Mesure"
+  },
+  "highlights": {
+    "section_tag": "À LA UNE & AGENDA",
+    "title": "Guest Artists & Conventions",
+    "subtitle": "Résidences exclusives d'artistes internationaux et participations aux plus grands salons.",
+    "slots_available": "Créneaux Disponibles"
+  },
+  "protocol": {
+    "section_tag": "MÉTHODE & RIGUEUR",
+    "title": "Le Protocole Magna Carta Tattoo",
+    "subtitle": "De l'étude anatomique à la cicatrisation: élever l'art du tatouage aux normes médicales et de galerie les plus exigeantes.",
+    "step1_title": "01. Diagnostic & Étude Anatomique",
+    "step1_desc": "Analyse des lignes musculaires et de la morphologie afin d'assurer un vieillissement harmonieux de la pièce.",
+    "step2_title": "02. Dessin Unique & Validation",
+    "step2_desc": "Chaque projet est sur mesure. Le client valide les proportions exactes directement sur le corps au millimètre près.",
+    "step3_title": "03. Réalisation & Biosécurité",
+    "step3_desc": "Aiguilles stériles à usage unique, barrières médicales et encres certifiées 100% conformes aux normes EU Reach.",
+    "step4_title": "04. Kit de Soin & Contrôle",
+    "step4_desc": "Accompagnement post-séance avec pansement seconde peau et contrôle de cicatrisation sans frais supplémentaires."
+  },
+  "residents": {
+    "section_tag": "L'ÉQUIPE RÉSIDENTE",
+    "title": "Artistes Résidents",
+    "subtitle": "Cinq maîtres aux univers distincts unis par une exigence absolue de précision.",
+    "view_profile": "Voir Profil & Portfolio",
+    "book_artist": "Réserver avec cet Artiste",
+    "experience": "Expérience"
+  },
+  "quote_form": {
+    "section_tag": "CONSULTATION PRÉALABLE",
+    "title": "Demande de Devis & Réservation",
+    "subtitle": "Partagez votre idée. L'équipe Magna Carta Tattoo vous répondra avec un devis et les créneaux disponibles.",
+    "name_label": "Nom et Prénom",
+    "name_placeholder": "Votre nom complet",
+    "email_label": "Adresse Email",
+    "email_placeholder": "votre.email@exemple.com",
+    "phone_label": "Téléphone / WhatsApp",
+    "phone_placeholder": "+33 6 00 00 00 00",
+    "artist_label": "Artiste Souhaité",
+    "artist_placeholder": "Sélectionnez un artiste (ou indifférent)",
+    "any_artist": "Indifférent / Recommandation du studio",
+    "body_location_label": "Emplacement & Taille Approx. (cm)",
+    "body_location_placeholder": "Ex: Avant-bras externe, env. 15cm",
+    "description_label": "Description du Projet",
+    "description_placeholder": "Expliquez l'idée, le style souhaité, références visuelles...",
+    "submit_btn": "Envoyer la Demande",
+    "success_msg": "Demande reçue avec succès. Nous vous répondrons dans les 24 heures ouvrées."
+  },
+  "footer": {
+    "about_text": "Magna Carta Tattoo — Studio de tatouage d'auteur situé à Passeio dos Cruzados, Parque das Nações, Lisbonne. Précision, art et rigueur hospitalière.",
+    "schedule_title": "Horaires d'Ouverture",
+    "schedule_week": "Mardi au Samedi: 10:00 — 18:00",
+    "schedule_closed": "Dimanche et Lundi: Fermé",
+    "location_title": "Localisation & Accès",
+    "address_line1": "Passeio dos Cruzados, Boutique 8C (ou n° 11)",
+    "address_line2": "Parque das Nações, 1990-070 Lisbonne",
+    "address_access": "À 5 min de la Gare do Oriente & Centre Vasco da Gama",
+    "rights": "Tous droits réservés."
+  },
+  "gate": {
+    "badge": "ACCÈS RESTREINT",
+    "title": "Magna Carta Tattoo",
+    "subtitle": "Zone de Prévisualisation Privée pour Validation",
+    "pass_placeholder": "Entrez le mot de passe...",
+    "btn_enter": "Accéder à l'Aperçu",
+    "error_msg": "Mot de passe incorrect. Veuillez vérifier et réessayer."
+  }
+}
