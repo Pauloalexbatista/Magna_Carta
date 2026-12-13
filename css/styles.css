@@ -1362,8 +1362,41 @@ textarea.form-control {
 
 .hero-slide-credit {
   font-size: 0.9rem;
-  color: rgba(244, 243, 240, 0.82);
-  margin-bottom: 1.75rem;
+  color: rgba(244, 243, 240, 0.88);
+  margin-bottom: 1.5rem;
+}
+
+/* Keep hero overlay controls high-contrast in both Dark and Light themes */
+.hero-slide-content .hero-meta-badge {
+  background: rgba(17, 17, 18, 0.75);
+  border-color: rgba(244, 243, 240, 0.25);
+  color: #f4f1ea;
+}
+
+.hero-slide-content .hero-meta-badge .label-caps {
+  color: #f4f1ea !important;
+}
+
+.hero-slide-content .artist-inline-link {
+  color: #e6d7c8;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+}
+
+.hero-slide-content .btn-primary {
+  background: #f4f1ea;
+  color: #111112;
+  border-color: #f4f1ea;
+}
+
+.hero-slide-content .btn-outline {
+  color: #f4f1ea;
+  border-color: rgba(244, 243, 240, 0.72);
+  background: rgba(17, 17, 18, 0.45);
+}
+
+.hero-slide-content .btn-outline:hover {
+  background: rgba(244, 243, 240, 0.16);
+  border-color: #f4f1ea;
 }
 
 .carousel-controls {
@@ -1642,12 +1675,23 @@ textarea.form-control {
   }
 
   .hero-ctas {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
     align-items: stretch;
   }
 
   .hero-ctas > a {
+    padding: 0.65rem 0.35rem;
+    min-height: 56px;
+    font-size: 0.64rem;
+    line-height: 1.2;
+    letter-spacing: 0.05em;
     justify-content: center;
+    align-items: center;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
   }
 }
