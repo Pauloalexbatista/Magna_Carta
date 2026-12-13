@@ -48,11 +48,10 @@
 
         <!-- Desktop Navigation Links -->
         <ul class="nav-links">
-          <li><a href="#inicio" class="nav-link active" data-i18n="nav.home">Início</a></li>
+          <li><a href="#artistas" class="nav-link" data-i18n="nav.artists">Artistas Residentes</a></li>
           <li><a href="#galeria" class="nav-link">Galeria</a></li>
           <li><a href="#destaques" class="nav-link" data-i18n="nav.guest_artists">Guest Artists</a></li>
           <li><a href="#testemunhos" class="nav-link" data-i18n="nav.testimonials">Testemunhos</a></li>
-          <li><a href="#artistas" class="nav-link" data-i18n="nav.artists">Artistas Residentes</a></li>
           <li><a href="#contacto" class="nav-link" data-i18n="nav.contact">Contactos</a></li>
         </ul>
 
@@ -99,11 +98,10 @@
 
   <!-- Mobile Drawer Menu -->
   <div id="mobile-drawer" class="mobile-drawer">
-    <a href="#inicio" class="nav-link" data-i18n="nav.home">Início</a>
+    <a href="#artistas" class="nav-link" data-i18n="nav.artists">Artistas Residentes</a>
     <a href="#galeria" class="nav-link">Galeria</a>
     <a href="#destaques" class="nav-link" data-i18n="nav.guest_artists">Guest Artists</a>
     <a href="#testemunhos" class="nav-link" data-i18n="nav.testimonials">Testemunhos</a>
-    <a href="#artistas" class="nav-link" data-i18n="nav.artists">Artistas Residentes</a>
     <a href="#contacto" class="nav-link" data-i18n="nav.contact">Contactos</a>
     <a href="https://wa.me/351915401955" target="_blank" rel="noopener" class="btn-whatsapp" style="margin-top: 1rem;" data-whatsapp-btn>
       <span class="material-symbols-outlined" style="font-size: 18px;">chat</span>
@@ -132,9 +130,31 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- 2. GALERIA DE TRABALHOS (2 FILTROS)        -->
+    <!-- 2. RESIDENT ARTISTS SECTION                -->
     <!-- ========================================== -->
-    <section id="galeria" class="section-editorial">
+    <section id="artistas" class="section-editorial">
+      <div class="container">
+        
+        <div class="section-head">
+          <div>
+            <span class="label-caps section-tag" data-i18n="residents.section_tag">A EQUIPA TITULAR</span>
+            <h2 class="section-title" data-i18n="residents.title">Artistas Residentes</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="residents.subtitle">
+            Cinco mestres com linguagens visuais distintas e rigor técnico partilhado.
+          </p>
+        </div>
+
+        <!-- Rendered dynamically from backend / data/artists.json -->
+        <div id="artists-grid-container" class="artists-grid"></div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. GALERIA DE TRABALHOS (2 FILTROS)        -->
+    <!-- ========================================== -->
+    <section id="galeria" class="section-editorial" style="background: var(--bg-elevated);">
       <div class="container">
         <div class="section-head">
           <div>
@@ -255,28 +275,6 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- 4. RESIDENT ARTISTS SECTION               -->
-    <!-- ========================================== -->
-    <section id="artistas" class="section-editorial">
-      <div class="container">
-        
-        <div class="section-head">
-          <div>
-            <span class="label-caps section-tag" data-i18n="residents.section_tag">A EQUIPA TITULAR</span>
-            <h2 class="section-title" data-i18n="residents.title">Artistas Residentes</h2>
-          </div>
-          <p class="section-subtitle" data-i18n="residents.subtitle">
-            Cinco mestres com linguagens visuais distintas e rigor técnico partilhado.
-          </p>
-        </div>
-
-        <!-- Rendered dynamically from data/artists.json (Suarez, Cat, Patrícia, Marta, Ferraz) -->
-        <div id="artists-grid-container" class="artists-grid"></div>
-
-      </div>
-    </section>
-
-    <!-- ========================================== -->
     <!-- 5. CONSULTATION & QUOTE FORM               -->
     <!-- ========================================== -->
     <section id="orcamento" class="quote-section">
@@ -363,13 +361,9 @@
         
         <!-- Brand Narrative Column -->
         <div class="footer-col">
-          <div class="brand-block" style="margin-bottom: 1.5rem;">
-            <div class="brand-logo-wrap"><img src="assets/images/logo_light_text.png" alt="Magna Carta Tattoo" class="brand-logo-img logo-for-dark"><img src="assets/images/logo_dark_text.png" alt="Magna Carta Tattoo" class="brand-logo-img logo-for-light"></div>
-            <div class="brand-text">
-              <h2>Magna Carta</h2>
-              <span>Tattoo • Lisboa</span>
-            </div>
-          </div>
+          <a href="#inicio" class="brand-block" style="margin-bottom: 1.5rem;">
+            <div class="brand-logo-wrap"><img src="assets/images/logo_horizontal_light.png" alt="Magna Carta Tattoo" class="brand-logo-img logo-for-dark"><img src="assets/images/logo_horizontal_dark.png" alt="Magna Carta Tattoo" class="brand-logo-img logo-for-light"></div>
+          </a>
           <p style="font-size: 0.9rem; line-height: 1.7; max-width: 420px;" data-i18n="footer.about_text">
             Magna Carta Tattoo — Estúdio de tatuagem de autor localizado no prestigiado Passeio dos Cruzados, Parque das Nações, Lisboa. Precisão, arte e rigor hospitalar.
           </p>
