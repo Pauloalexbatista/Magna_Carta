@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backoffice — Magna Carta Tattoo</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚔️</text></svg>">
+</head>
+<body class="admin-body">
+
+  <!-- LOGIN SCREEN -->
+  <section id="admin-login-screen" class="admin-login-wrap">
+    <div class="admin-login-card">
+      <img src="assets/images/logo_horizontal_light.png" alt="Magna Carta Tattoo" class="admin-login-logo">
+      <span class="label-caps" style="color: var(--accent-gold); display: block; margin-bottom: 0.5rem;">BACKOFFICE DO ESTÚDIO</span>
+      <h1 style="font-size: 1.6rem; margin-bottom: 1.5rem;">Acesso Administrador</h1>
+
+      <form id="admin-login-form" class="admin-form-stack">
+        <div class="form-group">
+          <label class="form-label">Utilizador</label>
+          <input type="text" id="login-username" class="form-control" value="admin" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="login-password" class="form-control" placeholder="••••••••" required autofocus>
+        </div>
+        <p id="login-error" class="admin-error" style="display: none;"></p>
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">Entrar no Backoffice</button>
+      </form>
+
+      <a href="/" class="admin-back-link">← Voltar ao Site Público</a>
+    </div>
+  </section>
+
+  <!-- ADMIN SHELL -->
+  <div id="admin-app" class="admin-shell" style="display: none;">
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="admin-sidebar-head">
+        <img src="assets/images/logo_horizontal_light.png" alt="Magna Carta Tattoo" style="height: 36px; width: auto;">
+        <span class="label-caps" style="color: var(--accent-gold); font-size: 0.65rem;">PAINEL DE GESTÃO</span>
+      </div>
+
+      <nav class="admin-nav">
+        <button class="admin-nav-btn active" data-tab="quotes">
+          <span class="material-symbols-outlined">inbox</span>
+          <span>Orçamentos</span>
+          <span id="badge-quotes" class="admin-badge">0</span>
+        </button>
+        <button class="admin-nav-btn" data-tab="media">
+          <span class="material-symbols-outlined">photo_library</span>
+          <span>Biblioteca de Imagens</span>
+        </button>
+        <button class="admin-nav-btn" data-tab="artists">
+          <span class="material-symbols-outlined">groups</span>
+          <span>Artistas & Fichas</span>
+        </button>
+        <button class="admin-nav-btn" data-tab="guests">
+          <span class="material-symbols-outlined">star</span>
+          <span>Guest Artists</span>
+        </button>
+        <button class="admin-nav-btn" data-tab="testimonials">
+          <span class="material-symbols-outlined">format_quote</span>
+          <span>Testemunhos</span>
+        </button>
+        <button class="admin-nav-btn" data-tab="settings">
+          <span class="material-symbols-outlined">tune</span>
+          <span>Definições</span>
+        </button>
+      </nav>
+
+      <div class="admin-sidebar-foot">
+        <a href="/" target="_blank" class="btn-outline" style="width: 100%; justify-content: center; font-size: 0.72rem;">Ver Site Público</a>
+        <button id="admin-logout-btn" class="admin-logout-btn" type="button">
+          <span class="material-symbols-outlined" style="font-size: 16px;">logout</span>
+          <span>Terminar Sessão</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <button id="admin-mobile-nav-btn" class="mobile-menu-btn" type="button" aria-label="Menu">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <h2 id="admin-page-title" style="font-size: 1.25rem; margin: 0;">Pedidos de Orçamento</h2>
+        </div>
+        <div id="admin-toast" class="admin-toast" style="display: none;">Guardado com sucesso</div>
+      </header>
+
+      <div class="admin-content">
+
+        <!-- TAB: QUOTES -->
+        <section id="tab-quotes" class="admin-tab active">
+          <div class="admin-toolbar">
+            <div class="admin-filter-pills">
+              <button class="filter-pill active" data-qstatus="all">Todos</button>
+              <button class="filter-pill" data-qstatus="new">Novos</button>
+              <button class="filter-pill" data-qstatus="reviewing">Em Análise</button>
+              <button class="filter-pill" data-qstatus="scheduled">Agendados</button>
+              <button class="filter-pill" data-qstatus="completed">Concluídos</button>
+            </div>
+          </div>
+          <div id="quotes-list" class="admin-cards-list"></div>
+        </section>
+
+        <!-- TAB: MEDIA (Gestão Única de Imagens & Vídeos) -->
+        <section id="tab-media" class="admin-tab">
+          <div class="admin-panel">
+            <h3 style="margin-bottom: 1rem;">Adicionar Foto ou Vídeo Curto</h3>
+            <form id="media-form" class="admin-grid-form">
+              <input type="hidden" id="media-id">
+              <div class="form-group">
+                <label class="form-label">Ficheiro (Upload do computador/telemóvel)</label>
+                <input type="file" id="media-file-input" class="form-control" accept="image/*,video/mp4,video/webm">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Ou URL da Imagem / Vídeo</label>
+                <input type="text" id="media-url" class="form-control" placeholder="/uploads/... ou https://..." required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Artista Associado</label>
+                <select id="media-artist" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Estilo</label>
+                <input type="text" id="media-style" class="form-control" placeholder="Ex: Micro-Realismo, Fine Line, Blackwork" required>
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">Frase / Título (mostrado no Carrossel ou Legenda)</label>
+                <input type="text" id="media-phrase" class="form-control" placeholder="Ex: Precisão Anatómica. Arte na Pele.">
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">Onde deve aparecer?</label>
+                <div class="admin-checkbox-row">
+                  <label class="admin-check"><input type="checkbox" id="media-show-carousel"> Carrossel da Landing Page</label>
+                  <label class="admin-check"><input type="checkbox" id="media-show-gallery" checked> Galeria de Trabalhos</label>
+                  <label class="admin-check"><input type="checkbox" id="media-show-artist" checked> Ficha do Artista</label>
+                  <label class="admin-check"><input type="checkbox" id="media-active" checked> Activo no Site</label>
+                </div>
+              </div>
+              <div class="form-group full-width" style="display: flex; gap: 0.75rem;">
+                <button type="submit" class="btn-primary">Guardar na Biblioteca</button>
+                <button type="button" id="media-reset-btn" class="btn-outline" style="display: none;">Cancelar Edição</button>
+              </div>
+            </form>
+          </div>
+          <div id="media-list" class="admin-media-grid"></div>
+        </section>
+
+        <!-- TAB: ARTISTS -->
+        <section id="tab-artists" class="admin-tab">
+          <div class="admin-panel">
+            <h3 style="margin-bottom: 1rem;">Criar / Editar Ficha de Artista</h3>
+            <form id="artist-form" class="admin-grid-form">
+              <input type="hidden" id="artist-id">
+              <div class="form-group">
+                <label class="form-label">Nome do Artista</label>
+                <input type="text" id="artist-name" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Ano de Início a Tatuar</label>
+                <input type="text" id="artist-year" class="form-control" placeholder="Ex: 2016">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Categoria</label>
+                <select id="artist-role-type" class="form-control">
+                  <option value="resident">Artista Residente</option>
+                  <option value="guest">Artista Convidado (Guest)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Disponibilidade</label>
+                <select id="artist-availability" class="form-control">
+                  <option value="available">Disponível</option>
+                  <option value="unavailable">Indisponível</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Foto de Topo (Artista a Tatuar)</label>
+                <input type="text" id="artist-hero-photo" class="form-control" placeholder="URL ou upload abaixo">
+                <input type="file" id="artist-hero-upload" class="form-control" style="margin-top: 0.4rem;" accept="image/*">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Foto de Retrato (Card)</label>
+                <input type="text" id="artist-portrait-photo" class="form-control" placeholder="URL ou upload abaixo">
+                <input type="file" id="artist-portrait-upload" class="form-control" style="margin-top: 0.4rem;" accept="image/*">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Instagram (URL completo)</label>
+                <input type="text" id="artist-instagram-url" class="form-control" placeholder="https://www.instagram.com/...">
+              </div>
+              <div class="form-group">
+                <label class="form-label">TikTok (URL completo)</label>
+                <input type="text" id="artist-tiktok-url" class="form-control" placeholder="https://www.tiktok.com/@...">
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">Especialidades (separadas por vírgula)</label>
+                <input type="text" id="artist-specialties" class="form-control" placeholder="Micro-Realismo, Fine Line, Black & Grey">
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">Pequeno Texto de Apresentação</label>
+                <textarea id="artist-bio" class="form-control" rows="3"></textarea>
+              </div>
+              <div class="form-group full-width" style="display: flex; gap: 0.75rem;">
+                <button type="submit" class="btn-primary">Guardar Artista</button>
+                <button type="button" id="artist-reset-btn" class="btn-outline" style="display: none;">Cancelar</button>
+              </div>
+            </form>
+          </div>
+          <div id="artists-admin-list" class="admin-cards-list"></div>
+        </section>
+
+        <!-- TAB: GUEST ARTISTS -->
+        <section id="tab-guests" class="admin-tab">
+          <div class="admin-panel" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <h3 style="margin-bottom: 0.25rem;">Visibilidade da Secção Guest Artists</h3>
+              <p style="font-size: 0.85rem;">Ligue ou desligue a exibição dos destaques de Guest Artists no site público.</p>
+            </div>
+            <label class="admin-switch">
+              <input type="checkbox" id="toggle-guest-section">
+              <span>Secção Activa no Site</span>
+            </label>
+          </div>
+          <div id="highlights-admin-list" class="admin-cards-list"></div>
+        </section>
+
+        <!-- TAB: TESTIMONIALS -->
+        <section id="tab-testimonials" class="admin-tab">
+          <div class="admin-panel">
+            <h3 style="margin-bottom: 1rem;">Adicionar / Editar Testemunho</h3>
+            <form id="testimonial-form" class="admin-grid-form">
+              <input type="hidden" id="test-id">
+              <div class="form-group">
+                <label class="form-label">Título</label>
+                <input type="text" id="test-title" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nome do Cliente</label>
+                <input type="text" id="test-author" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Estilo</label>
+                <input type="text" id="test-style" class="form-control" placeholder="Ex: Fine Line">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Artista Associado (opcional)</label>
+                <select id="test-artist" class="form-control"></select>
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">Foto (Upload ou URL)</label>
+                <input type="text" id="test-photo" class="form-control" placeholder="/uploads/... ou https://...">
+                <input type="file" id="test-photo-upload" class="form-control" style="margin-top: 0.4rem;" accept="image/*">
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">Texto do Testemunho</label>
+                <textarea id="test-text" class="form-control" rows="3" required></textarea>
+              </div>
+              <div class="form-group full-width" style="display: flex; gap: 0.75rem;">
+                <button type="submit" class="btn-primary">Guardar Testemunho</button>
+                <button type="button" id="test-reset-btn" class="btn-outline" style="display: none;">Cancelar</button>
+              </div>
+            </form>
+          </div>
+          <div id="testimonials-admin-list" class="admin-cards-list"></div>
+        </section>
+
+        <!-- TAB: SETTINGS -->
+        <section id="tab-settings" class="admin-tab">
+          <div class="admin-panel">
+            <h3 style="margin-bottom: 1.25rem;">Definições Gerais do Estúdio</h3>
+            <form id="settings-form" class="admin-grid-form">
+              <div class="form-group">
+                <label class="form-label">Número WhatsApp (com indicativo, ex: 351915401955)</label>
+                <input type="text" id="set-whatsapp" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Password de Pré-Visualização (Fase Cliente)</label>
+                <input type="text" id="set-preview-pass" class="form-control">
+              </div>
+              <div class="form-group full-width">
+                <label class="admin-check">
+                  <input type="checkbox" id="set-preview-active">
+                  <span>Exigir Password de Pré-Visualização ao abrir o site (desactive quando ficar público)</span>
+                </label>
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">Nova Password de Administrador (deixar vazio para manter a atual)</label>
+                <input type="password" id="set-admin-pass" class="form-control" placeholder="Mínimo 4 caracteres">
+              </div>
+              <div class="form-group full-width">
+                <button type="submit" class="btn-primary">Guardar Definições</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

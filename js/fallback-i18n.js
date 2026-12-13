@@ -4,7 +4,7 @@ window.MAGNA_I18N_BUNDLE = {
       "home": "Início",
       "artists": "Artistas Residentes",
       "guest_artists": "Guest Artists",
-      "protocol": "O Protocolo",
+      "testimonials": "Testemunhos",
       "contact": "Contactos",
       "get_quote": "Pedir Orçamento"
     },
@@ -26,18 +26,22 @@ window.MAGNA_I18N_BUNDLE = {
       "subtitle": "Residências temporárias de artistas internacionais e presenças em eventos de alta relevância.",
       "slots_available": "Vagas Disponíveis"
     },
-    "protocol": {
-      "section_tag": "MÉTODO & RIGOR TÉCNICO",
-      "title": "O Protocolo Magna Carta Tattoo",
-      "subtitle": "Da triagem anatómica à cura final: elevamos a tatuagem aos mais altos padrões de segurança e arte médica contemporânea.",
-      "step1_title": "01. Triagem & Estudo Anatómico",
-      "step1_desc": "Análise da curvatura muscular, dinâmica de movimento e tom cutâneo para assegurar que o desenho envelhece com harmonia estrutural.",
-      "step2_title": "02. Desenho Exclusivo & Revelação",
-      "step2_desc": "Cada projeto é autoral. O cliente aprova as proporções exatas diretamente sobre o corpo com stencil milimétrico de alta definição.",
-      "step3_title": "03. Execução & Biosegurança",
-      "step3_desc": "Agulhas descartáveis micro-calibradas, barreira de proteção de grau médico e pigmentos estéreis 100% em conformidade com as normas EU Reach.",
-      "step4_title": "04. Kit de Cura & Auditoria",
-      "step4_desc": "Acompanhamento do processo regenerativo com filme dérmico de segunda pele e consulta de revisão pós-cicatrização sem custos adicionais."
+    "testimonials": {
+      "section_tag": "VOZES DO ESTÚDIO",
+      "title": "Testemunhos de Clientes",
+      "subtitle": "Histórias reais de quem confiou a sua pele ao rigor técnico e artístico da Magna Carta Tattoo.",
+      "card1_title": "Precisão além do imaginado",
+      "card1_text": "\"Desde a primeira consulta senti um cuidado absoluto com a anatomia do braço. O detalhe do micro-realismo superou todas as expectativas.\"",
+      "card1_author": "Diogo M.",
+      "card1_style": "Micro-Realismo",
+      "card2_title": "Traço fino e ambiente sereno",
+      "card2_text": "\"Um espaço que parece uma galeria de arte privada. A equipa transmitiu-me tranquilidade do início ao fim e a cicatrização foi impecável.\"",
+      "card2_author": "Inês S.",
+      "card2_style": "Fine Line",
+      "card3_title": "Blackwork com alma neoclássica",
+      "card3_text": "\"Viajei de propósito até ao Parque das Nações para este projeto e voltaria sem hesitar. Profissionalismo raro em cada detalhe.\"",
+      "card3_author": "Rafael C.",
+      "card3_style": "Blackwork"
     },
     "residents": {
       "section_tag": "A EQUIPA TITULAR",
@@ -92,7 +96,7 @@ window.MAGNA_I18N_BUNDLE = {
       "home": "Home",
       "artists": "Resident Artists",
       "guest_artists": "Guest Artists",
-      "protocol": "The Protocol",
+      "testimonials": "Testimonials",
       "contact": "Contact",
       "get_quote": "Request Quote"
     },
@@ -114,18 +118,22 @@ window.MAGNA_I18N_BUNDLE = {
       "subtitle": "Temporary residencies by renowned international artists and appearances at major events.",
       "slots_available": "Available Spots"
     },
-    "protocol": {
-      "section_tag": "METHOD & RIGOR",
-      "title": "The Magna Carta Tattoo Protocol",
-      "subtitle": "From anatomical assessment to final healing: elevating tattoo craft to contemporary safety and gallery standards.",
-      "step1_title": "01. Anatomical Triage & Study",
-      "step1_desc": "Analysis of muscular curvature, motion dynamics, and skin undertones to ensure artwork ages with structural harmony.",
-      "step2_title": "02. Bespoke Design & Reveal",
-      "step2_desc": "Each project is unique. The client approves exact proportions directly on the body using millimeter-accurate stencils.",
-      "step3_title": "03. Execution & Biosecurity",
-      "step3_desc": "Micro-calibrated single-use needles, medical-grade barriers, and 100% EU Reach certified sterile pigments.",
-      "step4_title": "04. Healing Kit & Audit",
-      "step4_desc": "Comprehensive follow-up with second-skin medical film and an optional post-healing revision session at no extra fee."
+    "testimonials": {
+      "section_tag": "CLIENT STORIES",
+      "title": "Client Testimonials",
+      "subtitle": "Real experiences from clients who trusted their skin to Magna Carta Tattoo's artistic and technical precision.",
+      "card1_title": "Precision beyond expectations",
+      "card1_text": "\"From the very first consultation, the anatomical placement was meticulous. The micro-realism detail exceeded everything I envisioned.\"",
+      "card1_author": "Diogo M.",
+      "card1_style": "Micro-Realism",
+      "card2_title": "Delicate linework & calm studio",
+      "card2_text": "\"It feels like a private art gallery. The team made me feel completely at ease from start to finish, and the healing was effortless.\"",
+      "card2_author": "Inês S.",
+      "card2_style": "Fine Line",
+      "card3_title": "Neoclassical blackwork mastery",
+      "card3_text": "\"I travelled to Parque das Nações specifically for this piece and would do it again in a heartbeat. Rare professionalism in every detail.\"",
+      "card3_author": "Rafael C.",
+      "card3_style": "Blackwork"
     },
     "residents": {
       "section_tag": "THE RESIDENT COLLECTIVE",
@@ -180,7 +188,7 @@ window.MAGNA_I18N_BUNDLE = {
       "home": "Inicio",
       "artists": "Artistas Residentes",
       "guest_artists": "Guest Artists",
-      "protocol": "El Protocolo",
+      "testimonials": "Testimonios",
       "contact": "Contacto",
       "get_quote": "Pedir Presupuesto"
     },
@@ -202,18 +210,22 @@ window.MAGNA_I18N_BUNDLE = {
       "subtitle": "Residencias temporales de artistas internacionales y presencia en eventos de alto nivel.",
       "slots_available": "Plazas Disponibles"
     },
-    "protocol": {
-      "section_tag": "MÉTODO Y RIGOR TÉCNICO",
-      "title": "El Protocolo Magna Carta Tattoo",
-      "subtitle": "Del triaje anatómico a la cura final: elevamos el tatuaje a los más altos estándares de bioseguridad y arte.",
-      "step1_title": "01. Triaje y Estudio Anatómico",
-      "step1_desc": "Análisis muscular y de movimiento para garantizar que la pieza envejece con perfecta armonía.",
-      "step2_title": "02. Diseño a Medida y Revelación",
-      "step2_desc": "Cada proyecto es único y se aprueba directamente sobre la piel con plantilla milimétrica.",
-      "step3_title": "03. Ejecución y Bioseguridad",
-      "step3_desc": "Agujas estériles de un solo uso y tintas certificadas bajo normativa europea EU Reach.",
-      "step4_title": "04. Kit de Regeneración y Seguimiento",
-      "step4_desc": "Seguimiento con apósito dérmico y revisión post-cicatrización sin coste añadido."
+    "testimonials": {
+      "section_tag": "VOCES DEL ESTUDIO",
+      "title": "Testimonios de Clientes",
+      "subtitle": "Historias reales de quienes confiaron su piel al rigor técnico y artístico de Magna Carta Tattoo.",
+      "card1_title": "Precisión más allá de lo esperado",
+      "card1_text": "\"Desde la primera consulta sentí un cuidado absoluto por la anatomía del brazo. El detalle del micro-realismo superó mis expectativas.\"",
+      "card1_author": "Diogo M.",
+      "card1_style": "Micro-Realismo",
+      "card2_title": "Trazo fino y ambiente sereno",
+      "card2_text": "\"Un espacio que parece una galería de arte privada. El equipo me transmitió tranquilidad de principio a fin y la curación fue impecable.\"",
+      "card2_author": "Inês S.",
+      "card2_style": "Fine Line",
+      "card3_title": "Blackwork con alma neoclásica",
+      "card3_text": "\"Viajé expresamente hasta Parque das Nações para este proyecto y volvería sin dudarlo. Profesionalidad excepcional en cada detalle.\"",
+      "card3_author": "Rafael C.",
+      "card3_style": "Blackwork"
     },
     "residents": {
       "section_tag": "EL EQUIPO RESIDENTE",
@@ -268,7 +280,7 @@ window.MAGNA_I18N_BUNDLE = {
       "home": "Accueil",
       "artists": "Artistes Résidents",
       "guest_artists": "Guest Artists",
-      "protocol": "Le Protocole",
+      "testimonials": "Témoignages",
       "contact": "Contact",
       "get_quote": "Devis & Rendez-vous"
     },
@@ -290,18 +302,22 @@ window.MAGNA_I18N_BUNDLE = {
       "subtitle": "Résidences exclusives d'artistes internationaux et participations aux plus grands salons.",
       "slots_available": "Créneaux Disponibles"
     },
-    "protocol": {
-      "section_tag": "MÉTHODE & RIGUEUR",
-      "title": "Le Protocole Magna Carta Tattoo",
-      "subtitle": "De l'étude anatomique à la cicatrisation: élever l'art du tatouage aux normes médicales et de galerie les plus exigeantes.",
-      "step1_title": "01. Diagnostic & Étude Anatomique",
-      "step1_desc": "Analyse des lignes musculaires et de la morphologie afin d'assurer un vieillissement harmonieux de la pièce.",
-      "step2_title": "02. Dessin Unique & Validation",
-      "step2_desc": "Chaque projet est sur mesure. Le client valide les proportions exactes directement sur le corps au millimètre près.",
-      "step3_title": "03. Réalisation & Biosécurité",
-      "step3_desc": "Aiguilles stériles à usage unique, barrières médicales et encres certifiées 100% conformes aux normes EU Reach.",
-      "step4_title": "04. Kit de Soin & Contrôle",
-      "step4_desc": "Accompagnement post-séance avec pansement seconde peau et contrôle de cicatrisation sans frais supplémentaires."
+    "testimonials": {
+      "section_tag": "VOIX DU STUDIO",
+      "title": "Témoignages Clients",
+      "subtitle": "Des retours authentiques de clients ayant confié leur peau à la précision artistique de Magna Carta Tattoo.",
+      "card1_title": "Une précision au-delà de mes attentes",
+      "card1_text": "\"Dès la première consultation, le placement anatomique a été minutieux. Les détails du micro-réalisme sont extraordinaires.\"",
+      "card1_author": "Diogo M.",
+      "card1_style": "Micro-Réalisme",
+      "card2_title": "Trait fin et atmosphère sereine",
+      "card2_text": "\"Un lieu qui ressemble à une galerie d'art privée. L'équipe m'a mise en confiance du début à la fin et la cicatrisation fut parfaite.\"",
+      "card2_author": "Inês S.",
+      "card2_style": "Fine Line",
+      "card3_title": "Blackwork d'inspiration néoclassique",
+      "card3_text": "\"J'ai fait le déplacement jusqu'au Parque das Nações pour ce projet et je reviendrais sans hésiter. Un professionnalisme rare.\"",
+      "card3_author": "Rafael C.",
+      "card3_style": "Blackwork"
     },
     "residents": {
       "section_tag": "L'ÉQUIPE RÉSIDENTE",

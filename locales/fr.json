@@ -3,7 +3,7 @@
     "home": "Accueil",
     "artists": "Artistes Résidents",
     "guest_artists": "Guest Artists",
-    "protocol": "Le Protocole",
+    "testimonials": "Témoignages",
     "contact": "Contact",
     "get_quote": "Devis & Rendez-vous"
   },
@@ -25,18 +25,22 @@
     "subtitle": "Résidences exclusives d'artistes internationaux et participations aux plus grands salons.",
     "slots_available": "Créneaux Disponibles"
   },
-  "protocol": {
-    "section_tag": "MÉTHODE & RIGUEUR",
-    "title": "Le Protocole Magna Carta Tattoo",
-    "subtitle": "De l'étude anatomique à la cicatrisation: élever l'art du tatouage aux normes médicales et de galerie les plus exigeantes.",
-    "step1_title": "01. Diagnostic & Étude Anatomique",
-    "step1_desc": "Analyse des lignes musculaires et de la morphologie afin d'assurer un vieillissement harmonieux de la pièce.",
-    "step2_title": "02. Dessin Unique & Validation",
-    "step2_desc": "Chaque projet est sur mesure. Le client valide les proportions exactes directement sur le corps au millimètre près.",
-    "step3_title": "03. Réalisation & Biosécurité",
-    "step3_desc": "Aiguilles stériles à usage unique, barrières médicales et encres certifiées 100% conformes aux normes EU Reach.",
-    "step4_title": "04. Kit de Soin & Contrôle",
-    "step4_desc": "Accompagnement post-séance avec pansement seconde peau et contrôle de cicatrisation sans frais supplémentaires."
+  "testimonials": {
+    "section_tag": "VOIX DU STUDIO",
+    "title": "Témoignages Clients",
+    "subtitle": "Des retours authentiques de clients ayant confié leur peau à la précision artistique de Magna Carta Tattoo.",
+    "card1_title": "Une précision au-delà de mes attentes",
+    "card1_text": "\"Dès la première consultation, le placement anatomique a été minutieux. Les détails du micro-réalisme sont extraordinaires.\"",
+    "card1_author": "Diogo M.",
+    "card1_style": "Micro-Réalisme",
+    "card2_title": "Trait fin et atmosphère sereine",
+    "card2_text": "\"Un lieu qui ressemble à une galerie d'art privée. L'équipe m'a mise en confiance du début à la fin et la cicatrisation fut parfaite.\"",
+    "card2_author": "Inês S.",
+    "card2_style": "Fine Line",
+    "card3_title": "Blackwork d'inspiration néoclassique",
+    "card3_text": "\"J'ai fait le déplacement jusqu'au Parque das Nações pour ce projet et je reviendrais sans hésiter. Un professionnalisme rare.\"",
+    "card3_author": "Rafael C.",
+    "card3_style": "Blackwork"
   },
   "residents": {
     "section_tag": "L'ÉQUIPE RÉSIDENTE",

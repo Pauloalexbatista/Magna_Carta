@@ -3,7 +3,7 @@
     "home": "Home",
     "artists": "Resident Artists",
     "guest_artists": "Guest Artists",
-    "protocol": "The Protocol",
+    "testimonials": "Testimonials",
     "contact": "Contact",
     "get_quote": "Request Quote"
   },
@@ -25,18 +25,22 @@
     "subtitle": "Temporary residencies by renowned international artists and appearances at major events.",
     "slots_available": "Available Spots"
   },
-  "protocol": {
-    "section_tag": "METHOD & RIGOR",
-    "title": "The Magna Carta Tattoo Protocol",
-    "subtitle": "From anatomical assessment to final healing: elevating tattoo craft to contemporary safety and gallery standards.",
-    "step1_title": "01. Anatomical Triage & Study",
-    "step1_desc": "Analysis of muscular curvature, motion dynamics, and skin undertones to ensure artwork ages with structural harmony.",
-    "step2_title": "02. Bespoke Design & Reveal",
-    "step2_desc": "Each project is unique. The client approves exact proportions directly on the body using millimeter-accurate stencils.",
-    "step3_title": "03. Execution & Biosecurity",
-    "step3_desc": "Micro-calibrated single-use needles, medical-grade barriers, and 100% EU Reach certified sterile pigments.",
-    "step4_title": "04. Healing Kit & Audit",
-    "step4_desc": "Comprehensive follow-up with second-skin medical film and an optional post-healing revision session at no extra fee."
+  "testimonials": {
+    "section_tag": "CLIENT STORIES",
+    "title": "Client Testimonials",
+    "subtitle": "Real experiences from clients who trusted their skin to Magna Carta Tattoo's artistic and technical precision.",
+    "card1_title": "Precision beyond expectations",
+    "card1_text": "\"From the very first consultation, the anatomical placement was meticulous. The micro-realism detail exceeded everything I envisioned.\"",
+    "card1_author": "Diogo M.",
+    "card1_style": "Micro-Realism",
+    "card2_title": "Delicate linework & calm studio",
+    "card2_text": "\"It feels like a private art gallery. The team made me feel completely at ease from start to finish, and the healing was effortless.\"",
+    "card2_author": "Inês S.",
+    "card2_style": "Fine Line",
+    "card3_title": "Neoclassical blackwork mastery",
+    "card3_text": "\"I travelled to Parque das Nações specifically for this piece and would do it again in a heartbeat. Rare professionalism in every detail.\"",
+    "card3_author": "Rafael C.",
+    "card3_style": "Blackwork"
   },
   "residents": {
     "section_tag": "THE RESIDENT COLLECTIVE",

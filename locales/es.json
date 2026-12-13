@@ -3,7 +3,7 @@
     "home": "Inicio",
     "artists": "Artistas Residentes",
     "guest_artists": "Guest Artists",
-    "protocol": "El Protocolo",
+    "testimonials": "Testimonios",
     "contact": "Contacto",
     "get_quote": "Pedir Presupuesto"
   },
@@ -25,18 +25,22 @@
     "subtitle": "Residencias temporales de artistas internacionales y presencia en eventos de alto nivel.",
     "slots_available": "Plazas Disponibles"
   },
-  "protocol": {
-    "section_tag": "MÉTODO Y RIGOR TÉCNICO",
-    "title": "El Protocolo Magna Carta Tattoo",
-    "subtitle": "Del triaje anatómico a la cura final: elevamos el tatuaje a los más altos estándares de bioseguridad y arte.",
-    "step1_title": "01. Triaje y Estudio Anatómico",
-    "step1_desc": "Análisis muscular y de movimiento para garantizar que la pieza envejece con perfecta armonía.",
-    "step2_title": "02. Diseño a Medida y Revelación",
-    "step2_desc": "Cada proyecto es único y se aprueba directamente sobre la piel con plantilla milimétrica.",
-    "step3_title": "03. Ejecución y Bioseguridad",
-    "step3_desc": "Agujas estériles de un solo uso y tintas certificadas bajo normativa europea EU Reach.",
-    "step4_title": "04. Kit de Regeneración y Seguimiento",
-    "step4_desc": "Seguimiento con apósito dérmico y revisión post-cicatrización sin coste añadido."
+  "testimonials": {
+    "section_tag": "VOCES DEL ESTUDIO",
+    "title": "Testimonios de Clientes",
+    "subtitle": "Historias reales de quienes confiaron su piel al rigor técnico y artístico de Magna Carta Tattoo.",
+    "card1_title": "Precisión más allá de lo esperado",
+    "card1_text": "\"Desde la primera consulta sentí un cuidado absoluto por la anatomía del brazo. El detalle del micro-realismo superó mis expectativas.\"",
+    "card1_author": "Diogo M.",
+    "card1_style": "Micro-Realismo",
+    "card2_title": "Trazo fino y ambiente sereno",
+    "card2_text": "\"Un espacio que parece una galería de arte privada. El equipo me transmitió tranquilidad de principio a fin y la curación fue impecable.\"",
+    "card2_author": "Inês S.",
+    "card2_style": "Fine Line",
+    "card3_title": "Blackwork con alma neoclásica",
+    "card3_text": "\"Viajé expresamente hasta Parque das Nações para este proyecto y volvería sin dudarlo. Profesionalidad excepcional en cada detalle.\"",
+    "card3_author": "Rafael C.",
+    "card3_style": "Blackwork"
   },
   "residents": {
     "section_tag": "EL EQUIPO RESIDENTE",
