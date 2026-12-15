@@ -3,6 +3,7 @@
     "home": "Home",
     "artists": "Resident Artists",
     "guest_artists": "Guest Artists",
+    "about": "About Us",
     "testimonials": "Testimonials",
     "contact": "Contact",
     "get_quote": "Request Quote"
@@ -24,6 +25,11 @@
     "title": "Guest Artists & Conventions",
     "subtitle": "Temporary residencies by renowned international artists and appearances at major events.",
     "slots_available": "Available Spots"
+  },
+  "about": {
+    "section_tag": "THE STUDIO • LX 23",
+    "title": "About Us",
+    "text": "Magna Carta is a professional tattoo studio founded in 2023."
   },
   "testimonials": {
     "section_tag": "CLIENT STORIES",

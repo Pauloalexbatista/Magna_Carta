@@ -3,6 +3,7 @@
     "home": "Inicio",
     "artists": "Artistas Residentes",
     "guest_artists": "Guest Artists",
+    "about": "Sobre Nosotros",
     "testimonials": "Testimonios",
     "contact": "Contacto",
     "get_quote": "Pedir Presupuesto"
@@ -24,6 +25,11 @@
     "title": "Guest Artists y Convenciones",
     "subtitle": "Residencias temporales de artistas internacionales y presencia en eventos de alto nivel.",
     "slots_available": "Plazas Disponibles"
+  },
+  "about": {
+    "section_tag": "EL ESTUDIO • LX 23",
+    "title": "Sobre Nosotros",
+    "text": "Magna Carta es un estudio profesional de tatuajes fundado en 2023."
   },
   "testimonials": {
     "section_tag": "VOCES DEL ESTUDIO",

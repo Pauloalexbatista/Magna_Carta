@@ -274,6 +274,7 @@ function setupForms() {
       whatsapp_number: document.getElementById('set-whatsapp').value.trim(),
       preview_password: document.getElementById('set-preview-pass').value.trim(),
       preview_gate_active: document.getElementById('set-preview-active').checked,
+      about_text: document.getElementById('set-about-text').value.trim(),
       new_admin_password: document.getElementById('set-admin-pass').value.trim()
     };
     await api('/api/admin/settings', { method: 'PUT', body: JSON.stringify(payload) });
@@ -559,4 +560,5 @@ function renderSettings() {
   document.getElementById('set-whatsapp').value = adminData.settings.whatsapp_number || '351915401955';
   document.getElementById('set-preview-pass').value = adminData.settings.preview_password || 'magnacarta2026';
   document.getElementById('set-preview-active').checked = !!adminData.settings.preview_gate_active;
+  document.getElementById('set-about-text').value = adminData.settings.about_text || 'A Magna Carta é um estúdio profissional de tatuagens fundado em 2023.';
 }

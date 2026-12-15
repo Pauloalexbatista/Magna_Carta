@@ -4,6 +4,7 @@ window.MAGNA_I18N_BUNDLE = {
       "home": "Início",
       "artists": "Artistas Residentes",
       "guest_artists": "Guest Artists",
+      "about": "Sobre Nós",
       "testimonials": "Testemunhos",
       "contact": "Contactos",
       "get_quote": "Pedir Orçamento"
@@ -25,6 +26,11 @@ window.MAGNA_I18N_BUNDLE = {
       "title": "Guest Artists & Convenções",
       "subtitle": "Residências temporárias de artistas internacionais e presenças em eventos de alta relevância.",
       "slots_available": "Vagas Disponíveis"
+    },
+    "about": {
+      "section_tag": "O ESTÚDIO • LX 23",
+      "title": "Sobre Nós",
+      "text": "A Magna Carta é um estúdio profissional de tatuagens fundado em 2023."
     },
     "testimonials": {
       "section_tag": "VOZES DO ESTÚDIO",
@@ -96,6 +102,7 @@ window.MAGNA_I18N_BUNDLE = {
       "home": "Home",
       "artists": "Resident Artists",
       "guest_artists": "Guest Artists",
+      "about": "About Us",
       "testimonials": "Testimonials",
       "contact": "Contact",
       "get_quote": "Request Quote"
@@ -117,6 +124,11 @@ window.MAGNA_I18N_BUNDLE = {
       "title": "Guest Artists & Conventions",
       "subtitle": "Temporary residencies by renowned international artists and appearances at major events.",
       "slots_available": "Available Spots"
+    },
+    "about": {
+      "section_tag": "THE STUDIO • LX 23",
+      "title": "About Us",
+      "text": "Magna Carta is a professional tattoo studio founded in 2023."
     },
     "testimonials": {
       "section_tag": "CLIENT STORIES",
@@ -188,6 +200,7 @@ window.MAGNA_I18N_BUNDLE = {
       "home": "Inicio",
       "artists": "Artistas Residentes",
       "guest_artists": "Guest Artists",
+      "about": "Sobre Nosotros",
       "testimonials": "Testimonios",
       "contact": "Contacto",
       "get_quote": "Pedir Presupuesto"
@@ -209,6 +222,11 @@ window.MAGNA_I18N_BUNDLE = {
       "title": "Guest Artists y Convenciones",
       "subtitle": "Residencias temporales de artistas internacionales y presencia en eventos de alto nivel.",
       "slots_available": "Plazas Disponibles"
+    },
+    "about": {
+      "section_tag": "EL ESTUDIO • LX 23",
+      "title": "Sobre Nosotros",
+      "text": "Magna Carta es un estudio profesional de tatuajes fundado en 2023."
     },
     "testimonials": {
       "section_tag": "VOCES DEL ESTUDIO",
@@ -280,6 +298,7 @@ window.MAGNA_I18N_BUNDLE = {
       "home": "Accueil",
       "artists": "Artistes Résidents",
       "guest_artists": "Guest Artists",
+      "about": "À Propos",
       "testimonials": "Témoignages",
       "contact": "Contact",
       "get_quote": "Devis & Rendez-vous"
@@ -301,6 +320,11 @@ window.MAGNA_I18N_BUNDLE = {
       "title": "Guest Artists & Conventions",
       "subtitle": "Résidences exclusives d'artistes internationaux et participations aux plus grands salons.",
       "slots_available": "Créneaux Disponibles"
+    },
+    "about": {
+      "section_tag": "LE STUDIO • LX 23",
+      "title": "À Propos",
+      "text": "Magna Carta est un studio de tatouage professionnel fondé en 2023."
     },
     "testimonials": {
       "section_tag": "VOIX DU STUDIO",

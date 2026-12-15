@@ -3,6 +3,7 @@
     "home": "Accueil",
     "artists": "Artistes Résidents",
     "guest_artists": "Guest Artists",
+    "about": "À Propos",
     "testimonials": "Témoignages",
     "contact": "Contact",
     "get_quote": "Devis & Rendez-vous"
@@ -24,6 +25,11 @@
     "title": "Guest Artists & Conventions",
     "subtitle": "Résidences exclusives d'artistes internationaux et participations aux plus grands salons.",
     "slots_available": "Créneaux Disponibles"
+  },
+  "about": {
+    "section_tag": "LE STUDIO • LX 23",
+    "title": "À Propos",
+    "text": "Magna Carta est un studio de tatouage professionnel fondé en 2023."
   },
   "testimonials": {
     "section_tag": "VOIX DU STUDIO",

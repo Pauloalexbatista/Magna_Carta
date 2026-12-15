@@ -209,7 +209,8 @@ app.get('/api/site-data', (_req, res) => {
     settings: {
       whatsapp_number: getSetting('whatsapp_number', '351915401955'),
       guest_section_active: getSetting('guest_section_active', '1') === '1',
-      preview_gate_active: getSetting('preview_gate_active', '1') === '1'
+      preview_gate_active: getSetting('preview_gate_active', '1') === '1',
+      about_text: getSetting('about_text', 'A Magna Carta é um estúdio profissional de tatuagens fundado em 2023.')
     },
     carousel,
     gallery,
@@ -305,6 +306,7 @@ app.get('/api/admin/overview', requireAdmin, (_req, res) => {
       guest_section_active: getSetting('guest_section_active', '1') === '1',
       preview_gate_active: getSetting('preview_gate_active', '1') === '1',
       preview_password: getSetting('preview_password', 'magnacarta2026'),
+      about_text: getSetting('about_text', 'A Magna Carta é um estúdio profissional de tatuagens fundado em 2023.'),
       admin_username: getSetting('admin_username', 'admin')
     }
   });
@@ -627,6 +629,9 @@ app.put('/api/admin/settings', requireAdmin, (req, res) => {
   }
   if (b.preview_password) {
     setSetting('preview_password', String(b.preview_password).trim());
+  }
+  if (b.about_text !== undefined) {
+    setSetting('about_text', String(b.about_text).trim());
   }
   if (b.new_admin_password && String(b.new_admin_password).trim().length >= 4) {
     setSetting('admin_password_hash', hashPassword(String(b.new_admin_password).trim()));

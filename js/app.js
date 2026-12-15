@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   await loadSiteData();
 
   applyWhatsAppLinks();
+  applyAboutText();
   renderHeroCarousel();
   setupGalleryFilters();
   renderGallery();
@@ -77,6 +78,13 @@ function applyWhatsAppLinks() {
   document.querySelectorAll('[data-whatsapp-btn]').forEach((el) => {
     el.setAttribute('href', url);
   });
+}
+
+function applyAboutText() {
+  const el = document.getElementById('about-us-text');
+  if (el && siteState.settings && siteState.settings.about_text) {
+    el.textContent = siteState.settings.about_text;
+  }
 }
 
 // ==========================================

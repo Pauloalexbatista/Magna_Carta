@@ -3,6 +3,7 @@
     "home": "Início",
     "artists": "Artistas Residentes",
     "guest_artists": "Guest Artists",
+    "about": "Sobre Nós",
     "testimonials": "Testemunhos",
     "contact": "Contactos",
     "get_quote": "Pedir Orçamento"
@@ -24,6 +25,11 @@
     "title": "Guest Artists & Convenções",
     "subtitle": "Residências temporárias de artistas internacionais e presenças em eventos de alta relevância.",
     "slots_available": "Vagas Disponíveis"
+  },
+  "about": {
+    "section_tag": "O ESTÚDIO • LX 23",
+    "title": "Sobre Nós",
+    "text": "A Magna Carta é um estúdio profissional de tatuagens fundado em 2023."
   },
   "testimonials": {
     "section_tag": "VOZES DO ESTÚDIO",

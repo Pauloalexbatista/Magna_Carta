@@ -1713,3 +1713,31 @@ textarea.form-control {
     gap: 0.2rem;
   }
 }
+
+
+/* ========================================== */
+/* ABOUT US / SOBRE NÓS SECTION               */
+/* ========================================== */
+.about-editorial-box {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 2.5rem;
+  align-items: center;
+  border-left: 2px solid var(--accent-gold);
+  padding-left: 2rem;
+}
+
+.about-lead {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+  .about-editorial-box {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding-left: 1.25rem;
+  }
+}
