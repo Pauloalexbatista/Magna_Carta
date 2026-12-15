@@ -85,6 +85,10 @@ function applyAboutText() {
   if (el && siteState.settings && siteState.settings.about_text) {
     el.textContent = siteState.settings.about_text;
   }
+  const photoEl = document.getElementById('about-us-photo');
+  if (photoEl && siteState.settings && siteState.settings.about_photo) {
+    photoEl.src = siteState.settings.about_photo;
+  }
 }
 
 // ==========================================

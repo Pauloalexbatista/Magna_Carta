@@ -166,6 +166,14 @@ function setupForms() {
     showToast('Foto do testemunho carregada');
   });
 
+  document.getElementById('set-about-photo-upload').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const res = await uploadFile(file);
+    document.getElementById('set-about-photo').value = res.url;
+    showToast('Foto da equipa carregada');
+  });
+
   // Media form submit
   document.getElementById('media-form').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -275,6 +283,7 @@ function setupForms() {
       preview_password: document.getElementById('set-preview-pass').value.trim(),
       preview_gate_active: document.getElementById('set-preview-active').checked,
       about_text: document.getElementById('set-about-text').value.trim(),
+      about_photo: document.getElementById('set-about-photo').value.trim(),
       new_admin_password: document.getElementById('set-admin-pass').value.trim()
     };
     await api('/api/admin/settings', { method: 'PUT', body: JSON.stringify(payload) });
@@ -560,5 +569,6 @@ function renderSettings() {
   document.getElementById('set-whatsapp').value = adminData.settings.whatsapp_number || '351915401955';
   document.getElementById('set-preview-pass').value = adminData.settings.preview_password || 'magnacarta2026';
   document.getElementById('set-preview-active').checked = !!adminData.settings.preview_gate_active;
-  document.getElementById('set-about-text').value = adminData.settings.about_text || 'A Magna Carta é um estúdio profissional de tatuagens fundado em 2023.';
+  document.getElementById('set-about-text').value = adminData.settings.about_text || '';
+  document.getElementById('set-about-photo').value = adminData.settings.about_photo || '';
 }

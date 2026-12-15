@@ -130,7 +130,14 @@ function seedIfEmpty() {
   setSettingIfMissing('guest_section_active', '1');
   setSettingIfMissing('preview_gate_active', '1');
   setSettingIfMissing('preview_password', 'magnacarta2026');
-  setSettingIfMissing('about_text', 'A Magna Carta é um estúdio profissional de tatuagens fundado em 2023.');
+  setSettingIfMissing(
+    'about_text',
+    'A Magna Carta é um estúdio profissional de tatuagens fundado em 2023.\n\nMergulhamos na individualidade artística e na procura pela excelência.\nAcreditamos que uma tatuagem não é apenas um desenho na pele, mas uma expressão que fala sobre nós.\nO nosso compromisso é dar vida à tua ideia e entregar-te a melhor tattoo possível.\n\nVamos falar sobre a tua próxima tattoo!'
+  );
+  setSettingIfMissing(
+    'about_photo',
+    'https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=1200&q=80'
+  );
   setSettingIfMissing('admin_username', 'admin');
   setSettingIfMissing('admin_password_hash', hashPassword(process.env.ADMIN_PASSWORD || 'magnacarta2026'));
 

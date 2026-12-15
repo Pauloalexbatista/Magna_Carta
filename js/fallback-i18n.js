@@ -30,7 +30,7 @@ window.MAGNA_I18N_BUNDLE = {
     "about": {
       "section_tag": "O ESTÚDIO • LX 23",
       "title": "Sobre Nós",
-      "text": "A Magna Carta é um estúdio profissional de tatuagens fundado em 2023."
+      "text": "A Magna Carta é um estúdio profissional de tatuagens fundado em 2023.\n\nMergulhamos na individualidade artística e na procura pela excelência.\nAcreditamos que uma tatuagem não é apenas um desenho na pele, mas uma expressão que fala sobre nós.\nO nosso compromisso é dar vida à tua ideia e entregar-te a melhor tattoo possível.\n\nVamos falar sobre a tua próxima tattoo!"
     },
     "testimonials": {
       "section_tag": "VOZES DO ESTÚDIO",
@@ -128,7 +128,7 @@ window.MAGNA_I18N_BUNDLE = {
     "about": {
       "section_tag": "THE STUDIO • LX 23",
       "title": "About Us",
-      "text": "Magna Carta is a professional tattoo studio founded in 2023."
+      "text": "Magna Carta is a professional tattoo studio founded in 2023.\n\nWe dive deep into artistic individuality and the pursuit of excellence.\nWe believe a tattoo is not just a drawing on the skin, but an expression that speaks about who we are.\nOur commitment is to bring your idea to life and deliver the best possible tattoo.\n\nLet's talk about your next tattoo!"
     },
     "testimonials": {
       "section_tag": "CLIENT STORIES",
@@ -226,7 +226,7 @@ window.MAGNA_I18N_BUNDLE = {
     "about": {
       "section_tag": "EL ESTUDIO • LX 23",
       "title": "Sobre Nosotros",
-      "text": "Magna Carta es un estudio profesional de tatuajes fundado en 2023."
+      "text": "Magna Carta es un estudio profesional de tatuajes fundado en 2023.\n\nNos sumergimos en la individualidad artística y en la búsqueda de la excelencia.\nCreemos que un tatuaje no es solo un dibujo en la piel, sino una expresión que habla sobre nosotros.\nNuestro compromiso es dar vida a tu idea y entregarte el mejor tatuaje posible.\n\n¡Hablemos sobre tu próximo tatuaje!"
     },
     "testimonials": {
       "section_tag": "VOCES DEL ESTUDIO",
@@ -324,7 +324,7 @@ window.MAGNA_I18N_BUNDLE = {
     "about": {
       "section_tag": "LE STUDIO • LX 23",
       "title": "À Propos",
-      "text": "Magna Carta est un studio de tatouage professionnel fondé en 2023."
+      "text": "Magna Carta est un studio de tatouage professionnel fondé en 2023.\n\nNous plongeons dans l'individualité artistique et la recherche de l'excellence.\nNous croyons qu'un tatouage n'est pas seulement un dessin sur la peau, mais une expression qui parle de nous.\nNotre engagement est de donner vie à votre idée et de vous offrir le meilleur tatouage possible.\n\nParlons de votre prochain tatouage !"
     },
     "testimonials": {
       "section_tag": "VOIX DU STUDIO",
