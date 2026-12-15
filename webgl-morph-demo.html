@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magna Carta — Galeria Atelier (3 Capítulos · WebGL)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+
+
+  <style>
+    :root {
+      --bg: #050506;
+      --bone: #ede8df;
+      --bone-muted: rgba(237, 232, 223, 0.65);
+      --gold: #c8a464;
+      --crimson: #c9302c;
+      --display: 'Cinzel', serif;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --mono: 'Space Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--bone);
+      font-family: var(--serif);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    #webgl-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    /* Subtle dark vignette so typography is always legible */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background:
+        radial-gradient(circle at 60% 45%, transparent 25%, rgba(5, 5, 6, 0.72) 85%),
+        linear-gradient(to top, rgba(5, 5, 6, 0.9) 0%, transparent 28%);
+    }
+
+    /* Top HUD */
+    .top-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 10;
+      padding: 24px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      pointer-events: auto;
+    }
+    .brand img { height: 26px; width: auto; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(200, 164, 100, 0.35);
+      background: rgba(5, 5, 6, 0.55);
+      backdrop-filter: blur(8px);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Emotional Story Overlay (Left-bottom editorial placement, never blocks center art) */
+    .story-panel {
+      position: fixed;
+      left: 44px;
+      bottom: 112px;
+      z-index: 10;
+      max-width: 480px;
+      pointer-events: none;
+    }
+    .story-act {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+      transition: opacity 0.3s ease;
+    }
+    .story-title {
+      font-family: var(--display);
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: 0.03em;
+      margin-bottom: 14px;
+      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.85);
+    }
+    .story-quote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+      line-height: 1.45;
+      color: var(--bone-muted);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Bottom Cinema Control Bar */
+    .controls-bar {
+      position: fixed;
+      left: 44px;
+      right: 44px;
+      bottom: 28px;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: rgba(10, 10, 13, 0.72);
+      border: 1px solid rgba(237, 232, 223, 0.14);
+      backdrop-filter: blur(12px);
+      padding: 14px 22px;
+      border-radius: 999px;
+    }
+    .ctrl-btn {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--bone);
+      border: 1px solid rgba(237, 232, 223, 0.25);
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.25s;
+    }
+    .ctrl-btn:hover, .ctrl-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(200, 164, 100, 0.12);
+    }
+    .scrubber-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .scrubber-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bone-muted);
+      white-space: nowrap;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--crimson);
+      cursor: pointer;
+    }
+
+    .chapter-nav {
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    .chap-btn {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: rgba(5, 5, 6, 0.65);
+      color: var(--bone-muted);
+      border: 1px solid rgba(237, 232, 223, 0.18);
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.25s;
+    }
+    .chap-btn:hover, .chap-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(200, 164, 100, 0.12);
+    }
+
+    @media (max-width: 760px) {
+      .top-bar { padding: 14px 16px; flex-wrap: wrap; gap: 10px; }
+      .chapter-nav { width: 100%; justify-content: center; }
+      .story-panel { left: 20px; right: 20px; bottom: 118px; }
+      .controls-bar { left: 16px; right: 16px; bottom: 18px; padding: 12px 14px; gap: 10px; }
+      .scrubber-label.hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="webgl-canvas"></canvas>
+  <div class="vignette"></div>
+
+  <header class="top-bar">
+    <div class="brand">
+      <img src="assets/images/logo_horizontal_light.png" alt="Magna Carta" onerror="this.style.display='none'" />
+      <span class="pill">Estética de Galeria · Carvão &amp; Pele</span>
+    </div>
+    <div class="chapter-nav">
+      <button class="chap-btn active" data-chap="0">I · Carvão</button>
+      <button class="chap-btn" data-chap="1">II · Mármore</button>
+      <button class="chap-btn" data-chap="2">III · Washi</button>
+    </div>
+    <span class="pill">Move o Rato · Scroll</span>
+  </header>
+
+  <div class="story-panel">
+    <div class="story-act" id="storyAct">ATO I · A ORIGEM DO SIGNIFICADO</div>
+    <h1 class="story-title" id="storyTitle">Não é só tinta.</h1>
+    <p class="story-quote" id="storyQuote">
+      "Antes de a agulha tocar na pele, já existe uma memória, uma força ou uma cicatriz que pede para ficar eterna."
+    </p>
+  </div>
+
+  <div class="controls-bar">
+    <button class="ctrl-btn active" id="btnAuto">Auto-Cinema: ON</button>
+    <div class="scrubber-wrap">
+      <span class="scrubber-label hide-sm" id="labelStart">Estudo a Carvão</span>
+      <input type="range" id="morphSlider" min="0" max="1000" value="0" />
+      <span class="scrubber-label hide-sm" id="labelEnd">Pele Tatuada · Suarez</span>
+    </div>
+    <span class="scrubber-label" id="pctLabel">0%</span>
+  </div>
+
+  <script type="module">
+    if (window.location.protocol === 'file:') {
+      const warn = document.createElement('div');
+      warn.style.cssText = 'position:fixed;inset:0;z-index:999;background:rgba(5,5,6,0.95);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:Space Mono,monospace;';
+      warn.innerHTML = '<p style="color:#c8a464;font-size:14px;margin-bottom:14px;">ABRIR VIA SERVIDOR LOCAL (NÃO POR FICHEIRO)</p><p style="color:#ede8df;max-width:480px;line-height:1.6;font-size:13px;margin-bottom:20px;">Por segurança do browser (CORS), o WebGL bloqueia texturas quando abres por file:///. Abre este link:</p><a href="http://localhost:3000/webgl-morph-demo.html" style="color:#050506;background:#c8a464;padding:12px 24px;border-radius:99px;text-decoration:none;font-size:12px;font-weight:bold;">ABRIR http://localhost:3000/webgl-morph-demo.html</a>';
+      document.body.appendChild(warn);
+    }
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js';
+    const canvas = document.getElementById('webgl-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+    const chapters = [
+      {
+        startImg: 'assets/lab/tiger-charcoal.jpg',
+        endImg: 'assets/lab/tiger-tattoo.jpg',
+        startLabel: 'Estudo a Carvão',
+        endLabel: 'Pele Tatuada · Suarez',
+        acts: [
+          { act: 'CAPÍTULO I · CARVÃO & SANGUINA', title: 'Do Traço ao Instinto.', quote: '"Antes de a agulha tocar na pele, o desenho nasce no papel — bruto, geométrico, cheio de intenção."' },
+          { act: 'CAPÍTULO I · A METAMORFOSE', title: 'Do Papel para a Pele.', quote: '"O carvão e a sanguina dão lugar à tinta definitiva, respeitando cada linha pensada no atelier."' },
+          { act: 'CAPÍTULO I · MAGNA CARTA', title: 'Arte Eterna · Suarez.', quote: '"Do estudo original à pele humana: cada peça guarda a marca exata de quem a criou."' }
+        ]
+      },
+      {
+        startImg: 'assets/lab/marble-bust.jpg',
+        endImg: 'assets/lab/leopard-tattoo.jpg',
+        startLabel: 'Escultura em Mármore',
+        endLabel: 'Pele · Realismo B&G',
+        acts: [
+          { act: 'CAPÍTULO II · ESCULTURA CLÁSSICA', title: 'Pedra & Chiaroscuro.', quote: '"Durante séculos esculpimos a força humana em mármore. Hoje esculpimos luz e sombra diretamente na pele."' },
+          { act: 'CAPÍTULO II · A METAMORFOSE', title: 'Do Mármore à Carne.', quote: '"A frieza da pedra aquece e ganha vida sobre a curvatura real do antebraço."' },
+          { act: 'CAPÍTULO II · REALISMO', title: 'Clássico Contemporâneo.', quote: '"História da arte e tatuagem de autor fundidas numa única peça anatómica."' }
+        ]
+      },
+      {
+        startImg: 'assets/lab/ronin-washi.jpg',
+        endImg: 'assets/lab/samurai-tattoo.jpg',
+        startLabel: 'Sumi-e · Papel Washi',
+        endLabel: 'Pele · Manga Completa',
+        acts: [
+          { act: 'CAPÍTULO III · UKIYO-E & SUMI-E', title: 'Tinta, Pincel & Honra.', quote: '"O traço fluido do pincel japonês e o sol carmesim sobre papel washi envelhecido."' },
+          { act: 'CAPÍTULO III · A METAMORFOSE', title: 'Da Gravura ao Movimento.', quote: '"As pétalas e nuvens deixam o papel plano para acompanhar a rotação do braço."' },
+          { act: 'CAPÍTULO III · MANGA COMPLETA', title: 'Narrativa no Corpo.', quote: '"Um pergaminho vivo que respira com quem o carrega."' }
+        ]
+      }
+    ];
+
+    const loader = new THREE.TextureLoader();
+    const textures = chapters.map((c) => {
+      const a = loader.load(c.startImg);
+      const b = loader.load(c.endImg);
+      [a, b].forEach((t) => {
+        t.minFilter = THREE.LinearFilter;
+        t.magFilter = THREE.LinearFilter;
+      });
+      return { a, b };
+    });
+    let currentChap = 0;
+
+    const vertexShader = `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = vec4(position, 1.0);
+      }
+    `;
+
+    const fragmentShader = `
+      precision highp float;
+      varying vec2 vUv;
+
+      uniform sampler2D uTexA;
+      uniform sampler2D uTexB;
+      uniform float uProgress;
+      uniform float uTime;
+      uniform vec2 uMouse;
+      uniform vec2 uResolution;
+      uniform vec2 uImgRes;
+
+      // Smart framing: never over-crop portrait art on widescreen monitors
+      vec2 getFramedUv(vec2 uv, vec2 res, vec2 imgRes) {
+        float rs = res.x / res.y;
+        float ri = imgRes.x / imgRes.y;
+        vec2 newUv = uv;
+        if (rs > ri) {
+          // Widescreen: fit height (contain-like) with slight 1.08x fill and soft side fade
+          float scale = rs / ri;
+          newUv.x = (uv.x - 0.5) * scale + 0.5;
+        } else {
+          float scale = ri / rs;
+          newUv.y = (uv.y - 0.5) * scale + 0.5;
+        }
+        return newUv;
+      }
+
+      // Smooth 2D value noise for organic ink/smoke wave
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+      }
+      float noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(
+          mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+          mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+          u.y
+        );
+      }
+      float fbm(vec2 p) {
+        float v = 0.0;
+        float a = 0.5;
+        for (int i = 0; i < 4; i++) {
+          v += a * noise(p);
+          p *= 2.05;
+          a *= 0.5;
+        }
+        return v;
+      }
+
+      void main() {
+        vec2 uv = getFramedUv(vUv, uResolution, uImgRes);
+        float edgeMaskX = smoothstep(0.0, 0.08, uv.x) * smoothstep(1.0, 0.92, uv.x);
+        float edgeMaskY = smoothstep(0.0, 0.05, uv.y) * smoothstep(1.0, 0.95, uv.y);
+        float frameMask = edgeMaskX * edgeMaskY;
+
+        // Subtle breathing scale removed — museum stillness respects the linework
+        vec2 centered = uv;
+
+        // Refined, subtle 2.5D depth parallax (gallery framing, zero wobble)
+        vec4 sampleA = texture2D(uTexA, centered);
+        float lumA = dot(sampleA.rgb, vec3(0.299, 0.587, 0.114));
+        float radialDepth = 1.0 - smoothstep(0.0, 0.75, length(centered - vec2(0.52, 0.45)));
+        float depth = mix(radialDepth, lumA, 0.35);
+
+        vec2 parallax = uMouse * (depth - 0.35) * 0.018;
+        vec2 uvA = clamp(centered + parallax, 0.002, 0.998);
+        vec2 uvB = clamp(centered + parallax * 0.75, 0.002, 0.998);
+
+        // High-frequency organic paper & sumi-e ink grain (no artificial smoke distortion)
+        float n = fbm(uv * 9.5);
+        float grain = hash(uv * 240.0) * 0.08;
+        float wave = sin(uProgress * 3.14159265);
+
+        vec3 colA = texture2D(uTexA, uvA).rgb;
+        vec3 colB = texture2D(uTexB, uvB).rgb;
+
+        // Sober chiaroscuro & ink-wash reveal front (zero neon, zero glow)
+        float edge = uProgress * 1.24 - 0.12;
+        float mask = smoothstep(edge - 0.10, edge + 0.10, (n * 0.65 + grain) + (1.0 - uv.y) * 0.35);
+        float mixFactor = 1.0 - mask;
+
+        // Deep sumi-e / charcoal shadow along the wet transition edge
+        float washRim = smoothstep(0.0, 0.48, mixFactor) * smoothstep(1.0, 0.52, mixFactor);
+        vec3 finalCol = mix(colA, colB, mixFactor);
+        finalCol = mix(finalCol, finalCol * vec3(0.32, 0.30, 0.28), washRim * 0.65 * wave);
+        finalCol *= frameMask;
+
+        gl_FragColor = vec4(finalCol, 1.0);
+      }
+    `;
+
+    const uniforms = {
+      uTexA: { value: textures[0].a },
+      uTexB: { value: textures[0].b },
+      uProgress: { value: 0 },
+      uTime: { value: 0 },
+      uMouse: { value: new THREE.Vector2(0, 0) },
+      uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+      uImgRes: { value: new THREE.Vector2(1024, 1365) }
+    };
+
+    const material = new THREE.ShaderMaterial({ vertexShader, fragmentShader, uniforms });
+    const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+    scene.add(quad);
+
+    // State & smooth interpolation
+    let targetProgress = 0;
+    let currentProgress = 0;
+    let autoPlay = true;
+    let autoDir = 1;
+    const targetMouse = new THREE.Vector2(0, 0);
+
+    const slider = document.getElementById('morphSlider');
+    const pctLabel = document.getElementById('pctLabel');
+    const btnAuto = document.getElementById('btnAuto');
+    const storyAct = document.getElementById('storyAct');
+    const storyTitle = document.getElementById('storyTitle');
+    const storyQuote = document.getElementById('storyQuote');
+
+    const labelStart = document.getElementById('labelStart');
+    const labelEnd = document.getElementById('labelEnd');
+    const chapBtns = document.querySelectorAll('.chap-btn');
+
+    function updateStory(p) {
+      const acts = chapters[currentChap].acts;
+      const item = p < 0.33 ? acts[0] : p < 0.72 ? acts[1] : acts[2];
+      storyAct.textContent = item.act;
+      storyTitle.textContent = item.title;
+      storyQuote.textContent = item.quote;
+    }
+
+    chapBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentChap = Number(btn.dataset.chap);
+        chapBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        uniforms.uTexA.value = textures[currentChap].a;
+        uniforms.uTexB.value = textures[currentChap].b;
+        labelStart.textContent = chapters[currentChap].startLabel;
+        labelEnd.textContent = chapters[currentChap].endLabel;
+        targetProgress = 0;
+        currentProgress = 0;
+        autoDir = 1;
+        updateStory(0);
+      });
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      targetMouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+      targetMouse.y = -((e.clientY / window.innerHeight) * 2 - 1);
+    });
+
+    window.addEventListener('wheel', (e) => {
+      autoPlay = false;
+      btnAuto.classList.remove('active');
+      btnAuto.textContent = 'Auto-Cinema: OFF';
+      targetProgress = Math.max(0, Math.min(1, targetProgress + e.deltaY * 0.0006));
+    }, { passive: true });
+
+    slider.addEventListener('input', (e) => {
+      autoPlay = false;
+      btnAuto.classList.remove('active');
+      btnAuto.textContent = 'Auto-Cinema: OFF';
+      targetProgress = Number(e.target.value) / 1000;
+    });
+
+    btnAuto.addEventListener('click', () => {
+      autoPlay = !autoPlay;
+      btnAuto.classList.toggle('active', autoPlay);
+      btnAuto.textContent = autoPlay ? 'Auto-Cinema: ON' : 'Auto-Cinema: OFF';
+    });
+
+    window.addEventListener('resize', () => {
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      uniforms.uResolution.value.set(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      const dt = clock.getDelta();
+      uniforms.uTime.value += dt;
+
+      if (autoPlay) {
+        targetProgress += dt * 0.14 * autoDir;
+        if (targetProgress >= 1) { targetProgress = 1; autoDir = -1; }
+        if (targetProgress <= 0) { targetProgress = 0; autoDir = 1; }
+      }
+
+      currentProgress += (targetProgress - currentProgress) * 0.07;
+      uniforms.uProgress.value = currentProgress;
+      uniforms.uMouse.value.lerp(targetMouse, 0.06);
+
+      slider.value = Math.round(currentProgress * 1000);
+      pctLabel.textContent = `${Math.round(currentProgress * 100)}%`;
+      updateStory(currentProgress);
+
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
