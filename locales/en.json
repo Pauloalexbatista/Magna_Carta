@@ -71,10 +71,17 @@
     "any_artist": "No preference / Studio recommendation",
     "body_location_label": "Placement & Approx. Size (cm)",
     "body_location_placeholder": "e.g. Outer forearm, approx. 15cm",
+    "contact_pref_label": "Preferred Contact Method *",
+    "pref_whatsapp": "WhatsApp",
+    "pref_email": "Email",
     "description_label": "Project Concept & Details",
     "description_placeholder": "Explain the idea, desired style, reference concepts or specific elements...",
+    "images_label": "Reference Images (up to 5 photos, optional)",
+    "images_hint": "You can attach up to 5 reference images to help us evaluate your project.",
+    "consent_title": "Quote Request Confirmation *",
+    "consent_text": "I agree to be contacted via email or WhatsApp for evaluation and scheduling of my tattoo.",
     "submit_btn": "Submit Quote Request",
-    "success_msg": "Your request has been received. We will get back to you within 24 business hours."
+    "success_msg": "Your request has been received. We will reply as soon as possible."
   },
   "footer": {
     "about_text": "Magna Carta Tattoo — Bespoke tattoo studio located at Passeio dos Cruzados, Parque das Nações, Lisbon. Precision, artistry, and medical-grade standards.",

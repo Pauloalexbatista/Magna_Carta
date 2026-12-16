@@ -75,7 +75,7 @@ window.MAGNA_I18N_BUNDLE = {
       "description_label": "Descrição do Projeto & Ideia",
       "description_placeholder": "Explica a ideia, estilo pretendido, referências ou elementos essenciais...",
       "submit_btn": "Enviar Pedido de Orçamento",
-      "success_msg": "O teu pedido foi recebido com sucesso. Entraremos em contacto em menos de 24 horas úteis."
+      "success_msg": "O teu pedido foi recebido com sucesso. Será respondido o mais breve possível."
     },
     "footer": {
       "about_text": "Magna Carta Tattoo — Estúdio de tatuagem de autor localizado no prestigiado Passeio dos Cruzados, Parque das Nações, Lisboa. Precisão, arte e rigor hospitalar.",
@@ -173,7 +173,7 @@ window.MAGNA_I18N_BUNDLE = {
       "description_label": "Project Concept & Details",
       "description_placeholder": "Explain the idea, desired style, reference concepts or specific elements...",
       "submit_btn": "Submit Quote Request",
-      "success_msg": "Your request has been received. We will get back to you within 24 business hours."
+      "success_msg": "Your request has been received. We will reply as soon as possible."
     },
     "footer": {
       "about_text": "Magna Carta Tattoo — Bespoke tattoo studio located at Passeio dos Cruzados, Parque das Nações, Lisbon. Precision, artistry, and medical-grade standards.",
@@ -271,7 +271,7 @@ window.MAGNA_I18N_BUNDLE = {
       "description_label": "Descripción de la Idea",
       "description_placeholder": "Describe el concepto, estilo deseado, referencias...",
       "submit_btn": "Enviar Solicitud",
-      "success_msg": "Solicitud recibida con éxito. Responderemos en menos de 24 horas laborables."
+      "success_msg": "Solicitud recibida con éxito. Responderemos lo antes posible."
     },
     "footer": {
       "about_text": "Magna Carta Tattoo — Estudio de tatuaje de autor en Passeio dos Cruzados, Parque das Nações, Lisboa. Precisión, arte y rigor sanitario.",
@@ -369,7 +369,7 @@ window.MAGNA_I18N_BUNDLE = {
       "description_label": "Description du Projet",
       "description_placeholder": "Expliquez l'idée, le style souhaité, références visuelles...",
       "submit_btn": "Envoyer la Demande",
-      "success_msg": "Demande reçue avec succès. Nous vous répondrons dans les 24 heures ouvrées."
+      "success_msg": "Demande reçue avec succès. Nous vous répondrons dans les plus brefs délais."
     },
     "footer": {
       "about_text": "Magna Carta Tattoo — Studio de tatouage d'auteur situé à Passeio dos Cruzados, Parque das Nações, Lisbonne. Précision, art et rigueur hospitalière.",

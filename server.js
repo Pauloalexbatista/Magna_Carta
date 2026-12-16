@@ -125,6 +125,21 @@ app.get('/admin', (_req, res) => {
   res.sendFile(path.join(__dirname, 'admin.html'));
 });
 
+function parseMediaStyles(m) {
+  try {
+    const parsed = JSON.parse(m.styles_json || '[]');
+    if (Array.isArray(parsed) && parsed.length) {
+      return parsed.map((s) => String(s).trim()).filter(Boolean);
+    }
+  } catch {
+    // ignore
+  }
+  return String(m.style || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
 // ==========================================
 // PUBLIC API
 // ==========================================
@@ -174,31 +189,34 @@ app.get('/api/site-data', (_req, res) => {
     };
   });
 
-  const carousel = mediaAll
-    .filter((m) => m.show_carousel === 1)
-    .map((m) => ({
-      id: m.id,
-      url: m.url,
-      media_type: m.media_type,
-      poster_url: m.poster_url,
-      phrase: m.title_phrase,
-      style: m.style,
-      artist_id: m.artist_id,
-      artist_name: artistNameMap.get(m.artist_id) || ''
+  const carousel = db
+    .prepare('SELECT * FROM carousel_slides WHERE active = 1 ORDER BY sort_order ASC, id DESC')
+    .all()
+    .map((s) => ({
+      id: s.id,
+      url: s.url,
+      media_type: s.media_type,
+      phrase: s.phrase
     }));
+
+  const styles = db.prepare('SELECT id, name FROM styles WHERE active = 1 ORDER BY sort_order ASC, name ASC').all();
 
   const gallery = mediaAll
     .filter((m) => m.show_gallery === 1)
-    .map((m) => ({
-      id: m.id,
-      url: m.url,
-      media_type: m.media_type,
-      poster_url: m.poster_url,
-      title: m.title_phrase,
-      style: m.style,
-      artist_id: m.artist_id,
-      artist_name: artistNameMap.get(m.artist_id) || ''
-    }));
+    .map((m) => {
+      const itemStyles = parseMediaStyles(m);
+      return {
+        id: m.id,
+        url: m.url,
+        media_type: m.media_type,
+        poster_url: m.poster_url,
+        title: m.title_phrase,
+        style: itemStyles.join(', ') || m.style || '',
+        styles: itemStyles,
+        artist_id: m.artist_id,
+        artist_name: artistNameMap.get(m.artist_id) || ''
+      };
+    });
 
   const mappedTestimonials = testimonials.map((t) => ({
     ...t,
@@ -223,7 +241,8 @@ app.get('/api/site-data', (_req, res) => {
     gallery,
     artists,
     highlights,
-    testimonials: mappedTestimonials
+    testimonials: mappedTestimonials,
+    styles
   });
 });
 
@@ -237,26 +256,67 @@ app.post('/api/preview-verify', (req, res) => {
   return res.status(401).json({ ok: false, error: 'Password incorreta.' });
 });
 
+const uploadQuoteImages = upload.array('images', 5);
+
 app.post('/api/quotes', (req, res) => {
-  const { name, email, phone, artist_id, artist_name, body_location, description } = req.body || {};
-  if (!name || !email || !phone || !description) {
-    return res.status(400).json({ error: 'Por favor preencha os campos obrigatórios.' });
-  }
-  const info = db
-    .prepare(
-      `INSERT INTO quotes (name, email, phone, artist_id, artist_name, body_location, description, status)
-       VALUES (?, ?, ?, ?, ?, ?, ?, 'new')`
-    )
-    .run(
-      String(name).trim(),
-      String(email).trim(),
-      String(phone).trim(),
-      String(artist_id || '').trim(),
-      String(artist_name || 'Sem preferência').trim(),
-      String(body_location || '').trim(),
-      String(description).trim()
-    );
-  res.status(201).json({ ok: true, id: Number(info.lastInsertRowid) });
+  uploadQuoteImages(req, res, (err) => {
+    if (err) {
+      return res.status(400).json({ error: err.message || 'Erro ao carregar imagens de referência (máximo 5 fotos).' });
+    }
+    const {
+      name,
+      email,
+      phone,
+      artist_id,
+      artist_name,
+      body_location,
+      description,
+      contact_preference,
+      consent_accepted
+    } = req.body || {};
+
+    if (!name || !email || !phone || !description) {
+      return res.status(400).json({ error: 'Por favor preencha os campos obrigatórios.' });
+    }
+
+    const consentOk =
+      consent_accepted === true ||
+      consent_accepted === 1 ||
+      consent_accepted === '1' ||
+      consent_accepted === 'true' ||
+      consent_accepted === 'on';
+    if (!consentOk) {
+      return res.status(400).json({ error: 'É obrigatório confirmar que pretende ser contactado(a).' });
+    }
+
+    const pref = String(contact_preference || 'whatsapp').toLowerCase() === 'email' ? 'email' : 'whatsapp';
+    const files = Array.isArray(req.files) ? req.files : [];
+    const imageUrls = files
+      .filter((f) => /^image\//.test(f.mimetype || ''))
+      .slice(0, 5)
+      .map((f) => `/uploads/${f.filename}`);
+
+    const info = db
+      .prepare(
+        `INSERT INTO quotes (
+          name, email, phone, artist_id, artist_name, body_location, description,
+          contact_preference, consent_accepted, reference_images_json, status
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new')`
+      )
+      .run(
+        String(name).trim(),
+        String(email).trim(),
+        String(phone).trim(),
+        String(artist_id || '').trim(),
+        String(artist_name || 'Sem preferência').trim(),
+        String(body_location || '').trim(),
+        String(description).trim(),
+        pref,
+        1,
+        JSON.stringify(imageUrls)
+      );
+    res.status(201).json({ ok: true, id: Number(info.lastInsertRowid) });
+  });
 });
 
 // ==========================================
@@ -297,6 +357,8 @@ app.get('/api/admin/overview', requireAdmin, (_req, res) => {
   const highlights = db.prepare('SELECT * FROM highlights ORDER BY sort_order ASC, id ASC').all();
   const testimonials = db.prepare('SELECT * FROM testimonials ORDER BY sort_order ASC, id DESC').all();
   const quotes = db.prepare('SELECT * FROM quotes ORDER BY id DESC').all();
+  const carousel = db.prepare('SELECT * FROM carousel_slides ORDER BY sort_order ASC, id DESC').all();
+  const styles = db.prepare('SELECT * FROM styles ORDER BY sort_order ASC, name ASC').all();
 
   res.json({
     artists: artists.map((a) => ({
@@ -304,10 +366,23 @@ app.get('/api/admin/overview', requireAdmin, (_req, res) => {
       specialties: JSON.parse(a.specialties_json || '[]'),
       technical_sheet: JSON.parse(a.technical_sheet_json || '{}')
     })),
-    media,
+    media: media.map((m) => {
+      const itemStyles = parseMediaStyles(m);
+      return { ...m, styles: itemStyles, style: itemStyles.join(', ') || m.style || '' };
+    }),
+    carousel,
+    styles,
     highlights,
     testimonials,
-    quotes,
+    quotes: quotes.map((q) => {
+      let refImages = [];
+      try {
+        refImages = JSON.parse(q.reference_images_json || '[]');
+      } catch {
+        refImages = [];
+      }
+      return { ...q, reference_images: Array.isArray(refImages) ? refImages : [] };
+    }),
     settings: {
       whatsapp_number: getSetting('whatsapp_number', '351915401955'),
       guest_section_active: getSetting('guest_section_active', '1') === '1',
@@ -321,6 +396,8 @@ app.get('/api/admin/overview', requireAdmin, (_req, res) => {
         'about_photo',
         'https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=1200&q=80'
       ),
+      google_places_api_key: getSetting('google_places_api_key', ''),
+      google_place_id: getSetting('google_place_id', ''),
       admin_username: getSetting('admin_username', 'admin')
     }
   });
@@ -344,19 +421,26 @@ app.post('/api/admin/upload', requireAdmin, upload.single('file'), (req, res) =>
 app.post('/api/admin/media', requireAdmin, (req, res) => {
   const b = req.body || {};
   if (!b.url) return res.status(400).json({ error: 'URL ou ficheiro obrigatório.' });
+  const stylesArr = Array.isArray(b.styles)
+    ? b.styles.map((s) => String(s).trim()).filter(Boolean)
+    : String(b.style || '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
   const info = db
     .prepare(
       `INSERT INTO media (
-        url, media_type, poster_url, title_phrase, style, artist_id,
+        url, media_type, poster_url, title_phrase, style, styles_json, artist_id,
         show_carousel, show_gallery, show_artist_profile, active, sort_order
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
     .run(
       String(b.url).trim(),
       b.media_type === 'video' ? 'video' : 'image',
       String(b.poster_url || '').trim(),
       String(b.title_phrase || '').trim(),
-      String(b.style || '').trim(),
+      stylesArr.join(', '),
+      JSON.stringify(stylesArr),
       String(b.artist_id || '').trim(),
       b.show_carousel ? 1 : 0,
       b.show_gallery !== false ? 1 : 0,
@@ -369,6 +453,20 @@ app.post('/api/admin/media', requireAdmin, (req, res) => {
 
 app.put('/api/admin/media/:id', requireAdmin, (req, res) => {
   const b = req.body || {};
+  let styleStr = null;
+  let stylesJson = null;
+  if (Array.isArray(b.styles)) {
+    const stylesArr = b.styles.map((s) => String(s).trim()).filter(Boolean);
+    styleStr = stylesArr.join(', ');
+    stylesJson = JSON.stringify(stylesArr);
+  } else if (b.style !== undefined) {
+    const stylesArr = String(b.style || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    styleStr = stylesArr.join(', ');
+    stylesJson = JSON.stringify(stylesArr);
+  }
   db.prepare(
     `UPDATE media SET
       url = COALESCE(?, url),
@@ -376,6 +474,7 @@ app.put('/api/admin/media/:id', requireAdmin, (req, res) => {
       poster_url = COALESCE(?, poster_url),
       title_phrase = COALESCE(?, title_phrase),
       style = COALESCE(?, style),
+      styles_json = COALESCE(?, styles_json),
       artist_id = COALESCE(?, artist_id),
       show_carousel = COALESCE(?, show_carousel),
       show_gallery = COALESCE(?, show_gallery),
@@ -388,7 +487,8 @@ app.put('/api/admin/media/:id', requireAdmin, (req, res) => {
     b.media_type ?? null,
     b.poster_url ?? null,
     b.title_phrase ?? null,
-    b.style ?? null,
+    styleStr,
+    stylesJson,
     b.artist_id ?? null,
     b.show_carousel !== undefined ? (b.show_carousel ? 1 : 0) : null,
     b.show_gallery !== undefined ? (b.show_gallery ? 1 : 0) : null,
@@ -402,6 +502,89 @@ app.put('/api/admin/media/:id', requireAdmin, (req, res) => {
 
 app.delete('/api/admin/media/:id', requireAdmin, (req, res) => {
   db.prepare('DELETE FROM media WHERE id = ?').run(Number(req.params.id));
+  res.json({ ok: true });
+});
+
+// ==========================================
+// ADMIN CAROUSEL (Carrossel Inicial Separado)
+// ==========================================
+app.post('/api/admin/carousel', requireAdmin, (req, res) => {
+  const b = req.body || {};
+  if (!b.url) return res.status(400).json({ error: 'Imagem ou vídeo obrigatório.' });
+  const info = db
+    .prepare('INSERT INTO carousel_slides (url, media_type, phrase, active, sort_order) VALUES (?, ?, ?, ?, ?)')
+    .run(
+      String(b.url).trim(),
+      b.media_type === 'video' ? 'video' : 'image',
+      String(b.phrase || '').trim(),
+      b.active !== false ? 1 : 0,
+      Number(b.sort_order || 0)
+    );
+  res.status(201).json({ ok: true, id: Number(info.lastInsertRowid) });
+});
+
+app.put('/api/admin/carousel/:id', requireAdmin, (req, res) => {
+  const b = req.body || {};
+  db.prepare(
+    `UPDATE carousel_slides SET
+      url = COALESCE(?, url),
+      media_type = COALESCE(?, media_type),
+      phrase = COALESCE(?, phrase),
+      active = COALESCE(?, active),
+      sort_order = COALESCE(?, sort_order)
+     WHERE id = ?`
+  ).run(
+    b.url ?? null,
+    b.media_type ?? null,
+    b.phrase ?? null,
+    b.active !== undefined ? (b.active ? 1 : 0) : null,
+    b.sort_order !== undefined ? Number(b.sort_order) : null,
+    Number(req.params.id)
+  );
+  res.json({ ok: true });
+});
+
+app.delete('/api/admin/carousel/:id', requireAdmin, (req, res) => {
+  db.prepare('DELETE FROM carousel_slides WHERE id = ?').run(Number(req.params.id));
+  res.json({ ok: true });
+});
+
+// ==========================================
+// ADMIN STYLES (Tabela de Estilos de Tatuagem)
+// ==========================================
+app.post('/api/admin/styles', requireAdmin, (req, res) => {
+  const b = req.body || {};
+  const name = String(b.name || '').trim();
+  if (!name) return res.status(400).json({ error: 'Nome do estilo obrigatório.' });
+  try {
+    const info = db
+      .prepare('INSERT INTO styles (name, active, sort_order) VALUES (?, ?, ?)')
+      .run(name, b.active !== false ? 1 : 0, Number(b.sort_order || 10));
+    res.status(201).json({ ok: true, id: Number(info.lastInsertRowid) });
+  } catch {
+    res.status(400).json({ error: 'Este estilo já existe.' });
+  }
+});
+
+app.put('/api/admin/styles/:id', requireAdmin, (req, res) => {
+  const b = req.body || {};
+  db.prepare(
+    `UPDATE styles SET
+      name = COALESCE(?, name),
+      active = COALESCE(?, active),
+      sort_order = COALESCE(?, sort_order)
+     WHERE id = ?`
+  ).run(
+    b.name !== undefined ? String(b.name).trim() : null,
+    b.active !== undefined ? (b.active ? 1 : 0) : null,
+    b.sort_order !== undefined ? Number(b.sort_order) : null,
+    Number(req.params.id)
+  );
+  res.json({ ok: true });
+});
+
+app.delete('/api/admin/styles/:id', requireAdmin, (req, res) => {
+  db.prepare('DELETE FROM styles WHERE id = ?').run(Number(req.params.id));
   res.json({ ok: true });
 });
 
@@ -613,6 +796,91 @@ app.delete('/api/admin/testimonials/:id', requireAdmin, (req, res) => {
 });
 
 // ==========================================
+// GOOGLE MAPS REVIEWS SYNC (Places API New)
+// ==========================================
+app.post('/api/admin/google-reviews/sync', requireAdmin, async (_req, res) => {
+  const apiKey = getSetting('google_places_api_key', '') || process.env.GOOGLE_PLACES_API_KEY || '';
+  if (!apiKey) {
+    return res.status(400).json({
+      error: 'Google Places API Key não configurada. Adicione a chave nas Definições Gerais.'
+    });
+  }
+
+  try {
+    let placeId = getSetting('google_place_id', '').trim();
+    if (!placeId) {
+      const searchRes = await fetch('https://places.googleapis.com/v1/places:searchText', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Goog-Api-Key': apiKey,
+          'X-Goog-FieldMask': 'places.id,places.displayName'
+        },
+        body: JSON.stringify({
+          textQuery: 'Magna Carta Tattoo Passeio dos Cruzados Lisboa'
+        })
+      });
+      const searchData = await searchRes.json();
+      if (!searchRes.ok || !searchData.places || !searchData.places.length) {
+        return res.status(400).json({
+          error: searchData.error?.message || 'Não foi possível localizar o Place ID da Magna Carta Tattoo no Google Maps.'
+        });
+      }
+      placeId = searchData.places[0].id;
+      setSetting('google_place_id', placeId);
+    }
+
+    const detailsRes = await fetch(
+      `https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}?languageCode=pt`,
+      {
+        headers: {
+          'X-Goog-Api-Key': apiKey,
+          'X-Goog-FieldMask': 'displayName,rating,userRatingCount,reviews'
+        }
+      }
+    );
+    const detailsData = await detailsRes.json();
+    if (!detailsRes.ok) {
+      return res.status(400).json({
+        error: detailsData.error?.message || 'Erro ao consultar avaliações na Google Places API.'
+      });
+    }
+
+    const reviews = Array.isArray(detailsData.reviews) ? detailsData.reviews : [];
+    const existsStmt = db.prepare('SELECT id FROM testimonials WHERE google_review_id = ?');
+    const insertStmt = db.prepare(
+      `INSERT INTO testimonials (photo_url, title, text, author, style, artist_id, source, rating, google_review_id, active, sort_order)
+       VALUES (?, ?, ?, ?, ?, ?, 'google', ?, ?, 1, 5)`
+    );
+
+    let imported = 0;
+    for (const r of reviews) {
+      const author = r.authorAttribution?.displayName || 'Cliente Google';
+      const reviewText = (r.text?.text || r.originalText?.text || '').trim();
+      if (!reviewText) continue;
+      const reviewId = r.name || `${author}|${r.publishTime || ''}`;
+      if (existsStmt.get(reviewId)) continue;
+
+      const rating = Number(r.rating || 5);
+      const stars = '★'.repeat(Math.max(1, Math.min(5, rating)));
+      insertStmt.run('', `${stars} Avaliação Google`, reviewText, author, '', '', rating, reviewId);
+      imported++;
+    }
+
+    res.json({
+      ok: true,
+      imported,
+      totalFound: reviews.length,
+      rating: detailsData.rating || null,
+      userRatingCount: detailsData.userRatingCount || null,
+      placeId
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Erro de ligação à API da Google.' });
+  }
+});
+
+// ==========================================
 // ADMIN QUOTES & SETTINGS
 // ==========================================
 app.put('/api/admin/quotes/:id', requireAdmin, (req, res) => {
@@ -649,6 +917,12 @@ app.put('/api/admin/settings', requireAdmin, (req, res) => {
   }
   if (b.about_photo !== undefined) {
     setSetting('about_photo', String(b.about_photo).trim());
+  }
+  if (b.google_places_api_key !== undefined) {
+    setSetting('google_places_api_key', String(b.google_places_api_key).trim());
+  }
+  if (b.google_place_id !== undefined) {
+    setSetting('google_place_id', String(b.google_place_id).trim());
   }
   if (b.new_admin_password && String(b.new_admin_password).trim().length >= 4) {
     setSetting('admin_password_hash', hashPassword(String(b.new_admin_password).trim()));

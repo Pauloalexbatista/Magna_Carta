@@ -64,6 +64,7 @@ export function initDatabase() {
       poster_url TEXT DEFAULT '',
       title_phrase TEXT DEFAULT '',
       style TEXT DEFAULT '',
+      styles_json TEXT DEFAULT '[]',
       artist_id TEXT DEFAULT '',
       show_carousel INTEGER NOT NULL DEFAULT 0,
       show_gallery INTEGER NOT NULL DEFAULT 1,
@@ -81,6 +82,9 @@ export function initDatabase() {
       author TEXT NOT NULL,
       style TEXT DEFAULT '',
       artist_id TEXT DEFAULT '',
+      source TEXT DEFAULT 'manual',
+      rating INTEGER DEFAULT 5,
+      google_review_id TEXT DEFAULT '',
       active INTEGER NOT NULL DEFAULT 1,
       sort_order INTEGER NOT NULL DEFAULT 0
     );
@@ -109,11 +113,59 @@ export function initDatabase() {
       artist_name TEXT DEFAULT '',
       body_location TEXT DEFAULT '',
       description TEXT NOT NULL,
+      contact_preference TEXT DEFAULT 'whatsapp',
+      consent_accepted INTEGER NOT NULL DEFAULT 1,
+      reference_images_json TEXT DEFAULT '[]',
       status TEXT NOT NULL DEFAULT 'new',
       notes TEXT DEFAULT '',
       created_at TEXT DEFAULT (datetime('now'))
     );
+
+    CREATE TABLE IF NOT EXISTS styles (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL UNIQUE,
+      active INTEGER NOT NULL DEFAULT 1,
+      sort_order INTEGER NOT NULL DEFAULT 0
+    );
+
+    CREATE TABLE IF NOT EXISTS carousel_slides (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      url TEXT NOT NULL,
+      media_type TEXT NOT NULL DEFAULT 'image',
+      phrase TEXT DEFAULT '',
+      active INTEGER NOT NULL DEFAULT 1,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT DEFAULT (datetime('now'))
+    );
   `);
+
+  // Safe migrations for existing databases
+  const quoteCols = db.prepare('PRAGMA table_info(quotes)').all().map((c) => c.name);
+  if (!quoteCols.includes('contact_preference')) {
+    db.exec("ALTER TABLE quotes ADD COLUMN contact_preference TEXT DEFAULT 'whatsapp'");
+  }
+  if (!quoteCols.includes('consent_accepted')) {
+    db.exec('ALTER TABLE quotes ADD COLUMN consent_accepted INTEGER NOT NULL DEFAULT 1');
+  }
+  if (!quoteCols.includes('reference_images_json')) {
+    db.exec("ALTER TABLE quotes ADD COLUMN reference_images_json TEXT DEFAULT '[]'");
+  }
+
+  const mediaCols = db.prepare('PRAGMA table_info(media)').all().map((c) => c.name);
+  if (!mediaCols.includes('styles_json')) {
+    db.exec("ALTER TABLE media ADD COLUMN styles_json TEXT DEFAULT '[]'");
+  }
+
+  const testCols = db.prepare('PRAGMA table_info(testimonials)').all().map((c) => c.name);
+  if (!testCols.includes('source')) {
+    db.exec("ALTER TABLE testimonials ADD COLUMN source TEXT DEFAULT 'manual'");
+  }
+  if (!testCols.includes('rating')) {
+    db.exec('ALTER TABLE testimonials ADD COLUMN rating INTEGER DEFAULT 5');
+  }
+  if (!testCols.includes('google_review_id')) {
+    db.exec("ALTER TABLE testimonials ADD COLUMN google_review_id TEXT DEFAULT ''");
+  }
 
   seedIfEmpty();
 }
@@ -341,6 +393,63 @@ function seedIfEmpty() {
           idx + 1
         );
       });
+    }
+  }
+
+  const styleCount = db.prepare('SELECT COUNT(*) AS c FROM styles').get().c;
+  if (styleCount === 0) {
+    const defaultStyles = [
+      'Black & Grey',
+      'Micro-Realismo',
+      'Fine Line',
+      'Blackwork',
+      'Botânica & Floral',
+      'Realismo Clássico',
+      'Anime & Manga',
+      'Micro-Detail',
+      'Ornamental & Geometria',
+      'Pontilhismo / Dotwork',
+      'Mandala Sagrada',
+      'Neoclássico'
+    ];
+    const insertStyle = db.prepare('INSERT OR IGNORE INTO styles (name, active, sort_order) VALUES (?, 1, ?)');
+    defaultStyles.forEach((name, idx) => insertStyle.run(name, idx + 1));
+  }
+
+  const carouselCount = db.prepare('SELECT COUNT(*) AS c FROM carousel_slides').get().c;
+  if (carouselCount === 0) {
+    const existingCarouselMedia = db
+      .prepare('SELECT url, media_type, title_phrase, active, sort_order FROM media WHERE show_carousel = 1 ORDER BY sort_order ASC, id ASC')
+      .all();
+    const insertSlide = db.prepare(
+      'INSERT INTO carousel_slides (url, media_type, phrase, active, sort_order) VALUES (?, ?, ?, ?, ?)'
+    );
+    if (existingCarouselMedia.length > 0) {
+      existingCarouselMedia.forEach((m, idx) => {
+        insertSlide.run(m.url, m.media_type || 'image', m.title_phrase || '', m.active ?? 1, m.sort_order ?? idx + 1);
+      });
+    } else {
+      insertSlide.run(
+        'https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=1600&q=85',
+        'image',
+        'Precisão Anatómica. Arte na Pele.',
+        1,
+        1
+      );
+      insertSlide.run(
+        'https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?auto=format&fit=crop&w=1600&q=85',
+        'image',
+        'Traço Cirúrgico & Fine Line de Galeria.',
+        1,
+        2
+      );
+      insertSlide.run(
+        'https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=1600&q=85',
+        'image',
+        'Cada Obra é Pensada para a Eternidade.',
+        1,
+        3
+      );
     }
   }
 }

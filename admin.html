@@ -48,9 +48,17 @@
           <span>Orçamentos</span>
           <span id="badge-quotes" class="admin-badge">0</span>
         </button>
+        <button class="admin-nav-btn" data-tab="carousel">
+          <span class="material-symbols-outlined">view_carousel</span>
+          <span>Carrossel Inicial</span>
+        </button>
         <button class="admin-nav-btn" data-tab="media">
           <span class="material-symbols-outlined">photo_library</span>
           <span>Biblioteca de Imagens</span>
+        </button>
+        <button class="admin-nav-btn" data-tab="styles">
+          <span class="material-symbols-outlined">palette</span>
+          <span>Estilos de Tatuagem</span>
         </button>
         <button class="admin-nav-btn" data-tab="artists">
           <span class="material-symbols-outlined">groups</span>
@@ -106,10 +114,40 @@
           <div id="quotes-list" class="admin-cards-list"></div>
         </section>
 
+        <!-- TAB: CAROUSEL (Carrossel Inicial Separado) -->
+        <section id="tab-carousel" class="admin-tab">
+          <div class="admin-panel">
+            <h3 style="margin-bottom: 1rem;">Adicionar / Editar Slide do Carrossel Inicial</h3>
+            <form id="carousel-form" class="admin-grid-form">
+              <input type="hidden" id="carousel-id">
+              <div class="form-group">
+                <label class="form-label">Imagem ou Vídeo (Upload)</label>
+                <input type="file" id="carousel-file-input" class="form-control" accept="image/*,video/mp4,video/webm">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Ou URL da Imagem / Vídeo</label>
+                <input type="text" id="carousel-url" class="form-control" placeholder="/uploads/... ou https://..." required>
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">Frase no Carrossel</label>
+                <input type="text" id="carousel-phrase" class="form-control" placeholder="Ex: Precisão Anatómica. Arte na Pele.">
+              </div>
+              <div class="form-group full-width">
+                <label class="admin-check"><input type="checkbox" id="carousel-active" checked> Activo no Carrossel</label>
+              </div>
+              <div class="form-group full-width" style="display: flex; gap: 0.75rem;">
+                <button type="submit" class="btn-primary">Guardar Slide</button>
+                <button type="button" id="carousel-reset-btn" class="btn-outline" style="display: none;">Cancelar Edição</button>
+              </div>
+            </form>
+          </div>
+          <div id="carousel-list" class="admin-media-grid"></div>
+        </section>
+
         <!-- TAB: MEDIA (Gestão Única de Imagens & Vídeos) -->
         <section id="tab-media" class="admin-tab">
           <div class="admin-panel">
-            <h3 style="margin-bottom: 1rem;">Adicionar Foto ou Vídeo Curto</h3>
+            <h3 style="margin-bottom: 1rem;">Adicionar Foto ou Vídeo à Galeria / Artistas</h3>
             <form id="media-form" class="admin-grid-form">
               <input type="hidden" id="media-id">
               <div class="form-group">
@@ -125,17 +163,22 @@
                 <select id="media-artist" class="form-control"></select>
               </div>
               <div class="form-group">
-                <label class="form-label">Estilo</label>
-                <input type="text" id="media-style" class="form-control" placeholder="Ex: Micro-Realismo, Fine Line, Blackwork" required>
+                <label class="form-label">Pré-visualização</label>
+                <div id="media-preview-box" style="width: 130px; height: 130px; border: 1px solid var(--border-subtle); background: var(--bg-canvas); display: flex; align-items: center; justify-content: center; overflow: hidden; color: var(--text-muted); font-size: 0.78rem; text-align: center;">
+                  Sem imagem
+                </div>
               </div>
               <div class="form-group full-width">
-                <label class="form-label">Frase / Título (mostrado no Carrossel ou Legenda)</label>
-                <input type="text" id="media-phrase" class="form-control" placeholder="Ex: Precisão Anatómica. Arte na Pele.">
+                <label class="form-label">Estilos (pode escolher vários)</label>
+                <div id="media-styles-boxes" class="admin-checkbox-row"></div>
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">Título / Legenda</label>
+                <input type="text" id="media-phrase" class="form-control" placeholder="Ex: Retrato Realista Sombreado">
               </div>
               <div class="form-group full-width">
                 <label class="form-label">Onde deve aparecer?</label>
                 <div class="admin-checkbox-row">
-                  <label class="admin-check"><input type="checkbox" id="media-show-carousel"> Carrossel da Landing Page</label>
                   <label class="admin-check"><input type="checkbox" id="media-show-gallery" checked> Galeria de Trabalhos</label>
                   <label class="admin-check"><input type="checkbox" id="media-show-artist" checked> Ficha do Artista</label>
                   <label class="admin-check"><input type="checkbox" id="media-active" checked> Activo no Site</label>
@@ -148,6 +191,28 @@
             </form>
           </div>
           <div id="media-list" class="admin-media-grid"></div>
+        </section>
+
+        <!-- TAB: STYLES (Estilos de Tatuagem) -->
+        <section id="tab-styles" class="admin-tab">
+          <div class="admin-panel">
+            <h3 style="margin-bottom: 1rem;">Adicionar / Editar Estilo de Tatuagem</h3>
+            <form id="style-form" class="admin-grid-form">
+              <input type="hidden" id="style-id">
+              <div class="form-group">
+                <label class="form-label">Nome do Estilo</label>
+                <input type="text" id="style-name" class="form-control" placeholder="Ex: Micro-Realismo" required>
+              </div>
+              <div class="form-group" style="display: flex; align-items: flex-end;">
+                <label class="admin-check"><input type="checkbox" id="style-active" checked> Estilo Activo</label>
+              </div>
+              <div class="form-group full-width" style="display: flex; gap: 0.75rem;">
+                <button type="submit" class="btn-primary">Guardar Estilo</button>
+                <button type="button" id="style-reset-btn" class="btn-outline" style="display: none;">Cancelar Edição</button>
+              </div>
+            </form>
+          </div>
+          <div id="styles-admin-list" class="admin-cards-list"></div>
         </section>
 
         <!-- TAB: ARTISTS -->
@@ -197,8 +262,8 @@
                 <input type="text" id="artist-tiktok-url" class="form-control" placeholder="https://www.tiktok.com/@...">
               </div>
               <div class="form-group full-width">
-                <label class="form-label">Especialidades (separadas por vírgula)</label>
-                <input type="text" id="artist-specialties" class="form-control" placeholder="Micro-Realismo, Fine Line, Black & Grey">
+                <label class="form-label">Especialidades (selecionar da tabela de estilos)</label>
+                <div id="artist-specialties-boxes" class="admin-checkbox-row"></div>
               </div>
               <div class="form-group full-width">
                 <label class="form-label">Pequeno Texto de Apresentação</label>
@@ -225,11 +290,64 @@
               <span>Secção Activa no Site</span>
             </label>
           </div>
+
+          <div class="admin-panel">
+            <h3 style="margin-bottom: 1rem;">Criar / Editar Guest Artist ou Destaque</h3>
+            <form id="highlight-form" class="admin-grid-form">
+              <input type="hidden" id="hl-id">
+              <div class="form-group">
+                <label class="form-label">Nome / Título do Destaque</label>
+                <input type="text" id="hl-title" class="form-control" placeholder="Ex: Marco Rossi — Guest Artist" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Etiqueta (Badge)</label>
+                <input type="text" id="hl-badge" class="form-control" value="Guest Artist Convidado">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Datas</label>
+                <input type="text" id="hl-dates" class="form-control" placeholder="Ex: 15 a 22 de Maio 2026">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Vagas / Disponibilidade</label>
+                <input type="text" id="hl-slots" class="form-control" placeholder="Ex: 4 Vagas Disponíveis">
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">Foto (Upload ou URL)</label>
+                <input type="text" id="hl-image" class="form-control" placeholder="/uploads/... ou https://...">
+                <input type="file" id="hl-image-upload" class="form-control" style="margin-top: 0.4rem;" accept="image/*">
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">Descrição</label>
+                <textarea id="hl-description" class="form-control" rows="3" placeholder="Breve apresentação do artista convidado ou evento..."></textarea>
+              </div>
+              <div class="form-group full-width">
+                <label class="admin-check"><input type="checkbox" id="hl-active" checked> Activo no Site</label>
+              </div>
+              <div class="form-group full-width" style="display: flex; gap: 0.75rem;">
+                <button type="submit" class="btn-primary">Guardar Guest Artist</button>
+                <button type="button" id="hl-reset-btn" class="btn-outline" style="display: none;">Cancelar Edição</button>
+              </div>
+            </form>
+          </div>
+
           <div id="highlights-admin-list" class="admin-cards-list"></div>
         </section>
 
         <!-- TAB: TESTIMONIALS -->
         <section id="tab-testimonials" class="admin-tab">
+          <div class="admin-panel" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <h3 style="margin-bottom: 0.25rem;">Avaliações do Google Maps</h3>
+              <p id="google-sync-status" style="font-size: 0.85rem; color: var(--text-muted);">
+                Importe as avaliações mais recentes do Google Maps. As avaliações já importadas ou editadas (com fotos curadas) não são duplicadas.
+              </p>
+            </div>
+            <button type="button" id="sync-google-reviews-btn" class="btn-primary">
+              <span class="material-symbols-outlined" style="font-size: 18px;">sync</span>
+              <span>Ir Buscar / Atualizar Reviews do Google</span>
+            </button>
+          </div>
+
           <div class="admin-panel">
             <h3 style="margin-bottom: 1rem;">Adicionar / Editar Testemunho</h3>
             <form id="testimonial-form" class="admin-grid-form">
@@ -244,7 +362,7 @@
               </div>
               <div class="form-group">
                 <label class="form-label">Estilo</label>
-                <input type="text" id="test-style" class="form-control" placeholder="Ex: Fine Line">
+                <select id="test-style" class="form-control"></select>
               </div>
               <div class="form-group">
                 <label class="form-label">Artista Associado (opcional)</label>
@@ -295,6 +413,14 @@
                 <label class="form-label">Foto da Equipa — Frente de Loja ("Sobre Nós")</label>
                 <input type="text" id="set-about-photo" class="form-control" placeholder="/uploads/... ou https://...">
                 <input type="file" id="set-about-photo-upload" class="form-control" style="margin-top: 0.4rem;" accept="image/*">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Google Places API Key (para Reviews do Google Maps)</label>
+                <input type="text" id="set-google-api-key" class="form-control" placeholder="AIza...">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Google Place ID (opcional — detetado automaticamente)</label>
+                <input type="text" id="set-google-place-id" class="form-control" placeholder="ChIJ...">
               </div>
               <div class="form-group full-width">
                 <label class="form-label">Nova Password de Administrador (deixar vazio para manter a atual)</label>

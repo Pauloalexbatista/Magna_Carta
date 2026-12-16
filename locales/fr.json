@@ -71,10 +71,17 @@
     "any_artist": "Indifférent / Recommandation du studio",
     "body_location_label": "Emplacement & Taille Approx. (cm)",
     "body_location_placeholder": "Ex: Avant-bras externe, env. 15cm",
+    "contact_pref_label": "Préférence de Contact *",
+    "pref_whatsapp": "WhatsApp",
+    "pref_email": "Email",
     "description_label": "Description du Projet",
     "description_placeholder": "Expliquez l'idée, le style souhaité, références visuelles...",
+    "images_label": "Images de Référence (jusqu'à 5 photos, optionnel)",
+    "images_hint": "Vous pouvez joindre jusqu'à 5 images de référence pour l'évaluation du projet.",
+    "consent_title": "Confirmation de la Demande *",
+    "consent_text": "Je souhaite être contacté(e), par email ou WhatsApp, pour l'évaluation et la prise de rendez-vous.",
     "submit_btn": "Envoyer la Demande",
-    "success_msg": "Demande reçue avec succès. Nous vous répondrons dans les 24 heures ouvrées."
+    "success_msg": "Demande reçue avec succès. Nous vous répondrons dans les plus brefs délais."
   },
   "footer": {
     "about_text": "Magna Carta Tattoo — Studio de tatouage d'auteur situé à Passeio dos Cruzados, Parque das Nações, Lisbonne. Précision, art et rigueur hospitalière.",

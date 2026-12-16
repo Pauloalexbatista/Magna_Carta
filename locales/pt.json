@@ -71,10 +71,17 @@
     "any_artist": "Sem preferência / Recomendação do estúdio",
     "body_location_label": "Local do Corpo & Tamanho Aprox. (cm)",
     "body_location_placeholder": "Ex: Antebraço exterior, aprox. 15cm",
+    "contact_pref_label": "Preferência de Contacto *",
+    "pref_whatsapp": "WhatsApp",
+    "pref_email": "Email",
     "description_label": "Descrição do Projeto & Ideia",
     "description_placeholder": "Explica a ideia, estilo pretendido, referências ou elementos essenciais...",
+    "images_label": "Imagens de Referência (até 5 fotos, opcional)",
+    "images_hint": "Podes anexar até 5 imagens de referência para ajudar na avaliação do projeto.",
+    "consent_title": "Confirmação do Pedido de Orçamento *",
+    "consent_text": "Pretendo ser contactado(a), por email ou WhatsApp, para avaliação e agendamento da minha tatuagem.",
     "submit_btn": "Enviar Pedido de Orçamento",
-    "success_msg": "O teu pedido foi recebido com sucesso. Entraremos em contacto em menos de 24 horas úteis."
+    "success_msg": "O teu pedido foi recebido com sucesso. Será respondido o mais breve possível."
   },
   "footer": {
     "about_text": "Magna Carta Tattoo — Estúdio de tatuagem de autor localizado no prestigiado Passeio dos Cruzados, Parque das Nações, Lisboa. Precisão, arte e rigor hospitalar.",

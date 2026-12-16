@@ -106,10 +106,7 @@ function renderHeroCarousel() {
           {
             url: 'https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=1600&q=85',
             media_type: 'image',
-            phrase: 'Precisão Anatómica. Arte na Pele.',
-            style: 'Black & Grey',
-            artist_id: 'suarez',
-            artist_name: 'Suarez'
+            phrase: 'Precisão Anatómica. Arte na Pele.'
           }
         ];
 
@@ -124,24 +121,7 @@ function renderHeroCarousel() {
       }
       <div class="hero-slide-overlay"></div>
       <div class="container hero-slide-content">
-        <div class="hero-meta-badge">
-          <span class="badge-dot"></span>
-          <span class="label-caps">MAGNA CARTA TATTOO • LISBOA</span>
-          ${s.style ? `<span style="color: var(--border-strong);">|</span><span class="label-caps" style="color: var(--accent-gold);">${s.style}</span>` : ''}
-        </div>
-        <h1 class="hero-carousel-phrase">${s.phrase || 'Precisão Anatómica. Arte na Pele.'}</h1>
-        ${
-          s.artist_name && s.artist_id
-            ? `<p class="hero-slide-credit">Obra por <button type="button" class="artist-inline-link" onclick="openArtistDossiêer('${s.artist_id}')">${s.artist_name}</button></p>`
-            : ''
-        }
-        <div class="hero-ctas">
-          <a href="#orcamento" class="btn-primary" data-i18n="hero.cta_quote">Pedir Orçamento</a>
-          <a href="https://wa.me/351915401955" target="_blank" rel="noopener" class="btn-whatsapp" aria-label="WhatsApp" data-whatsapp-btn>
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.51 2 2.04 6.47 2.04 12c0 1.77.46 3.49 1.34 5.01L2 22l5.12-1.34A9.93 9.93 0 0 0 12.03 22c5.52 0 9.99-4.47 9.99-10S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.44 1.34-1.99 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.13.08.74-.17 1.44z"/></svg>
-          </a>
-          <a href="#galeria" class="btn-outline">Ver Trabalhos</a>
-        </div>
+        ${s.phrase ? `<h1 class="hero-carousel-phrase">${s.phrase}</h1>` : ''}
       </div>
     </div>`
     )
@@ -182,24 +162,75 @@ window.goToHeroSlide = function (idx) {
 // ==========================================
 // 2. GALERIA DE TRABALHOS (2 FILTROS COMBINADOS)
 // ==========================================
+function getItemStyles(item) {
+  if (Array.isArray(item.styles) && item.styles.length) {
+    return item.styles.map((s) => String(s).trim()).filter(Boolean);
+  }
+  return String(item.style || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
 function setupGalleryFilters() {
   const artistSel = document.getElementById('filter-gallery-artist');
   const styleSel = document.getElementById('filter-gallery-style');
   if (!artistSel || !styleSel) return;
 
-  const artistOpts = ['<option value="">Todos os Artistas</option>']
-    .concat(siteState.artists.map((a) => `<option value="${a.id}">${a.name}</option>`))
-    .join('');
-  artistSel.innerHTML = artistOpts;
+  function updateFilterOptions() {
+    const currentArtist = artistSel.value || '';
+    const currentStyle = styleSel.value || '';
+    const gallery = siteState.gallery || [];
 
-  const styles = [...new Set((siteState.gallery || []).map((g) => g.style).filter(Boolean))].sort();
-  const styleOpts = ['<option value="">Todos os Estilos</option>']
-    .concat(styles.map((st) => `<option value="${st}">${st}</option>`))
-    .join('');
-  styleSel.innerHTML = styleOpts;
+    // Artists that have works in the currently selected style (or all artists if no style selected)
+    const validArtistIds = new Set(
+      gallery
+        .filter((item) => !currentStyle || getItemStyles(item).some((st) => st.toLowerCase() === currentStyle.toLowerCase()))
+        .map((item) => item.artist_id)
+        .filter(Boolean)
+    );
+    const filteredArtists = currentStyle
+      ? (siteState.artists || []).filter((a) => validArtistIds.has(a.id))
+      : siteState.artists || [];
 
-  artistSel.addEventListener('change', renderGallery);
-  styleSel.addEventListener('change', renderGallery);
+    artistSel.innerHTML = ['<option value="">Todos os Artistas</option>']
+      .concat(filteredArtists.map((a) => `<option value="${a.id}">${a.name}</option>`))
+      .join('');
+    artistSel.value = filteredArtists.some((a) => a.id === currentArtist) ? currentArtist : '';
+
+    // Styles that exist in works of the currently selected artist (or all styles if no artist selected)
+    const activeArtist = artistSel.value || '';
+    let styleList = [];
+    if (activeArtist) {
+      const styleSet = new Set();
+      gallery
+        .filter((item) => item.artist_id === activeArtist)
+        .forEach((item) => getItemStyles(item).forEach((st) => styleSet.add(st)));
+      styleList = [...styleSet].sort();
+    } else {
+      const stylesFromDb = (siteState.styles || []).map((s) => s.name).filter(Boolean);
+      const stylesFromGallery = gallery.flatMap((g) => getItemStyles(g));
+      styleList = stylesFromDb.length ? stylesFromDb : [...new Set(stylesFromGallery)].sort();
+    }
+
+    styleSel.innerHTML = ['<option value="">Todos os Estilos</option>']
+      .concat(styleList.map((st) => `<option value="${st}">${st}</option>`))
+      .join('');
+    styleSel.value = styleList.some((st) => st.toLowerCase() === currentStyle.toLowerCase())
+      ? styleList.find((st) => st.toLowerCase() === currentStyle.toLowerCase())
+      : '';
+  }
+
+  updateFilterOptions();
+
+  artistSel.addEventListener('change', () => {
+    updateFilterOptions();
+    renderGallery();
+  });
+  styleSel.addEventListener('change', () => {
+    updateFilterOptions();
+    renderGallery();
+  });
 }
 
 function renderGallery() {
@@ -211,7 +242,11 @@ function renderGallery() {
 
   const items = (siteState.gallery || []).filter((item) => {
     const matchArtist = !artistFilter || item.artist_id === artistFilter;
-    const matchStyle = !styleFilter || (item.style || '').toLowerCase() === styleFilter.toLowerCase();
+    const itemStyles = Array.isArray(item.styles) && item.styles.length
+      ? item.styles
+      : String(item.style || '').split(',').map((s) => s.trim()).filter(Boolean);
+    const matchStyle =
+      !styleFilter || itemStyles.some((st) => st.toLowerCase() === styleFilter.toLowerCase());
     return matchArtist && matchStyle;
   });
 
@@ -222,26 +257,30 @@ function renderGallery() {
   }
 
   container.innerHTML = items
-    .map(
-      (item) => `
+    .map((item) => {
+      const itemStyles = Array.isArray(item.styles) && item.styles.length
+        ? item.styles
+        : String(item.style || '').split(',').map((s) => s.trim()).filter(Boolean);
+      const styleLabel = itemStyles.length ? itemStyles.join(' · ') : 'Tatuagem';
+      return `
     <article class="work-card">
-      <div class="work-media-wrap">
+      <div class="work-media-wrap" onclick="openGalleryLightbox('${item.url}', '${item.media_type || 'image'}')">
         ${
           item.media_type === 'video'
             ? `<video src="${item.url}" poster="${item.poster_url || ''}" muted loop playsinline autoplay></video>`
-            : `<img src="${item.url}" alt="${item.title || item.style || 'Trabalho Magna Carta'}" loading="lazy">`
+            : `<img src="${item.url}" alt="${item.title || styleLabel}" loading="lazy">`
         }
       </div>
       <div class="work-meta">
-        <span class="work-style-tag">${item.style || 'Tatuagem'}</span>
+        <span class="work-style-tag">${styleLabel}</span>
         ${
           item.artist_id && item.artist_name
             ? `<button type="button" class="artist-inline-link" onclick="openArtistDossiêer('${item.artist_id}')">${item.artist_name}</button>`
             : `<span style="font-size: 0.8rem; color: var(--text-muted);">Magna Carta</span>`
         }
       </div>
-    </article>`
-    )
+    </article>`;
+    })
     .join('');
 }
 
@@ -409,15 +448,15 @@ window.openArtistDossiêer = async function (artistId) {
 
           <div class="artist-profile-socials">
             ${
-              artist.instagram_url
-                ? `<a href="${artist.instagram_url}" target="_blank" rel="noopener" class="btn-outline">
+              artist.instagram_url && artist.instagram_url.trim()
+                ? `<a href="${artist.instagram_url.trim()}" target="_blank" rel="noopener" class="btn-outline">
                     <span class="material-symbols-outlined" style="font-size: 16px;">photo_camera</span> Instagram
                    </a>`
                 : ''
             }
             ${
-              artist.tiktok_url
-                ? `<a href="${artist.tiktok_url}" target="_blank" rel="noopener" class="btn-outline">
+              artist.tiktok_url && artist.tiktok_url.trim()
+                ? `<a href="${artist.tiktok_url.trim()}" target="_blank" rel="noopener" class="btn-outline">
                     <span class="material-symbols-outlined" style="font-size: 16px;">music_note</span> TikTok
                    </a>`
                 : ''
@@ -477,16 +516,89 @@ function setupModalClose() {
       if (e.target === modal) closeArtistModal();
     });
   }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeGalleryLightbox();
+      closeArtistModal();
+    }
+  });
 }
+
+window.openGalleryLightbox = function (url, mediaType) {
+  const lb = document.getElementById('gallery-lightbox');
+  const body = document.getElementById('gallery-lightbox-body');
+  if (!lb || !body || !url) return;
+  body.innerHTML =
+    mediaType === 'video'
+      ? `<video src="${url}" controls autoplay loop playsinline></video>`
+      : `<img src="${url}" alt="Trabalho Magna Carta Tattoo">`;
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+};
+
+window.closeGalleryLightbox = function () {
+  const lb = document.getElementById('gallery-lightbox');
+  const body = document.getElementById('gallery-lightbox-body');
+  if (lb) lb.classList.remove('open');
+  if (body) body.innerHTML = '';
+  document.body.style.overflow = '';
+};
 
 function setupQuoteForm() {
   const form = document.getElementById('quote-form');
   const alertEl = document.getElementById('form-success-alert');
+  const fileInput = document.getElementById('quote-images-input');
+  const previewWrap = document.getElementById('quote-images-preview');
   if (!form) return;
+
+  let selectedFiles = [];
+
+  function renderQuoteImagePreviews() {
+    if (!previewWrap) return;
+    previewWrap.innerHTML = '';
+    selectedFiles.forEach((file, idx) => {
+      const url = URL.createObjectURL(file);
+      const thumb = document.createElement('div');
+      thumb.className = 'quote-img-thumb';
+      thumb.innerHTML = `<img src="${url}" alt="Referência ${idx + 1}"><button type="button" class="quote-img-remove" aria-label="Remover">×</button>`;
+      thumb.querySelector('.quote-img-remove').addEventListener('click', () => {
+        URL.revokeObjectURL(url);
+        selectedFiles.splice(idx, 1);
+        renderQuoteImagePreviews();
+      });
+      previewWrap.appendChild(thumb);
+    });
+  }
+
+  if (fileInput) {
+    fileInput.addEventListener('change', (e) => {
+      const incoming = Array.from(e.target.files || []).filter((f) => /^image\//.test(f.type));
+      if (selectedFiles.length + incoming.length > 5) {
+        alert('Podes anexar no máximo 5 imagens de referência.');
+      }
+      selectedFiles = selectedFiles.concat(incoming).slice(0, 5);
+      fileInput.value = '';
+      renderQuoteImagePreviews();
+    });
+  }
+
+  const consentEl = document.getElementById('quote-consent');
+  const submitBtnInit = document.getElementById('quote-submit-btn') || form.querySelector('button[type="submit"]');
+  if (submitBtnInit && consentEl) {
+    submitBtnInit.disabled = !consentEl.checked;
+    consentEl.addEventListener('change', () => {
+      submitBtnInit.disabled = !consentEl.checked;
+    });
+  }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const submitBtn = form.querySelector('button[type="submit"]');
+    if (consentEl && !consentEl.checked) {
+      alert('Por favor confirma que pretendes ser contactado(a) para avaliação e agendamento.');
+      return;
+    }
+
+    const submitBtn = submitBtnInit;
     const origText = submitBtn ? submitBtn.innerHTML : '';
     if (submitBtn) {
       submitBtn.disabled = true;
@@ -497,31 +609,45 @@ function setupQuoteForm() {
     const artistId = select ? select.value : '';
     const artistObj = siteState.artists.find((a) => a.id === artistId);
 
-    const payload = {
-      name: form.querySelector('input[type="text"]')?.value || '',
-      email: form.querySelector('input[type="email"]')?.value || '',
-      phone: form.querySelector('input[type="tel"]')?.value || '',
-      artist_id: artistId,
-      artist_name: artistObj ? artistObj.name : 'Sem preferência',
-      body_location: form.querySelectorAll('input[type="text"]')[1]?.value || '',
-      description: form.querySelector('textarea')?.value || ''
-    };
+    const fd = new FormData();
+    fd.append('name', form.querySelector('input[type="text"]')?.value || '');
+    fd.append('email', form.querySelector('input[type="email"]')?.value || '');
+    fd.append('phone', form.querySelector('input[type="tel"]')?.value || '');
+    fd.append('artist_id', artistId);
+    fd.append('artist_name', artistObj ? artistObj.name : 'Sem preferência');
+    fd.append('contact_preference', document.getElementById('quote-contact-pref')?.value || 'whatsapp');
+    fd.append('body_location', document.getElementById('quote-body-location')?.value || form.querySelectorAll('input[type="text"]')[1]?.value || '');
+    fd.append('description', document.getElementById('quote-description')?.value || form.querySelector('textarea')?.value || '');
+    fd.append('consent_accepted', '1');
+    selectedFiles.slice(0, 5).forEach((file) => fd.append('images', file));
 
     try {
-      await fetch('/api/quotes', {
+      const res = await fetch('/api/quotes', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        body: fd
       });
-    } catch {
-      // Static fallback still shows confirmation
-    }
-
-    if (alertEl) alertEl.style.display = 'block';
-    form.reset();
-    if (submitBtn) {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = origText || 'Enviar Pedido de Orçamento';
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.error || 'Erro ao enviar pedido.');
+      }
+      if (alertEl) alertEl.style.display = 'block';
+      form.reset();
+      selectedFiles = [];
+      renderQuoteImagePreviews();
+    } catch (err) {
+      if (err && err.message && err.message !== 'Failed to fetch') {
+        alert(err.message);
+      } else {
+        if (alertEl) alertEl.style.display = 'block';
+        form.reset();
+        selectedFiles = [];
+        renderQuoteImagePreviews();
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.innerHTML = origText || 'Enviar Pedido de Orçamento';
+        submitBtn.disabled = consentEl ? !consentEl.checked : false;
+      }
     }
   });
 }
