@@ -3,19 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Magna Carta — Galeria Atelier (3 Capítulos · WebGL)</title>
+  <title>Magna Carta — Galeria Atelier (7 Capítulos · WebGL)</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 
-
-
   <style>
     :root {
       --bg: #050506;
       --bone: #ede8df;
-      --bone-muted: rgba(237, 232, 223, 0.65);
+      --bone-muted: rgba(237, 232, 223, 0.72);
       --gold: #c8a464;
       --crimson: #c9302c;
       --display: 'Cinzel', serif;
@@ -44,15 +42,16 @@
       z-index: 1;
     }
 
-    /* Subtle dark vignette so typography is always legible */
+    /* Subtle dark vignette + bottom-left scrim so typography stays crisp over light atelier paper */
     .vignette {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 2;
       background:
-        radial-gradient(circle at 60% 45%, transparent 25%, rgba(5, 5, 6, 0.72) 85%),
-        linear-gradient(to top, rgba(5, 5, 6, 0.9) 0%, transparent 28%);
+        radial-gradient(ellipse at 14% 88%, rgba(5, 5, 6, 0.88) 0%, rgba(5, 5, 6, 0.48) 34%, transparent 64%),
+        radial-gradient(circle at 58% 44%, transparent 28%, rgba(5, 5, 6, 0.68) 86%),
+        linear-gradient(to top, rgba(5, 5, 6, 0.92) 0%, rgba(5, 5, 6, 0.35) 18%, transparent 34%);
     }
 
     /* Top HUD */
@@ -60,112 +59,204 @@
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 10;
-      padding: 24px 36px;
+      padding: 18px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 14px;
       pointer-events: none;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
       pointer-events: auto;
+      flex-shrink: 0;
     }
-    .brand img { height: 26px; width: auto; }
+    .brand img { height: 22px; width: auto; }
     .pill {
       font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.16em;
+      font-size: 9px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gold);
       border: 1px solid rgba(200, 164, 100, 0.35);
-      background: rgba(5, 5, 6, 0.55);
+      background: rgba(5, 5, 6, 0.68);
       backdrop-filter: blur(8px);
-      padding: 5px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
-    /* Emotional Story Overlay (Left-bottom editorial placement, never blocks center art) */
+    .chapter-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: rgba(8, 8, 10, 0.62);
+      border: 1px solid rgba(237, 232, 223, 0.12);
+      backdrop-filter: blur(10px);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .chap-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .chap-group-label {
+      font-family: var(--mono);
+      font-size: 8.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(237, 232, 223, 0.45);
+      padding: 0 5px 0 3px;
+      white-space: nowrap;
+    }
+    .chap-group-label.gold {
+      color: var(--gold);
+    }
+    .chap-divider {
+      width: 1px;
+      height: 18px;
+      background: rgba(237, 232, 223, 0.18);
+      flex-shrink: 0;
+    }
+    .chap-btn {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(5, 5, 6, 0.52);
+      color: var(--bone-muted);
+      border: 1px solid rgba(237, 232, 223, 0.16);
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.22s;
+      white-space: nowrap;
+    }
+    .chap-btn:hover, .chap-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(200, 164, 100, 0.14);
+    }
+    .chap-btn.suarez.active {
+      background: rgba(200, 164, 100, 0.2);
+      box-shadow: 0 0 14px rgba(200, 164, 100, 0.18);
+    }
+
+    /* Emotional Story Overlay (Left-bottom editorial placement) */
     .story-panel {
       position: fixed;
-      left: 44px;
-      bottom: 112px;
+      left: 40px;
+      bottom: 108px;
       z-index: 10;
-      max-width: 480px;
+      max-width: 470px;
       pointer-events: none;
     }
     .story-act {
       font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.24em;
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 10px;
-      transition: opacity 0.3s ease;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
     }
     .story-title {
       font-family: var(--display);
-      font-size: clamp(2rem, 4vw, 3.6rem);
+      font-size: clamp(1.85rem, 3.6vw, 3.25rem);
       font-weight: 400;
-      line-height: 1.02;
+      line-height: 1.04;
       letter-spacing: 0.03em;
-      margin-bottom: 14px;
-      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.85);
+      margin-bottom: 12px;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.95);
     }
     .story-quote {
       font-family: var(--serif);
       font-style: italic;
-      font-size: clamp(1.15rem, 1.8vw, 1.45rem);
-      line-height: 1.45;
-      color: var(--bone-muted);
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+      font-size: clamp(1.08rem, 1.65vw, 1.38rem);
+      line-height: 1.42;
+      color: rgba(237, 232, 223, 0.85);
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.98);
     }
 
     /* Bottom Cinema Control Bar */
     .controls-bar {
       position: fixed;
-      left: 44px;
-      right: 44px;
-      bottom: 28px;
+      left: 36px;
+      right: 36px;
+      bottom: 24px;
       z-index: 15;
       display: flex;
       align-items: center;
-      gap: 20px;
-      background: rgba(10, 10, 13, 0.72);
+      gap: 14px;
+      background: rgba(10, 10, 13, 0.78);
       border: 1px solid rgba(237, 232, 223, 0.14);
       backdrop-filter: blur(12px);
-      padding: 14px 22px;
+      padding: 12px 18px;
       border-radius: 999px;
     }
     .ctrl-btn {
       font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.15em;
+      font-size: 9.5px;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       background: transparent;
       color: var(--bone);
       border: 1px solid rgba(237, 232, 223, 0.25);
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.25s;
+      transition: all 0.22s;
     }
     .ctrl-btn:hover, .ctrl-btn.active {
       border-color: var(--gold);
       color: var(--gold);
       background: rgba(200, 164, 100, 0.12);
     }
+    .ctrl-btn.export-btn {
+      border-color: rgba(200, 164, 100, 0.48);
+      color: var(--gold);
+    }
+    .ctrl-btn.export-btn:hover {
+      background: rgba(200, 164, 100, 0.18);
+    }
+    .ctrl-btn.export-btn.recording {
+      border-color: var(--crimson);
+      color: #ffdedd;
+      background: rgba(201, 48, 44, 0.34);
+      animation: recPulse 1.15s ease-in-out infinite;
+    }
+    .ctrl-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    @keyframes recPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201, 48, 44, 0.35); }
+      50% { box-shadow: 0 0 16px 2px rgba(201, 48, 44, 0.5); }
+    }
+    .ctrl-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
     .scrubber-wrap {
       flex: 1;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
+      min-width: 120px;
     }
     .scrubber-label {
       font-family: var(--mono);
-      font-size: 10px;
+      font-size: 9.5px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--bone-muted);
@@ -177,37 +268,29 @@
       cursor: pointer;
     }
 
-    .chapter-nav {
-      display: flex;
-      gap: 8px;
-      pointer-events: auto;
+    @media (max-width: 1240px) {
+      .hint-pill { display: none; }
+      .brand .pill { display: none; }
+      .chap-divider { display: none; }
     }
-    .chap-btn {
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      background: rgba(5, 5, 6, 0.65);
-      color: var(--bone-muted);
-      border: 1px solid rgba(237, 232, 223, 0.18);
-      padding: 6px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: all 0.25s;
-    }
-    .chap-btn:hover, .chap-btn.active {
-      border-color: var(--gold);
-      color: var(--gold);
-      background: rgba(200, 164, 100, 0.12);
-    }
-
-    @media (max-width: 760px) {
-      .top-bar { padding: 14px 16px; flex-wrap: wrap; gap: 10px; }
-      .chapter-nav { width: 100%; justify-content: center; }
-      .story-panel { left: 20px; right: 20px; bottom: 118px; }
-      .controls-bar { left: 16px; right: 16px; bottom: 18px; padding: 12px 14px; gap: 10px; }
+    @media (max-width: 980px) {
+      .top-bar { padding: 12px 14px; flex-wrap: wrap; gap: 8px; justify-content: center; }
+      .brand { width: 100%; justify-content: space-between; }
+      .chapter-nav { border-radius: 16px; padding: 6px 8px; gap: 6px; }
+      .chap-divider { display: none; }
+      .chap-group { flex-wrap: wrap; justify-content: center; }
       .scrubber-label.hide-sm { display: none; }
+      .story-panel { left: 20px; right: 20px; bottom: 132px; max-width: none; }
+      .controls-bar {
+        left: 14px; right: 14px; bottom: 14px;
+        border-radius: 18px;
+        padding: 10px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .scrubber-wrap { width: 100%; order: -1; }
+      .ctrl-actions { width: 100%; justify-content: space-between; }
+      .ctrl-btn { padding: 7px 11px; font-size: 9px; }
     }
   </style>
 </head>
@@ -219,32 +302,50 @@
     <div class="brand">
       <a href="index.html" class="chap-btn" style="text-decoration: none;">← Site</a>
       <img src="assets/images/logo_horizontal_light.png" alt="Magna Carta" onerror="this.style.display='none'" />
-      <span class="pill">Estética de Galeria · Carvão &amp; Pele</span>
+      <span class="pill">Galeria Atelier · Papel &amp; Pele</span>
     </div>
-    <div class="chapter-nav">
-      <button class="chap-btn active" data-chap="0">I · Carvão</button>
-      <button class="chap-btn" data-chap="1">II · Mármore</button>
-      <button class="chap-btn" data-chap="2">III · Washi</button>
+
+    <div class="chapter-nav" role="tablist" aria-label="Capítulos da Galeria">
+      <div class="chap-group">
+        <span class="chap-group-label">Estudos</span>
+        <button class="chap-btn" data-chap="0" role="tab">I · Carvão</button>
+        <button class="chap-btn" data-chap="1" role="tab">II · Mármore</button>
+        <button class="chap-btn" data-chap="2" role="tab">III · Washi</button>
+      </div>
+      <span class="chap-divider" aria-hidden="true"></span>
+      <div class="chap-group">
+        <span class="chap-group-label gold">Suarez Originais</span>
+        <button class="chap-btn suarez active" data-chap="3" role="tab">IV · Tigre</button>
+        <button class="chap-btn suarez" data-chap="4" role="tab">V · Samurai</button>
+        <button class="chap-btn suarez" data-chap="5" role="tab">VI · Zoro</button>
+        <button class="chap-btn suarez" data-chap="6" role="tab">VII · Coruja</button>
+      </div>
     </div>
-    <span class="pill">Move o Rato · Scroll</span>
+
+    <span class="pill hint-pill" id="statusPill">Move o Rato · Scroll</span>
   </header>
 
   <div class="story-panel">
-    <div class="story-act" id="storyAct">ATO I · A ORIGEM DO SIGNIFICADO</div>
-    <h1 class="story-title" id="storyTitle">Não é só tinta.</h1>
+    <div class="story-act" id="storyAct">CAPÍTULO IV · SUAREZ ORIGINAL</div>
+    <h1 class="story-title" id="storyTitle">Do Papel à Pele.</h1>
     <p class="story-quote" id="storyQuote">
-      "Antes de a agulha tocar na pele, já existe uma memória, uma força ou uma cicatriz que pede para ficar eterna."
+      "Do esboço geométrico em aguarela turquesa sobre papel de algodão até à tatuagem real na coxa."
     </p>
   </div>
 
   <div class="controls-bar">
     <button class="ctrl-btn active" id="btnAuto">Auto-Cinema: ON</button>
     <div class="scrubber-wrap">
-      <span class="scrubber-label hide-sm" id="labelStart">Estudo a Carvão</span>
+      <span class="scrubber-label hide-sm" id="labelStart">Papel de Atelier · Suarez</span>
       <input type="range" id="morphSlider" min="0" max="1000" value="0" />
       <span class="scrubber-label hide-sm" id="labelEnd">Pele Tatuada · Suarez</span>
     </div>
     <span class="scrubber-label" id="pctLabel">0%</span>
+    <div class="ctrl-actions">
+      <button class="ctrl-btn export-btn" id="btnExportChapter" title="Exportar vídeo HD 4:5 (.webm) do capítulo atual">Exportar Vídeo</button>
+      <button class="ctrl-btn export-btn" id="btnExportReel" title="Exportar Reel HD 4:5 (.webm) com as 4 peças originais do Suarez">Reel Suarez (4)</button>
+      <button class="ctrl-btn export-btn" id="btnExportHero16x9" title="Exportar vídeo panorâmico 16:9 (1920×1080) limpo para o Hero">Hero 16:9</button>
+    </div>
   </div>
 
   <script type="module">
@@ -254,9 +355,16 @@
       warn.innerHTML = '<p style="color:#c8a464;font-size:14px;margin-bottom:14px;">ABRIR VIA SERVIDOR LOCAL (NÃO POR FICHEIRO)</p><p style="color:#ede8df;max-width:480px;line-height:1.6;font-size:13px;margin-bottom:20px;">Por segurança do browser (CORS), o WebGL bloqueia texturas quando abres por file:///. Abre este link:</p><a href="http://localhost:3000/webgl-morph-demo.html" style="color:#050506;background:#c8a464;padding:12px 24px;border-radius:99px;text-decoration:none;font-size:12px;font-weight:bold;">ABRIR http://localhost:3000/webgl-morph-demo.html</a>';
       document.body.appendChild(warn);
     }
+
     import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js';
+
     const canvas = document.getElementById('webgl-canvas');
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      powerPreference: 'high-performance',
+      preserveDrawingBuffer: true
+    });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
 
@@ -265,6 +373,11 @@
 
     const chapters = [
       {
+        slug: 'carvao',
+        imgRes: [864, 1152],
+        isSuarezOriginal: false,
+        reelEyebrow: 'MAGNA CARTA · ESTUDO I',
+        reelTitle: 'Carvão & Sanguina',
         startImg: 'assets/lab/tiger-charcoal.jpg',
         endImg: 'assets/lab/tiger-tattoo.jpg',
         startLabel: 'Estudo a Carvão',
@@ -276,6 +389,11 @@
         ]
       },
       {
+        slug: 'marmore',
+        imgRes: [864, 1152],
+        isSuarezOriginal: false,
+        reelEyebrow: 'MAGNA CARTA · ESTUDO II',
+        reelTitle: 'Escultura em Mármore',
         startImg: 'assets/lab/marble-bust.jpg',
         endImg: 'assets/lab/leopard-tattoo.jpg',
         startLabel: 'Escultura em Mármore',
@@ -287,6 +405,11 @@
         ]
       },
       {
+        slug: 'washi',
+        imgRes: [864, 1152],
+        isSuarezOriginal: false,
+        reelEyebrow: 'MAGNA CARTA · ESTUDO III',
+        reelTitle: 'Sumi-e & Papel Washi',
         startImg: 'assets/lab/ronin-washi.jpg',
         endImg: 'assets/lab/samurai-tattoo.jpg',
         startLabel: 'Sumi-e · Papel Washi',
@@ -295,6 +418,70 @@
           { act: 'CAPÍTULO III · UKIYO-E & SUMI-E', title: 'Tinta, Pincel & Honra.', quote: '"O traço fluido do pincel japonês e o sol carmesim sobre papel washi envelhecido."' },
           { act: 'CAPÍTULO III · A METAMORFOSE', title: 'Da Gravura ao Movimento.', quote: '"As pétalas e nuvens deixam o papel plano para acompanhar a rotação do braço."' },
           { act: 'CAPÍTULO III · MANGA COMPLETA', title: 'Narrativa no Corpo.', quote: '"Um pergaminho vivo que respira com quem o carrega."' }
+        ]
+      },
+      {
+        slug: 'suarez-tigre',
+        imgRes: [1200, 1500],
+        isSuarezOriginal: true,
+        reelEyebrow: 'MAGNA CARTA · SUAREZ ORIGINAL',
+        reelTitle: 'Tigre · Sketch & Teal',
+        startImg: 'assets/lab/suarez-tigre-paper.jpg',
+        endImg: 'assets/lab/suarez-tigre-tattoo.jpg',
+        startLabel: 'Papel de Atelier · Suarez',
+        endLabel: 'Pele Tatuada · Suarez',
+        acts: [
+          { act: 'CAPÍTULO IV · SUAREZ ORIGINAL', title: 'Tigre · Sketch & Teal.', quote: '"O traço real de Suarez — hachuras geométricas e pinceladas turquesa — assentado sobre papel de algodão."' },
+          { act: 'CAPÍTULO IV · A METAMORFOSE', title: 'Linha a Linha na Pele.', quote: '"Cada risco, cada mancha de aguarela e cada sombra transferem-se com precisão cirúrgica do estudo para a coxa."' },
+          { act: 'CAPÍTULO IV · MAGNA CARTA', title: 'Original na Pele · Suarez.', quote: '"Sem filtros nem réplicas: o mesmo desenho criado em estúdio, eternizado em carne."' }
+        ]
+      },
+      {
+        slug: 'suarez-samurai',
+        imgRes: [1200, 1500],
+        isSuarezOriginal: true,
+        reelEyebrow: 'MAGNA CARTA · SUAREZ ORIGINAL',
+        reelTitle: 'Samurai Carmesim',
+        startImg: 'assets/lab/suarez-samurai-paper.jpg',
+        endImg: 'assets/lab/suarez-samurai-tattoo.jpg',
+        startLabel: 'Desenho Original · Suarez',
+        endLabel: 'Pele Tatuada · Suarez',
+        acts: [
+          { act: 'CAPÍTULO V · SUAREZ ORIGINAL', title: 'Samurai Carmesim.', quote: '"A lâmina atravessa o olhar e as pétalas vermelhas ganham vida sobre a textura quente do papel."' },
+          { act: 'CAPÍTULO V · A METAMORFOSE', title: 'Do Papel ao Ombro.', quote: '"O desenho roda e encaixa-se na anatomia real do braço, mantendo a força do preto e do carmesim."' },
+          { act: 'CAPÍTULO V · MAGNA CARTA', title: 'Tatuagem de Autor · Suarez.', quote: '"Do papel de atelier diretamente para a pele — cada olho da espada no lugar exato."' }
+        ]
+      },
+      {
+        slug: 'suarez-zoro',
+        imgRes: [1200, 1500],
+        isSuarezOriginal: true,
+        reelEyebrow: 'MAGNA CARTA · SUAREZ ORIGINAL',
+        reelTitle: 'Roronoa Zoro',
+        startImg: 'assets/lab/suarez-zoro-paper.jpg',
+        endImg: 'assets/lab/suarez-zoro-tattoo.jpg',
+        startLabel: 'Estudo Original · Suarez',
+        endLabel: 'Pele Tatuada · Suarez',
+        acts: [
+          { act: 'CAPÍTULO VI · SUAREZ ORIGINAL', title: 'Zoro · Blackwork Manga.', quote: '"Trama fina, contraste absoluto e a lâmina em riste — estudo original assinado por Suarez."' },
+          { act: 'CAPÍTULO VI · A METAMORFOSE', title: 'A Inclinação do Braço.', quote: '"Da horizontal do papel à diagonal viva do braço, o reflexo e o olhar encaixam-se em sintonia."' },
+          { act: 'CAPÍTULO VI · MAGNA CARTA', title: 'Tinta Viva · Suarez.', quote: '"Arte de manga reinterpretada com o rigor do blackwork e a presença da pele real."' }
+        ]
+      },
+      {
+        slug: 'suarez-coruja',
+        imgRes: [1200, 1500],
+        isSuarezOriginal: true,
+        reelEyebrow: 'MAGNA CARTA · SUAREZ ORIGINAL',
+        reelTitle: 'Coruja & Crânio',
+        startImg: 'assets/lab/suarez-coruja-paper.jpg',
+        endImg: 'assets/lab/suarez-coruja-tattoo.jpg',
+        startLabel: 'Estudo Blackwork · Suarez',
+        endLabel: 'Pele Tatuada · Suarez',
+        acts: [
+          { act: 'CAPÍTULO VII · SUAREZ ORIGINAL', title: 'Coruja & Crânio.', quote: '"Penas riscadas em pontilhismo e linhas geométricas que atravessam a composição sobre papel de algodão."' },
+          { act: 'CAPÍTULO VII · A METAMORFOSE', title: 'Encaixe Cirúrgico.', quote: '"O olho, as garras e as órbitas do crânio fundem-se sem desvio sobre a pele."' },
+          { act: 'CAPÍTULO VII · MAGNA CARTA', title: 'Blackwork Eterno · Suarez.', quote: '"Quando o traço no papel já nasce pensado para o corpo, a pele torna-se galeria."' }
         ]
       }
     ];
@@ -309,7 +496,12 @@
       });
       return { a, b };
     });
-    let currentChap = 0;
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedChap = params.has('chap') ? Number(params.get('chap')) : 3;
+    let currentChap = Number.isInteger(requestedChap) && requestedChap >= 0 && requestedChap < chapters.length
+      ? requestedChap
+      : 3;
 
     const vertexShader = `
       varying vec2 vUv;
@@ -327,6 +519,7 @@
       uniform sampler2D uTexB;
       uniform float uProgress;
       uniform float uTime;
+      uniform float uExportMode;
       uniform vec2 uMouse;
       uniform vec2 uResolution;
       uniform vec2 uImgRes;
@@ -337,7 +530,6 @@
         float ri = imgRes.x / imgRes.y;
         vec2 newUv = uv;
         if (rs > ri) {
-          // Widescreen: fit height (contain-like) with slight 1.08x fill and soft side fade
           float scale = rs / ri;
           newUv.x = (uv.x - 0.5) * scale + 0.5;
         } else {
@@ -347,7 +539,7 @@
         return newUv;
       }
 
-      // Smooth 2D value noise for organic ink/smoke wave
+      // Smooth 2D value noise for organic ink/wash reveal
       float hash(vec2 p) {
         return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
       }
@@ -376,12 +568,11 @@
         vec2 uv = getFramedUv(vUv, uResolution, uImgRes);
         float edgeMaskX = smoothstep(0.0, 0.08, uv.x) * smoothstep(1.0, 0.92, uv.x);
         float edgeMaskY = smoothstep(0.0, 0.05, uv.y) * smoothstep(1.0, 0.95, uv.y);
-        float frameMask = edgeMaskX * edgeMaskY;
+        float frameMask = mix(edgeMaskX * edgeMaskY, 1.0, uExportMode);
 
-        // Subtle breathing scale removed — museum stillness respects the linework
         vec2 centered = uv;
 
-        // Refined, subtle 2.5D depth parallax (gallery framing, zero wobble)
+        // Subtle 2.5D depth parallax
         vec4 sampleA = texture2D(uTexA, centered);
         float lumA = dot(sampleA.rgb, vec3(0.299, 0.587, 0.114));
         float radialDepth = 1.0 - smoothstep(0.0, 0.75, length(centered - vec2(0.52, 0.45)));
@@ -391,7 +582,7 @@
         vec2 uvA = clamp(centered + parallax, 0.002, 0.998);
         vec2 uvB = clamp(centered + parallax * 0.75, 0.002, 0.998);
 
-        // High-frequency organic paper & sumi-e ink grain (no artificial smoke distortion)
+        // High-frequency organic paper & sumi-e ink grain
         float n = fbm(uv * 9.5);
         float grain = hash(uv * 240.0) * 0.08;
         float wave = sin(uProgress * 3.14159265);
@@ -399,7 +590,7 @@
         vec3 colA = texture2D(uTexA, uvA).rgb;
         vec3 colB = texture2D(uTexB, uvB).rgb;
 
-        // Sober chiaroscuro & ink-wash reveal front (zero neon, zero glow)
+        // Sober chiaroscuro & ink-wash reveal front
         float edge = uProgress * 1.24 - 0.12;
         float mask = smoothstep(edge - 0.10, edge + 0.10, (n * 0.65 + grain) + (1.0 - uv.y) * 0.35);
         float mixFactor = 1.0 - mask;
@@ -414,14 +605,16 @@
       }
     `;
 
+    const initChap = chapters[currentChap];
     const uniforms = {
-      uTexA: { value: textures[0].a },
-      uTexB: { value: textures[0].b },
+      uTexA: { value: textures[currentChap].a },
+      uTexB: { value: textures[currentChap].b },
       uProgress: { value: 0 },
       uTime: { value: 0 },
+      uExportMode: { value: 0 },
       uMouse: { value: new THREE.Vector2(0, 0) },
       uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
-      uImgRes: { value: new THREE.Vector2(1024, 1365) }
+      uImgRes: { value: new THREE.Vector2(initChap.imgRes[0], initChap.imgRes[1]) }
     };
 
     const material = new THREE.ShaderMaterial({ vertexShader, fragmentShader, uniforms });
@@ -438,13 +631,16 @@
     const slider = document.getElementById('morphSlider');
     const pctLabel = document.getElementById('pctLabel');
     const btnAuto = document.getElementById('btnAuto');
+    const btnExportChapter = document.getElementById('btnExportChapter');
+    const btnExportReel = document.getElementById('btnExportReel');
+    const btnExportHero16x9 = document.getElementById('btnExportHero16x9');
+    const statusPill = document.getElementById('statusPill');
     const storyAct = document.getElementById('storyAct');
     const storyTitle = document.getElementById('storyTitle');
     const storyQuote = document.getElementById('storyQuote');
-
     const labelStart = document.getElementById('labelStart');
     const labelEnd = document.getElementById('labelEnd');
-    const chapBtns = document.querySelectorAll('.chap-btn');
+    const chapBtns = document.querySelectorAll('.chap-btn[data-chap]');
 
     function updateStory(p) {
       const acts = chapters[currentChap].acts;
@@ -454,19 +650,33 @@
       storyQuote.textContent = item.quote;
     }
 
-    chapBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        currentChap = Number(btn.dataset.chap);
-        chapBtns.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        uniforms.uTexA.value = textures[currentChap].a;
-        uniforms.uTexB.value = textures[currentChap].b;
-        labelStart.textContent = chapters[currentChap].startLabel;
-        labelEnd.textContent = chapters[currentChap].endLabel;
+    function applyChapter(idx, resetProgress = true) {
+      currentChap = idx;
+      const c = chapters[currentChap];
+      chapBtns.forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.chap) === currentChap);
+      });
+      uniforms.uTexA.value = textures[currentChap].a;
+      uniforms.uTexB.value = textures[currentChap].b;
+      uniforms.uImgRes.value.set(c.imgRes[0], c.imgRes[1]);
+      labelStart.textContent = c.startLabel;
+      labelEnd.textContent = c.endLabel;
+      if (resetProgress) {
         targetProgress = 0;
         currentProgress = 0;
+        uniforms.uProgress.value = 0;
         autoDir = 1;
         updateStory(0);
+      }
+    }
+
+    // Initialize UI to match starting chapter
+    applyChapter(currentChap, true);
+
+    chapBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (exportState.active) return;
+        applyChapter(Number(btn.dataset.chap), true);
       });
     });
 
@@ -476,6 +686,7 @@
     });
 
     window.addEventListener('wheel', (e) => {
+      if (exportState.active) return;
       autoPlay = false;
       btnAuto.classList.remove('active');
       btnAuto.textContent = 'Auto-Cinema: OFF';
@@ -483,6 +694,7 @@
     }, { passive: true });
 
     slider.addEventListener('input', (e) => {
+      if (exportState.active) return;
       autoPlay = false;
       btnAuto.classList.remove('active');
       btnAuto.textContent = 'Auto-Cinema: OFF';
@@ -490,6 +702,7 @@
     });
 
     btnAuto.addEventListener('click', () => {
+      if (exportState.active) return;
       autoPlay = !autoPlay;
       btnAuto.classList.toggle('active', autoPlay);
       btnAuto.textContent = autoPlay ? 'Auto-Cinema: ON' : 'Auto-Cinema: OFF';
@@ -500,26 +713,569 @@
       uniforms.uResolution.value.set(window.innerWidth, window.innerHeight);
     });
 
-    const clock = new THREE.Clock();
-    function animate() {
-      const dt = clock.getDelta();
-      uniforms.uTime.value += dt;
+    // =========================================================================
+    // Video Exporters: HD 4:5 (1080x1350) & Panorâmico Hero 16:9 (1920x1080)
+    // =========================================================================
+    const EXPORT_W = 1080;
+    const EXPORT_H = 1350;
+    const exportCanvas = document.createElement('canvas');
+    exportCanvas.width = EXPORT_W;
+    exportCanvas.height = EXPORT_H;
+    const exportCtx = exportCanvas.getContext('2d');
 
-      if (autoPlay) {
-        targetProgress += dt * 0.14 * autoDir;
-        if (targetProgress >= 1) { targetProgress = 1; autoDir = -1; }
-        if (targetProgress <= 0) { targetProgress = 0; autoDir = 1; }
+    const HERO_EXPORT_W = 1920;
+    const HERO_EXPORT_H = 1080;
+    const HERO_ART_W = 864; // Exact 4:5 at 1080px height
+    const HERO_ART_X = 876; // Center at 1308px = 68.1% width
+    const heroExportCanvas = document.createElement('canvas');
+    heroExportCanvas.width = HERO_EXPORT_W;
+    heroExportCanvas.height = HERO_EXPORT_H;
+    const heroExportCtx = heroExportCanvas.getContext('2d');
+
+    const heroArtCanvas = document.createElement('canvas');
+    heroArtCanvas.width = HERO_ART_W;
+    heroArtCanvas.height = HERO_EXPORT_H;
+    const heroArtCtx = heroArtCanvas.getContext('2d');
+
+    const exportState = {
+      active: false,
+      stopping: false,
+      cancelled: false,
+      mode: null, // 'chapter' | 'reel' | 'hero16x9'
+      queue: [],
+      elapsed: 0,
+      startTimeMs: 0,
+      totalDuration: 0,
+      segDuration: 0,
+      stream: null,
+      recorder: null,
+      chunks: [],
+      filename: '',
+      savedChap: 3,
+      savedAuto: true,
+      savedProgress: 0,
+      savedDir: 1,
+      currentFade: 0
+    };
+
+    function pickMimeType() {
+      const candidates = [
+        'video/webm;codecs=vp8',
+        'video/webm;codecs=vp9',
+        'video/webm'
+      ];
+      for (const mime of candidates) {
+        if (window.MediaRecorder && MediaRecorder.isTypeSupported(mime)) {
+          return mime;
+        }
+      }
+      return '';
+    }
+
+    function easeInOutCubic(t) {
+      const x = Math.max(0, Math.min(1, t));
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    }
+
+    function setExportButtonsUI() {
+      if (!exportState.active) {
+        btnExportChapter.classList.remove('recording');
+        btnExportReel.classList.remove('recording');
+        btnExportHero16x9.classList.remove('recording');
+        btnExportChapter.disabled = false;
+        btnExportReel.disabled = false;
+        btnExportHero16x9.disabled = false;
+        btnAuto.disabled = false;
+        slider.disabled = false;
+        btnExportChapter.textContent = 'Exportar Vídeo';
+        btnExportReel.textContent = 'Reel Suarez (4)';
+        btnExportHero16x9.textContent = 'Hero 16:9';
+        statusPill.textContent = 'Move o Rato · Scroll';
+        return;
       }
 
-      currentProgress += (targetProgress - currentProgress) * 0.07;
+      btnAuto.disabled = true;
+      slider.disabled = true;
+
+      if (exportState.stopping) {
+        const label = 'A finalizar vídeo...';
+        btnExportChapter.disabled = true;
+        btnExportReel.disabled = true;
+        btnExportHero16x9.disabled = true;
+        if (exportState.mode === 'chapter') {
+          btnExportChapter.classList.add('recording');
+          btnExportChapter.textContent = label;
+        } else if (exportState.mode === 'reel') {
+          btnExportReel.classList.add('recording');
+          btnExportReel.textContent = label;
+        } else {
+          btnExportHero16x9.classList.add('recording');
+          btnExportHero16x9.textContent = label;
+        }
+        statusPill.textContent = 'A finalizar vídeo...';
+        return;
+      }
+
+      const pct = Math.min(100, Math.round((exportState.elapsed / Math.max(0.01, exportState.totalDuration)) * 100));
+      const label = `● A GRAVAR ${pct}% · Cancelar`;
+      if (exportState.mode === 'chapter') {
+        btnExportChapter.classList.add('recording');
+        btnExportChapter.textContent = label;
+        btnExportReel.disabled = true;
+        btnExportHero16x9.disabled = true;
+        statusPill.textContent = `● Exportando HD 4:5 · ${pct}%`;
+      } else if (exportState.mode === 'reel') {
+        btnExportReel.classList.add('recording');
+        btnExportReel.textContent = label;
+        btnExportChapter.disabled = true;
+        btnExportHero16x9.disabled = true;
+        statusPill.textContent = `● Exportando Reel 4:5 · ${pct}%`;
+      } else {
+        btnExportHero16x9.classList.add('recording');
+        btnExportHero16x9.textContent = label;
+        btnExportChapter.disabled = true;
+        btnExportReel.disabled = true;
+        statusPill.textContent = `● Exportando Hero 16:9 · ${pct}%`;
+      }
+    }
+
+    function ensureChapterLoaded(chapIdx) {
+      const tex = textures[chapIdx];
+      const ready = (t) => Boolean(t && t.image && t.image.width > 0);
+      if (ready(tex.a) && ready(tex.b)) return Promise.resolve();
+      return new Promise((resolve) => {
+        const start = performance.now();
+        const check = () => {
+          if ((ready(tex.a) && ready(tex.b)) || performance.now() - start > 5000) {
+            resolve();
+          } else {
+            setTimeout(check, 60);
+          }
+        };
+        check();
+      });
+    }
+
+    function getFramedSourceRect() {
+      const cw = canvas.width;
+      const ch = canvas.height;
+      const c = chapters[currentChap];
+      const ri = c.imgRes[0] / c.imgRes[1];
+      const rs = cw / ch;
+
+      let sx = 0, sy = 0, sw = cw, sh = ch;
+      if (rs > ri) {
+        sh = ch;
+        sw = ch * ri;
+        sx = (cw - sw) * 0.5;
+      } else {
+        sw = cw;
+        sh = cw / ri;
+        sy = (ch - sh) * 0.5;
+      }
+      return { sx, sy, sw, sh, c };
+    }
+
+    function drawHero16x9Frame() {
+      const { sx, sy, sw, sh } = getFramedSourceRect();
+
+      heroExportCtx.save();
+      heroExportCtx.fillStyle = '#050506';
+      heroExportCtx.fillRect(0, 0, HERO_EXPORT_W, HERO_EXPORT_H);
+
+      // Atmospheric blurred background covering entire 1920x1080
+      const bgScale = Math.max((HERO_EXPORT_W + 140) / sw, (HERO_EXPORT_H + 140) / sh);
+      const bgW = sw * bgScale;
+      const bgH = sh * bgScale;
+      const bgX = (HERO_EXPORT_W - bgW) * 0.5;
+      const bgY = (HERO_EXPORT_H - bgH) * 0.5;
+
+      heroExportCtx.filter = 'blur(58px) brightness(0.52) saturate(1.18)';
+      heroExportCtx.drawImage(canvas, sx, sy, sw, sh, bgX, bgY, bgW, bgH);
+      heroExportCtx.filter = 'none';
+
+      // Directional dark veil on left for hero headline contrast
+      const veil = heroExportCtx.createLinearGradient(0, 0, HERO_EXPORT_W, 0);
+      veil.addColorStop(0.0, 'rgba(5, 5, 6, 0.90)');
+      veil.addColorStop(0.30, 'rgba(5, 5, 6, 0.72)');
+      veil.addColorStop(0.48, 'rgba(5, 5, 6, 0.34)');
+      veil.addColorStop(0.62, 'rgba(5, 5, 6, 0.04)');
+      veil.addColorStop(0.86, 'rgba(5, 5, 6, 0.08)');
+      veil.addColorStop(1.0, 'rgba(5, 5, 6, 0.45)');
+      heroExportCtx.fillStyle = veil;
+      heroExportCtx.fillRect(0, 0, HERO_EXPORT_W, HERO_EXPORT_H);
+
+      // Sharp artwork on offscreen canvas with soft multi-stop S-curve feather mask
+      heroArtCtx.globalCompositeOperation = 'source-over';
+      heroArtCtx.clearRect(0, 0, HERO_ART_W, HERO_EXPORT_H);
+      heroArtCtx.drawImage(canvas, sx, sy, sw, sh, 0, 0, HERO_ART_W, HERO_EXPORT_H);
+
+      const mask = heroArtCtx.createLinearGradient(0, 0, HERO_ART_W, 0);
+      mask.addColorStop(0.0, 'rgba(0, 0, 0, 0)');
+      mask.addColorStop(0.07, 'rgba(0, 0, 0, 0.16)');
+      mask.addColorStop(0.15, 'rgba(0, 0, 0, 0.65)');
+      mask.addColorStop(0.23, 'rgba(0, 0, 0, 1)');
+      mask.addColorStop(0.86, 'rgba(0, 0, 0, 1)');
+      mask.addColorStop(0.94, 'rgba(0, 0, 0, 0.52)');
+      mask.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
+      heroArtCtx.globalCompositeOperation = 'destination-in';
+      heroArtCtx.fillStyle = mask;
+      heroArtCtx.fillRect(0, 0, HERO_ART_W, HERO_EXPORT_H);
+      heroArtCtx.globalCompositeOperation = 'source-over';
+
+      // Place artwork right-center (x=876, center=1308px => 68.1% width)
+      heroExportCtx.drawImage(heroArtCanvas, HERO_ART_X, 0);
+
+      // Extra soft shadow dissolve from left edge across left paper seam during paper phase
+      const paperAlpha = Math.max(0, 1 - currentProgress) * 0.42;
+      if (paperAlpha > 0.004) {
+        const seam = heroExportCtx.createLinearGradient(0, 0, 1140, 0);
+        seam.addColorStop(0.0, `rgba(5, 5, 6, ${paperAlpha.toFixed(4)})`);
+        seam.addColorStop(0.68, `rgba(5, 5, 6, ${(paperAlpha * 0.85).toFixed(4)})`);
+        seam.addColorStop(1.0, 'rgba(5, 5, 6, 0)');
+        heroExportCtx.fillStyle = seam;
+        heroExportCtx.fillRect(0, 0, 1140, HERO_EXPORT_H);
+      }
+
+      // Smooth fade-in / fade-out
+      if (exportState.currentFade > 0.002) {
+        heroExportCtx.fillStyle = `rgba(5, 5, 6, ${Math.min(1, exportState.currentFade).toFixed(4)})`;
+        heroExportCtx.fillRect(0, 0, HERO_EXPORT_W, HERO_EXPORT_H);
+      }
+      heroExportCtx.restore();
+    }
+
+    function drawExportFrame() {
+      if (exportState.mode === 'hero16x9') {
+        drawHero16x9Frame();
+        return;
+      }
+
+      const { sx, sy, sw, sh, c } = getFramedSourceRect();
+
+      exportCtx.fillStyle = '#050506';
+      exportCtx.fillRect(0, 0, EXPORT_W, EXPORT_H);
+      exportCtx.drawImage(canvas, sx, sy, sw, sh, 0, 0, EXPORT_W, EXPORT_H);
+
+      // Discrete bottom gradient scrim for museum caption
+      const grad = exportCtx.createLinearGradient(0, EXPORT_H * 0.72, 0, EXPORT_H);
+      grad.addColorStop(0, 'rgba(5, 5, 6, 0)');
+      grad.addColorStop(0.55, 'rgba(5, 5, 6, 0.58)');
+      grad.addColorStop(1, 'rgba(5, 5, 6, 0.88)');
+      exportCtx.fillStyle = grad;
+      exportCtx.fillRect(0, EXPORT_H * 0.72, EXPORT_W, EXPORT_H * 0.28);
+
+      // Editorial caption (gold eyebrow + crisp Cinzel title + subtle state)
+      exportCtx.textAlign = 'left';
+      exportCtx.fillStyle = '#c8a464';
+      exportCtx.font = '400 20px "Space Mono", monospace';
+      exportCtx.fillText(c.reelEyebrow, 56, EXPORT_H - 112);
+
+      exportCtx.fillStyle = '#ede8df';
+      exportCtx.font = '400 50px "Cinzel", Georgia, serif';
+      exportCtx.fillText(c.reelTitle, 56, EXPORT_H - 54);
+
+      const stageTag = currentProgress < 0.12
+        ? 'PAPEL DE ATELIER'
+        : currentProgress > 0.88
+          ? 'PELE REAL'
+          : `${Math.round(currentProgress * 100)}%`;
+      exportCtx.textAlign = 'right';
+      exportCtx.fillStyle = 'rgba(237, 232, 223, 0.72)';
+      exportCtx.font = '400 18px "Space Mono", monospace';
+      exportCtx.fillText(stageTag, EXPORT_W - 56, EXPORT_H - 60);
+
+      // Subtle hairline gold progress rule at very bottom
+      const ratio = Math.max(0, Math.min(1, exportState.elapsed / Math.max(0.01, exportState.totalDuration)));
+      exportCtx.fillStyle = 'rgba(237, 232, 223, 0.14)';
+      exportCtx.fillRect(56, EXPORT_H - 28, EXPORT_W - 112, 2);
+      exportCtx.fillStyle = '#c8a464';
+      exportCtx.fillRect(56, EXPORT_H - 28, (EXPORT_W - 112) * ratio, 2);
+
+      // Cross-fade dark overlay between segments / ending
+      if (exportState.currentFade > 0.002) {
+        exportCtx.fillStyle = `rgba(5, 5, 6, ${Math.min(1, exportState.currentFade).toFixed(4)})`;
+        exportCtx.fillRect(0, 0, EXPORT_W, EXPORT_H);
+      }
+    }
+
+    function stopExport(cancelled = false, delayMs = 0) {
+      if (!exportState.active || exportState.stopping) return;
+      exportState.stopping = true;
+      exportState.cancelled = cancelled;
+      setExportButtonsUI();
+
+      const rec = exportState.recorder;
+      const doStop = () => {
+        if (!rec) {
+          finalizeExport();
+          return;
+        }
+        if (rec.state !== 'inactive') {
+          rec.stop();
+        }
+        // Never call finalizeExport() while rec.onstop is pending
+      };
+
+      if (delayMs > 0 && !cancelled) {
+        setTimeout(doStop, delayMs);
+      } else {
+        doStop();
+      }
+    }
+
+    function finalizeExport() {
+      const wasCancelled = exportState.cancelled;
+      const chunks = exportState.chunks;
+      const mime = exportState.recorder && exportState.recorder.mimeType ? exportState.recorder.mimeType : 'video/webm';
+      const filename = exportState.filename;
+      const stream = exportState.stream;
+
+      exportState.active = false;
+      exportState.stopping = false;
+      exportState.cancelled = false;
+      exportState.stream = null;
+      exportState.recorder = null;
+      exportState.chunks = [];
+      exportState.currentFade = 0;
+      uniforms.uExportMode.value = 0;
+
+      if (stream) {
+        stream.getTracks().forEach((track) => track.stop());
+      }
+
+      // Restore previous view state
+      applyChapter(exportState.savedChap, false);
+      autoPlay = exportState.savedAuto;
+      autoDir = exportState.savedDir;
+      targetProgress = exportState.savedProgress;
+      currentProgress = exportState.savedProgress;
       uniforms.uProgress.value = currentProgress;
-      uniforms.uMouse.value.lerp(targetMouse, 0.06);
+      btnAuto.classList.toggle('active', autoPlay);
+      btnAuto.textContent = autoPlay ? 'Auto-Cinema: ON' : 'Auto-Cinema: OFF';
+      setExportButtonsUI();
+      btnExportChapter.blur();
+      btnExportReel.blur();
+      btnExportHero16x9.blur();
 
-      slider.value = Math.round(currentProgress * 1000);
-      pctLabel.textContent = `${Math.round(currentProgress * 100)}%`;
-      updateStory(currentProgress);
+      if (!wasCancelled && chunks.length > 0) {
+        const blob = new Blob(chunks, { type: mime });
+        window.__lastExportBlob = blob;
+        window.__lastExportFilename = filename;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        statusPill.textContent = `✓ Exportado: ${filename}`;
+        setTimeout(() => {
+          if (!exportState.active) statusPill.textContent = 'Move o Rato · Scroll';
+        }, 4500);
+      } else if (wasCancelled) {
+        statusPill.textContent = 'Exportação cancelada';
+        setTimeout(() => {
+          if (!exportState.active) statusPill.textContent = 'Move o Rato · Scroll';
+        }, 2500);
+      }
+    }
 
+    async function startExport(mode) {
+      if (exportState.stopping) return;
+      if (exportState.active) {
+        stopExport(true, 0);
+        return;
+      }
+      const targetCanvas = mode === 'hero16x9' ? heroExportCanvas : exportCanvas;
+      if (!window.MediaRecorder || typeof targetCanvas.captureStream !== 'function') {
+        statusPill.textContent = 'MediaRecorder indisponível';
+        return;
+      }
+
+      const queue = mode === 'reel' ? [3, 4, 5, 6] : [currentChap];
+      statusPill.textContent = 'A preparar texturas...';
+      await Promise.all(queue.map((idx) => ensureChapterLoaded(idx)));
+
+      const mimeType = pickMimeType();
+      exportState.savedChap = currentChap;
+      exportState.savedAuto = autoPlay;
+      exportState.savedProgress = currentProgress;
+      exportState.savedDir = autoDir;
+
+      exportState.active = true;
+      exportState.stopping = false;
+      exportState.cancelled = false;
+      exportState.mode = mode;
+      exportState.queue = queue;
+      exportState.elapsed = 0;
+      exportState.segDuration = mode === 'reel' ? 6.0 : mode === 'hero16x9' ? 9.0 : 8.5;
+      exportState.totalDuration = queue.length * exportState.segDuration;
+      exportState.chunks = [];
+      exportState.currentFade = 0;
+      exportState.filename = mode === 'reel'
+        ? 'magna-carta-suarez-reel.webm'
+        : mode === 'hero16x9'
+          ? `magna-carta-${chapters[currentChap].slug}-hero-16x9.webm`
+          : `magna-carta-${chapters[currentChap].slug}.webm`;
+
+      uniforms.uExportMode.value = 1;
+      autoPlay = false;
+      btnAuto.classList.remove('active');
+      btnAuto.textContent = 'Auto-Cinema: OFF';
+
+      applyChapter(queue[0], true);
+      updateStory(0);
+      uniforms.uMouse.value.set(0, 0);
       renderer.render(scene, camera);
+      drawExportFrame();
+
+      const stream = targetCanvas.captureStream(30);
+      const recorderOpts = { videoBitsPerSecond: mode === 'hero16x9' ? 8000000 : 6000000 };
+      if (mimeType) recorderOpts.mimeType = mimeType;
+
+      let recorder;
+      try {
+        recorder = new MediaRecorder(stream, recorderOpts);
+      } catch {
+        recorder = new MediaRecorder(stream);
+      }
+
+      exportState.stream = stream;
+      exportState.recorder = recorder;
+      recorder.ondataavailable = (ev) => {
+        if (ev.data && ev.data.size > 0) {
+          exportState.chunks.push(ev.data);
+        }
+      };
+      recorder.onstop = () => finalizeExport();
+      recorder.start(250);
+      exportState.startTimeMs = performance.now();
+      setExportButtonsUI();
+    }
+
+    btnExportChapter.addEventListener('click', () => startExport('chapter'));
+    btnExportReel.addEventListener('click', () => startExport('reel'));
+    btnExportHero16x9.addEventListener('click', () => startExport('hero16x9'));
+
+    // =========================================================================
+    // Main Animation Loop
+    // =========================================================================
+    const clock = new THREE.Clock();
+    function animate() {
+      const dt = Math.min(clock.getDelta(), 0.05);
+      uniforms.uTime.value += dt;
+
+      if (exportState.active) {
+        if (exportState.stopping) {
+          // Wait for MediaRecorder.onstop flush without advancing or re-triggering stopExport
+          renderer.render(scene, camera);
+          requestAnimationFrame(animate);
+          return;
+        }
+
+        const realElapsed = (performance.now() - exportState.startTimeMs) / 1000;
+        exportState.elapsed = Math.min(realElapsed, exportState.totalDuration);
+        const tTotal = exportState.elapsed;
+        const segD = exportState.segDuration;
+        const segIdx = Math.min(exportState.queue.length - 1, Math.floor(tTotal / segD));
+        const localT = tTotal - segIdx * segD;
+        const targetChap = exportState.queue[segIdx];
+
+        if (targetChap !== currentChap) {
+          applyChapter(targetChap, false);
+        }
+
+        let p = 0;
+        let fade = 0;
+        if (exportState.mode === 'chapter') {
+          // 1.0s paper -> 4.5s morph -> 2.0s skin -> 1.0s fade out
+          if (localT < 1.0) {
+            p = 0;
+            fade = localT < 0.35 ? 1.0 - localT / 0.35 : 0;
+          } else if (localT < 5.5) {
+            p = easeInOutCubic((localT - 1.0) / 4.5);
+          } else if (localT < 7.5) {
+            p = 1.0;
+          } else {
+            p = 1.0;
+            fade = Math.min(1, (localT - 7.5) / 1.0);
+          }
+        } else if (exportState.mode === 'hero16x9') {
+          // Hero 16:9 (9.0s): 0.9s paper (0.3s fade-in) -> 4.6s morph -> 2.7s skin -> 0.8s fade-out
+          if (localT < 0.9) {
+            p = 0;
+            fade = localT < 0.3 ? 1.0 - localT / 0.3 : 0;
+          } else if (localT < 5.5) {
+            p = easeInOutCubic((localT - 0.9) / 4.6);
+          } else if (localT < 8.2) {
+            p = 1.0;
+          } else {
+            p = 1.0;
+            fade = Math.min(1, (localT - 8.2) / 0.8);
+          }
+        } else {
+          // Reel per piece (6.0s): 0.8s paper -> 3.4s morph -> 1.3s skin -> 0.5s cross-fade dark
+          if (localT < 0.8) {
+            p = 0;
+            fade = localT < 0.25 ? 1.0 - localT / 0.25 : 0;
+          } else if (localT < 4.2) {
+            p = easeInOutCubic((localT - 0.8) / 3.4);
+          } else if (localT < 5.5) {
+            p = 1.0;
+          } else {
+            p = 1.0;
+            fade = Math.min(1, (localT - 5.5) / 0.5);
+          }
+        }
+
+        const isFinished = realElapsed >= exportState.totalDuration;
+        if (isFinished) {
+          p = 1.0;
+          fade = 1.0;
+        }
+
+        currentProgress = p;
+        targetProgress = p;
+        exportState.currentFade = fade;
+        uniforms.uProgress.value = currentProgress;
+
+        // Gentle automatic drift parallax during export (mouse ignored)
+        uniforms.uMouse.value.set(
+          Math.sin(tTotal * 0.45) * 0.28,
+          Math.cos(tTotal * 0.35) * 0.16
+        );
+
+        slider.value = Math.round(currentProgress * 1000);
+        pctLabel.textContent = `${Math.round(currentProgress * 100)}%`;
+        updateStory(currentProgress);
+        setExportButtonsUI();
+
+        renderer.render(scene, camera);
+        drawExportFrame();
+
+        if (isFinished) {
+          stopExport(false, 200);
+        }
+      } else {
+        if (autoPlay) {
+          targetProgress += dt * 0.14 * autoDir;
+          if (targetProgress >= 1) { targetProgress = 1; autoDir = -1; }
+          if (targetProgress <= 0) { targetProgress = 0; autoDir = 1; }
+        }
+
+        currentProgress += (targetProgress - currentProgress) * 0.07;
+        uniforms.uProgress.value = currentProgress;
+        uniforms.uMouse.value.lerp(targetMouse, 0.06);
+
+        slider.value = Math.round(currentProgress * 1000);
+        pctLabel.textContent = `${Math.round(currentProgress * 100)}%`;
+        updateStory(currentProgress);
+
+        renderer.render(scene, camera);
+      }
+
       requestAnimationFrame(animate);
     }
     animate();

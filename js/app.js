@@ -94,6 +94,61 @@ function applyAboutText() {
 // ==========================================
 // 1. FULLSCREEN HERO CAROUSEL
 // ==========================================
+let activeHeroVideoEndedHandler = null;
+let activeHeroVideoEl = null;
+
+function activateHeroSlidePlayback() {
+  clearTimeout(carouselTimer);
+  carouselTimer = null;
+
+  if (activeHeroVideoEl && activeHeroVideoEndedHandler) {
+    activeHeroVideoEl.removeEventListener('ended', activeHeroVideoEndedHandler);
+    activeHeroVideoEl = null;
+    activeHeroVideoEndedHandler = null;
+  }
+
+  const slides = document.querySelectorAll('.hero-slide');
+  if (!slides.length) return;
+
+  slides.forEach((slide, i) => {
+    const vid = slide.querySelector('video.hero-slide-media');
+    if (!vid) return;
+    if (i !== carouselIndex) {
+      vid.pause();
+    }
+  });
+
+  const activeSlide = slides[carouselIndex];
+  if (!activeSlide) return;
+  const activeVideo = activeSlide.querySelector('video.hero-slide-media');
+
+  if (activeVideo) {
+    try {
+      activeVideo.currentTime = 0;
+    } catch {
+      // Ignore if metadata is not yet ready
+    }
+    const playPromise = activeVideo.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {});
+    }
+
+    if (slides.length > 1) {
+      activeHeroVideoEl = activeVideo;
+      activeHeroVideoEndedHandler = () => {
+        if (carouselIndex < slides.length && slides[carouselIndex] === activeSlide) {
+          goToHeroSlide(carouselIndex + 1);
+        }
+      };
+      activeVideo.addEventListener('ended', activeHeroVideoEndedHandler, { once: true });
+      // Fallback timeout in case autoplay is blocked or video stalls
+      carouselTimer = setTimeout(() => goToHeroSlide(carouselIndex + 1), 11000);
+    }
+  } else if (slides.length > 1) {
+    carouselTimer = setTimeout(() => goToHeroSlide(carouselIndex + 1), 6000);
+  }
+}
+
 function renderHeroCarousel() {
   const track = document.getElementById('hero-carousel-track');
   const dotsWrap = document.getElementById('hero-carousel-dots');
@@ -113,10 +168,10 @@ function renderHeroCarousel() {
   track.innerHTML = slides
     .map(
       (s, idx) => `
-    <div class="hero-slide ${idx === 0 ? 'active' : ''}" data-slide="${idx}">
+    <div class="hero-slide ${s.media_type === 'video' ? 'hero-slide--video' : ''} ${idx === 0 ? 'active' : ''}" data-slide="${idx}">
       ${
         s.media_type === 'video'
-          ? `<video class="hero-slide-media" src="${s.url}" poster="${s.poster_url || ''}" autoplay muted loop playsinline></video>`
+          ? `<video class="hero-slide-media" src="${s.url}" poster="${s.poster_url || ''}" autoplay muted playsinline ${slides.length === 1 ? 'loop' : ''} preload="auto"></video>`
           : `<img class="hero-slide-media" src="${s.url}" alt="${s.phrase || 'Magna Carta Tattoo'}" loading="${idx === 0 ? 'eager' : 'lazy'}">`
       }
       <div class="hero-slide-overlay"></div>
@@ -144,10 +199,7 @@ function renderHeroCarousel() {
   if (prevBtn) prevBtn.onclick = () => goToHeroSlide(carouselIndex - 1);
   if (nextBtn) nextBtn.onclick = () => goToHeroSlide(carouselIndex + 1);
 
-  clearInterval(carouselTimer);
-  if (slides.length > 1) {
-    carouselTimer = setInterval(() => goToHeroSlide(carouselIndex + 1), 6000);
-  }
+  activateHeroSlidePlayback();
 }
 
 window.goToHeroSlide = function (idx) {
@@ -157,6 +209,7 @@ window.goToHeroSlide = function (idx) {
   carouselIndex = (idx + slides.length) % slides.length;
   slides.forEach((s, i) => s.classList.toggle('active', i === carouselIndex));
   dots.forEach((d, i) => d.classList.toggle('active', i === carouselIndex));
+  activateHeroSlidePlayback();
 };
 
 // ==========================================
