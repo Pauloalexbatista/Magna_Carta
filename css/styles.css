@@ -1426,6 +1426,12 @@ textarea.form-control {
   z-index: 1;
 }
 
+@media (min-width: 769px) and (min-aspect-ratio: 1/1) {
+  .hero-slide-media {
+    object-fit: contain;
+  }
+}
+
 .logo-fallback-img {
   object-fit: contain !important;
   background: #0c0c0e;
@@ -1581,15 +1587,6 @@ textarea.form-control {
 .hero-slide.active .hero-custom-textbox {
   opacity: 1;
   transform: none;
-}
-
-.hero-custom-textbox::before {
-  content: '';
-  position: absolute;
-  inset: -14%;
-  z-index: -1;
-  background: radial-gradient(ellipse at center, rgba(10, 10, 12, 0.68) 0%, rgba(10, 10, 12, 0.32) 55%, rgba(10, 10, 12, 0) 80%);
-  pointer-events: none;
 }
 
 .hero-custom-textbox.v-top { justify-content: flex-start; }

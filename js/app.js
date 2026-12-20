@@ -226,7 +226,6 @@ function renderHeroCarousel() {
       return `
     <div class="hero-slide hero-phrase-pos--${pos} ${s.media_type === 'video' ? 'hero-slide--video' : ''} ${idx === 0 ? 'active' : ''}" data-slide="${idx}">
       ${mediaHtml}
-      ${tb ? '' : '<div class="hero-slide-overlay"></div>'}
       ${phraseHtml}
     </div>`;
     })

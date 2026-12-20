@@ -762,6 +762,10 @@
   object-fit: cover;
 }
 
+.ms-video-preview-wrap .ms-wysiwyg-frame.ratio-desktop video {
+  object-fit: contain;
+}
+
 .ms-video-meta {
   background: var(--bg-canvas);
   border: 1px solid var(--border-subtle);
