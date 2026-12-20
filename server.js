@@ -140,6 +140,28 @@ function parseMediaStyles(m) {
     .filter(Boolean);
 }
 
+function mapCarouselSlide(s) {
+  let cropData = {};
+  try {
+    cropData = JSON.parse(s.crop_data_json || '{}');
+  } catch {
+    cropData = {};
+  }
+  return {
+    id: s.id,
+    url: s.url,
+    media_type: s.media_type,
+    phrase: s.phrase,
+    original_url: s.original_url || '',
+    mobile_url: s.mobile_url || '',
+    phrase_position: s.phrase_position || 'bottom',
+    crop_data: cropData,
+    active: s.active,
+    sort_order: s.sort_order,
+    created_at: s.created_at
+  };
+}
+
 // ==========================================
 // PUBLIC API
 // ==========================================
@@ -188,28 +210,6 @@ app.get('/api/site-data', (_req, res) => {
       portfolio: portfolioMedia
     };
   });
-
-function mapCarouselSlide(s) {
-  let cropData = {};
-  try {
-    cropData = JSON.parse(s.crop_data_json || '{}');
-  } catch {
-    cropData = {};
-  }
-  return {
-    id: s.id,
-    url: s.url,
-    media_type: s.media_type,
-    phrase: s.phrase,
-    original_url: s.original_url || '',
-    mobile_url: s.mobile_url || '',
-    phrase_position: s.phrase_position || 'bottom',
-    crop_data: cropData,
-    active: s.active,
-    sort_order: s.sort_order,
-    created_at: s.created_at
-  };
-}
 
   const carousel = db
     .prepare('SELECT * FROM carousel_slides WHERE active = 1 ORDER BY sort_order ASC, id DESC')
