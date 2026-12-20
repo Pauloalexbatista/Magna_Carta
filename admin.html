@@ -95,7 +95,13 @@
           </button>
           <h2 id="admin-page-title" style="font-size: 1.25rem; margin: 0;">Pedidos de Orçamento</h2>
         </div>
-        <div id="admin-toast" class="admin-toast" style="display: none;">Guardado com sucesso</div>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <button type="button" id="open-import-modal-btn" class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.78rem;">
+            <span class="material-symbols-outlined" style="font-size: 17px;">add_photo_alternate</span>
+            <span>Importar Imagem / Vídeo</span>
+          </button>
+          <div id="admin-toast" class="admin-toast" style="display: none;">Guardado com sucesso</div>
+        </div>
       </header>
 
       <div class="admin-content">
@@ -116,79 +122,30 @@
 
         <!-- TAB: CAROUSEL (Carrossel Inicial Separado) -->
         <section id="tab-carousel" class="admin-tab">
-          <div class="admin-panel">
-            <h3 style="margin-bottom: 1rem;">Adicionar / Editar Slide do Carrossel Inicial</h3>
-            <form id="carousel-form" class="admin-grid-form">
-              <input type="hidden" id="carousel-id">
-              <div class="form-group">
-                <label class="form-label">Imagem ou Vídeo (Upload)</label>
-                <input type="file" id="carousel-file-input" class="form-control" accept="image/*,video/mp4,video/webm">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Ou URL da Imagem / Vídeo</label>
-                <input type="text" id="carousel-url" class="form-control" placeholder="/uploads/... ou https://..." required>
-              </div>
-              <div class="form-group full-width">
-                <label class="form-label">Frase no Carrossel</label>
-                <input type="text" id="carousel-phrase" class="form-control" placeholder="Ex: Precisão Anatómica. Arte na Pele.">
-              </div>
-              <div class="form-group full-width">
-                <label class="admin-check"><input type="checkbox" id="carousel-active" checked> Activo no Carrossel</label>
-              </div>
-              <div class="form-group full-width" style="display: flex; gap: 0.75rem;">
-                <button type="submit" class="btn-primary">Guardar Slide</button>
-                <button type="button" id="carousel-reset-btn" class="btn-outline" style="display: none;">Cancelar Edição</button>
-              </div>
-            </form>
+          <div class="admin-panel" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <h3 style="margin-bottom: 0.25rem;">Slides do Carrossel Inicial</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Enquadramento dedicado para Computador (16:9) e Telemóvel (4:5), com zona de frase personalizável.</p>
+            </div>
+            <button type="button" class="btn-primary" onclick="openMediaStudio({ destination: 'carousel' })">
+              <span class="material-symbols-outlined" style="font-size: 18px;">add_photo_alternate</span>
+              <span>Novo Slide no Carrossel</span>
+            </button>
           </div>
           <div id="carousel-list" class="admin-media-grid"></div>
         </section>
 
         <!-- TAB: MEDIA (Gestão Única de Imagens & Vídeos) -->
         <section id="tab-media" class="admin-tab">
-          <div class="admin-panel">
-            <h3 style="margin-bottom: 1rem;">Adicionar Foto ou Vídeo à Galeria / Artistas</h3>
-            <form id="media-form" class="admin-grid-form">
-              <input type="hidden" id="media-id">
-              <div class="form-group">
-                <label class="form-label">Ficheiro (Upload do computador/telemóvel)</label>
-                <input type="file" id="media-file-input" class="form-control" accept="image/*,video/mp4,video/webm">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Ou URL da Imagem / Vídeo</label>
-                <input type="text" id="media-url" class="form-control" placeholder="/uploads/... ou https://..." required>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Artista Associado</label>
-                <select id="media-artist" class="form-control"></select>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Pré-visualização</label>
-                <div id="media-preview-box" style="width: 130px; height: 130px; border: 1px solid var(--border-subtle); background: var(--bg-canvas); display: flex; align-items: center; justify-content: center; overflow: hidden; color: var(--text-muted); font-size: 0.78rem; text-align: center;">
-                  Sem imagem
-                </div>
-              </div>
-              <div class="form-group full-width">
-                <label class="form-label">Estilos (pode escolher vários)</label>
-                <div id="media-styles-boxes" class="admin-checkbox-row"></div>
-              </div>
-              <div class="form-group full-width">
-                <label class="form-label">Título / Legenda</label>
-                <input type="text" id="media-phrase" class="form-control" placeholder="Ex: Retrato Realista Sombreado">
-              </div>
-              <div class="form-group full-width">
-                <label class="form-label">Onde deve aparecer?</label>
-                <div class="admin-checkbox-row">
-                  <label class="admin-check"><input type="checkbox" id="media-show-gallery" checked> Galeria de Trabalhos</label>
-                  <label class="admin-check"><input type="checkbox" id="media-show-artist" checked> Ficha do Artista</label>
-                  <label class="admin-check"><input type="checkbox" id="media-active" checked> Activo no Site</label>
-                </div>
-              </div>
-              <div class="form-group full-width" style="display: flex; gap: 0.75rem;">
-                <button type="submit" class="btn-primary">Guardar na Biblioteca</button>
-                <button type="button" id="media-reset-btn" class="btn-outline" style="display: none;">Cancelar Edição</button>
-              </div>
-            </form>
+          <div class="admin-panel" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <h3 style="margin-bottom: 0.25rem;">Biblioteca de Imagens &amp; Vídeos</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Fotos e vídeos associados aos artistas e à galeria pública.</p>
+            </div>
+            <button type="button" class="btn-primary" onclick="openMediaStudio({ destination: 'library' })">
+              <span class="material-symbols-outlined" style="font-size: 18px;">add_photo_alternate</span>
+              <span>Importar para Biblioteca</span>
+            </button>
           </div>
           <div id="media-list" class="admin-media-grid"></div>
         </section>
@@ -433,6 +390,187 @@
           </div>
         </section>
 
+      </div>
+    </div>
+  </div>
+
+  <!-- UNIFIED IMPORT & FRAMING STUDIO MODAL -->
+  <div id="media-studio-modal" class="ms-modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="ms-modal-title">
+    <div class="ms-modal-card">
+      <div class="ms-modal-head">
+        <div>
+          <span class="label-caps" style="color: var(--accent-gold); font-size: 0.65rem; display: block;">ESTÚDIO DE MÍDIA</span>
+          <h3 id="ms-modal-title" style="margin: 0;">Importar Imagem / Vídeo</h3>
+        </div>
+        <button type="button" id="ms-close-btn" class="ms-close-btn" aria-label="Fechar">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="ms-modal-body">
+        <!-- Step 1: Destination & Source -->
+        <div class="ms-top-row">
+          <div class="ms-dest-switch" id="ms-dest-switch">
+            <button type="button" class="ms-seg-btn active" data-dest="carousel">
+              <span class="material-symbols-outlined" style="font-size: 16px;">view_carousel</span>
+              <span>Carrossel Inicial (Ecrã Principal)</span>
+            </button>
+            <button type="button" class="ms-seg-btn" data-dest="library">
+              <span class="material-symbols-outlined" style="font-size: 16px;">photo_library</span>
+              <span>Galeria / Biblioteca (Simples)</span>
+            </button>
+          </div>
+
+          <div class="ms-source-row">
+            <label class="btn-outline ms-upload-btn">
+              <span class="material-symbols-outlined" style="font-size: 17px;">upload_file</span>
+              <span>Escolher Ficheiro</span>
+              <input type="file" id="ms-file-input" accept="image/*,video/mp4,video/webm" hidden>
+            </label>
+            <input type="text" id="ms-url-input" class="form-control" placeholder="Ou cole URL (/uploads/... ou https://...)">
+          </div>
+        </div>
+
+        <!-- CAROUSEL EDITOR SECTION -->
+        <div id="ms-carousel-section" class="ms-section">
+          <div id="ms-image-editor" class="ms-editor-grid">
+            <div class="ms-stage-col">
+              <div class="ms-stage-toolbar">
+                <div class="ms-device-tabs">
+                  <button type="button" class="ms-tab-btn active" data-device="desktop">Computador (16:9)</button>
+                  <button type="button" class="ms-tab-btn" data-device="mobile">Telemóvel (4:5)</button>
+                </div>
+                <button type="button" id="ms-reset-mobile-btn" class="admin-btn-sm" style="display: none;">Auto-ajustar Telemóvel</button>
+                <span class="ms-hint-text">Arraste para mover • Roda do rato para zoom</span>
+              </div>
+
+              <div class="ms-canvas-stage" id="ms-canvas-stage">
+                <canvas id="ms-canvas"></canvas>
+                <div id="ms-empty-stage" class="ms-empty-stage">
+                  <span class="material-symbols-outlined" style="font-size: 36px; opacity: 0.5;">crop_free</span>
+                  <span>Escolha uma imagem ou cole um URL acima para enquadrar na moldura 16:9</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ms-controls-col">
+              <div class="ms-ctrl-group">
+                <div class="ms-ctrl-label">
+                  <span>Zoom</span>
+                  <strong id="ms-zoom-val">100%</strong>
+                </div>
+                <input type="range" id="ms-zoom-range" min="0.3" max="3.0" step="0.01" value="1">
+              </div>
+
+              <div class="ms-ctrl-group">
+                <div class="ms-ctrl-label">
+                  <span>Rotação</span>
+                  <strong id="ms-rotate-val">0°</strong>
+                </div>
+                <input type="range" id="ms-rotate-range" min="-180" max="180" step="1" value="0">
+                <div class="ms-quick-row">
+                  <button type="button" class="admin-btn-sm" data-rot="-90">−90°</button>
+                  <button type="button" class="admin-btn-sm" data-rot="0">0°</button>
+                  <button type="button" class="admin-btn-sm" data-rot="90">+90°</button>
+                </div>
+              </div>
+
+              <div class="ms-ctrl-group">
+                <div class="ms-ctrl-label"><span>Ajuste Rápido</span></div>
+                <div class="ms-quick-row">
+                  <button type="button" id="ms-fit-contain" class="admin-btn-sm">Encaixar inteira</button>
+                  <button type="button" id="ms-fit-cover" class="admin-btn-sm">Preencher ecrã</button>
+                </div>
+              </div>
+
+              <div class="ms-ctrl-group">
+                <div class="ms-ctrl-label"><span>Fundo se sobrar espaço</span></div>
+                <div class="ms-quick-row" id="ms-fill-mode-row">
+                  <button type="button" class="admin-btn-sm active" data-fill="dark">Fundo Escuro</button>
+                  <button type="button" class="admin-btn-sm" data-fill="blur">Foto Desfocada</button>
+                </div>
+              </div>
+
+              <div class="ms-ctrl-group">
+                <div class="ms-ctrl-label"><span>Zona da Frase no Ecrã</span></div>
+                <div class="ms-pos-grid" id="ms-phrase-pos-grid">
+                  <button type="button" class="admin-btn-sm" data-pos="left">Metade Esquerda</button>
+                  <button type="button" class="admin-btn-sm" data-pos="right">Metade Direita</button>
+                  <button type="button" class="admin-btn-sm active" data-pos="bottom">Faixa em Baixo</button>
+                  <button type="button" class="admin-btn-sm" data-pos="top">Faixa em Cima</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video Sub-Editor -->
+          <div id="ms-video-editor" class="ms-video-editor" style="display: none;">
+            <div class="ms-video-preview-wrap">
+              <video id="ms-video-preview" controls muted playsinline></video>
+            </div>
+            <div class="ms-video-meta">
+              <div id="ms-video-status" class="ms-video-status">A ler dimensões do vídeo...</div>
+              <p class="ms-hint-text" style="margin: 0;">Para vídeos panorâmicos 16:9 a partir de pares Papel → Pele, pode usar o gerador <a href="webgl-morph-demo.html" target="_blank" style="color: var(--accent-gold); text-decoration: underline;">Lab · WebGL → Hero 16:9</a>.</p>
+              <div class="ms-ctrl-group" style="margin-top: 0.75rem;">
+                <div class="ms-ctrl-label"><span>Zona da Frase no Ecrã</span></div>
+                <div class="ms-pos-grid" id="ms-video-pos-grid">
+                  <button type="button" class="admin-btn-sm" data-pos="left">Metade Esquerda</button>
+                  <button type="button" class="admin-btn-sm" data-pos="right">Metade Direita</button>
+                  <button type="button" class="admin-btn-sm active" data-pos="bottom">Faixa em Baixo</button>
+                  <button type="button" class="admin-btn-sm" data-pos="top">Faixa em Cima</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-grid-form" style="margin-top: 1rem;">
+            <div class="form-group full-width">
+              <label class="form-label">Frase no Carrossel (opcional)</label>
+              <input type="text" id="ms-carousel-phrase" class="form-control" placeholder="Ex: Precisão Anatómica. Arte na Pele.">
+            </div>
+            <div class="form-group full-width">
+              <label class="admin-check"><input type="checkbox" id="ms-carousel-active"> Activo no Carrossel</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIBRARY / GALLERY SIMPLE SECTION -->
+        <div id="ms-library-section" class="ms-section" style="display: none;">
+          <div class="admin-grid-form">
+            <div class="form-group">
+              <label class="form-label">Artista Associado</label>
+              <select id="ms-artist" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Pré-visualização</label>
+              <div id="ms-lib-preview" class="ms-lib-preview">Sem imagem</div>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Estilos (pode escolher vários)</label>
+              <div id="ms-styles-boxes" class="admin-checkbox-row"></div>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Título / Legenda</label>
+              <input type="text" id="ms-lib-phrase" class="form-control" placeholder="Ex: Retrato Realista Sombreado">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Onde deve aparecer?</label>
+              <div class="admin-checkbox-row">
+                <label class="admin-check"><input type="checkbox" id="ms-show-gallery" checked> Galeria de Trabalhos</label>
+                <label class="admin-check"><input type="checkbox" id="ms-show-artist" checked> Ficha do Artista</label>
+                <label class="admin-check"><input type="checkbox" id="ms-lib-active" checked> Activo no Site</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ms-modal-foot">
+        <span id="ms-save-status" class="ms-hint-text"></span>
+        <div style="display: flex; gap: 0.75rem;">
+          <button type="button" id="ms-cancel-btn" class="btn-outline">Cancelar</button>
+          <button type="button" id="ms-save-btn" class="btn-primary">Guardar e Publicar</button>
+        </div>
       </div>
     </div>
   </div>

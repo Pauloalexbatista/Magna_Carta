@@ -353,3 +353,325 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ========================================== */
+/* MEDIA STUDIO MODAL (Import & Framing)      */
+/* ========================================== */
+.ms-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(5, 5, 6, 0.86);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.ms-modal-card {
+  width: 100%;
+  max-width: 1060px;
+  max-height: 92vh;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ms-modal-head {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-canvas);
+}
+
+.ms-close-btn {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ms-close-btn:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+.ms-modal-body {
+  padding: 1.25rem 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ms-top-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.ms-dest-switch {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+}
+
+.ms-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.ms-seg-btn.active {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  background: rgba(200, 164, 100, 0.08);
+}
+
+.ms-source-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.ms-upload-btn {
+  flex-shrink: 0;
+  cursor: pointer;
+  padding: 0.58rem 1rem;
+  font-size: 0.78rem;
+}
+
+.ms-editor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(250px, 0.85fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.ms-stage-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.ms-device-tabs {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-canvas);
+}
+
+.ms-tab-btn {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.75rem;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.ms-tab-btn.active {
+  background: var(--accent-gold);
+  color: #111112;
+  font-weight: 600;
+}
+
+.ms-hint-text {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.ms-canvas-stage {
+  position: relative;
+  width: 100%;
+  min-height: 300px;
+  max-height: 440px;
+  background: #050506;
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+
+.ms-canvas-stage:active {
+  cursor: grabbing;
+}
+
+.ms-canvas-stage canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 420px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+
+.ms-empty-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  pointer-events: none;
+}
+
+.ms-controls-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  padding: 1rem;
+}
+
+.ms-ctrl-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ms-ctrl-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.ms-ctrl-group input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent-gold);
+}
+
+.ms-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ms-pos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.45rem;
+}
+
+.ms-controls-col .admin-btn-sm.active,
+.ms-video-meta .admin-btn-sm.active {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  background: rgba(200, 164, 100, 0.14);
+}
+
+.ms-video-editor {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.ms-video-preview-wrap {
+  background: #050506;
+  border: 1px solid var(--border-strong);
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ms-video-preview-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ms-video-meta {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.ms-video-status {
+  font-size: 0.84rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+}
+
+.ms-video-status.ok {
+  border-color: rgba(74, 222, 128, 0.45);
+  color: #86efac;
+}
+
+.ms-video-status.warn {
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #fde68a;
+}
+
+.ms-lib-preview {
+  width: 130px;
+  height: 130px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.ms-modal-foot {
+  padding: 0.9rem 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--bg-canvas);
+}
+
+@media (max-width: 860px) {
+  .ms-editor-grid,
+  .ms-video-editor,
+  .ms-dest-switch {
+    grid-template-columns: 1fr;
+  }
+
+  .ms-source-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

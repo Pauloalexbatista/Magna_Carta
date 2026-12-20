@@ -166,20 +166,23 @@ function renderHeroCarousel() {
         ];
 
   track.innerHTML = slides
-    .map(
-      (s, idx) => `
-    <div class="hero-slide ${s.media_type === 'video' ? 'hero-slide--video' : ''} ${idx === 0 ? 'active' : ''}" data-slide="${idx}">
-      ${
+    .map((s, idx) => {
+      const pos = ['left', 'right', 'top', 'bottom'].includes(s.phrase_position) ? s.phrase_position : 'bottom';
+      const mediaHtml =
         s.media_type === 'video'
           ? `<video class="hero-slide-media" src="${s.url}" poster="${s.poster_url || ''}" autoplay muted playsinline ${slides.length === 1 ? 'loop' : ''} preload="auto"></video>`
-          : `<img class="hero-slide-media" src="${s.url}" alt="${s.phrase || 'Magna Carta Tattoo'}" loading="${idx === 0 ? 'eager' : 'lazy'}">`
-      }
+          : s.mobile_url
+            ? `<picture><source media="(max-aspect-ratio: 1/1)" srcset="${s.mobile_url}"><img class="hero-slide-media" src="${s.url}" alt="${s.phrase || 'Magna Carta Tattoo'}" loading="${idx === 0 ? 'eager' : 'lazy'}"></picture>`
+            : `<img class="hero-slide-media" src="${s.url}" alt="${s.phrase || 'Magna Carta Tattoo'}" loading="${idx === 0 ? 'eager' : 'lazy'}">`;
+      return `
+    <div class="hero-slide hero-phrase-pos--${pos} ${s.media_type === 'video' ? 'hero-slide--video' : ''} ${idx === 0 ? 'active' : ''}" data-slide="${idx}">
+      ${mediaHtml}
       <div class="hero-slide-overlay"></div>
       <div class="container hero-slide-content">
         ${s.phrase ? `<h1 class="hero-carousel-phrase">${s.phrase}</h1>` : ''}
       </div>
-    </div>`
-    )
+    </div>`;
+    })
     .join('');
 
   if (dotsWrap) {

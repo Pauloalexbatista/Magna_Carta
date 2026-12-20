@@ -133,6 +133,10 @@ export function initDatabase() {
       url TEXT NOT NULL,
       media_type TEXT NOT NULL DEFAULT 'image',
       phrase TEXT DEFAULT '',
+      original_url TEXT DEFAULT '',
+      mobile_url TEXT DEFAULT '',
+      phrase_position TEXT DEFAULT 'bottom',
+      crop_data_json TEXT DEFAULT '{}',
       active INTEGER NOT NULL DEFAULT 1,
       sort_order INTEGER NOT NULL DEFAULT 0,
       created_at TEXT DEFAULT (datetime('now'))
@@ -165,6 +169,20 @@ export function initDatabase() {
   }
   if (!testCols.includes('google_review_id')) {
     db.exec("ALTER TABLE testimonials ADD COLUMN google_review_id TEXT DEFAULT ''");
+  }
+
+  const carouselCols = db.prepare('PRAGMA table_info(carousel_slides)').all().map((c) => c.name);
+  if (!carouselCols.includes('original_url')) {
+    db.exec("ALTER TABLE carousel_slides ADD COLUMN original_url TEXT DEFAULT ''");
+  }
+  if (!carouselCols.includes('mobile_url')) {
+    db.exec("ALTER TABLE carousel_slides ADD COLUMN mobile_url TEXT DEFAULT ''");
+  }
+  if (!carouselCols.includes('phrase_position')) {
+    db.exec("ALTER TABLE carousel_slides ADD COLUMN phrase_position TEXT DEFAULT 'bottom'");
+  }
+  if (!carouselCols.includes('crop_data_json')) {
+    db.exec("ALTER TABLE carousel_slides ADD COLUMN crop_data_json TEXT DEFAULT '{}'");
   }
 
   seedIfEmpty();

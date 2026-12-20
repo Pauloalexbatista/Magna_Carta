@@ -135,43 +135,12 @@ function setupForms() {
     }
   });
 
-  // Carousel file upload & form
-  document.getElementById('carousel-file-input').addEventListener('change', async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    try {
-      const res = await uploadFile(file);
-      document.getElementById('carousel-url').value = res.url;
-      document.getElementById('carousel-url').dataset.mediaType = res.media_type;
-      showToast('Ficheiro carregado');
-    } catch (err) {
-      alert(err.message);
-    }
+  document.getElementById('open-import-modal-btn')?.addEventListener('click', () => {
+    const activeTab = document.querySelector('.admin-nav-btn.active')?.dataset.tab;
+    openMediaStudio({ destination: activeTab === 'media' ? 'library' : 'carousel' });
   });
 
-  document.getElementById('carousel-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const id = document.getElementById('carousel-id').value;
-    const urlInput = document.getElementById('carousel-url');
-    const url = urlInput.value.trim();
-    const isVideo = urlInput.dataset.mediaType === 'video' || /\.(mp4|webm)(\?|$)/i.test(url);
-    const payload = {
-      url,
-      media_type: isVideo ? 'video' : 'image',
-      phrase: document.getElementById('carousel-phrase').value.trim(),
-      active: document.getElementById('carousel-active').checked
-    };
-    if (id) {
-      await api(`/api/admin/carousel/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
-    } else {
-      await api('/api/admin/carousel', { method: 'POST', body: JSON.stringify(payload) });
-    }
-    resetCarouselForm();
-    showToast('Slide do carrossel guardado');
-    await loadOverview();
-  });
-
-  document.getElementById('carousel-reset-btn').addEventListener('click', resetCarouselForm);
+  setupMediaStudio();
 
   // Styles form
   document.getElementById('style-form').addEventListener('submit', async (e) => {
@@ -230,27 +199,6 @@ function setupForms() {
 
   document.getElementById('hl-reset-btn').addEventListener('click', resetHighlightForm);
 
-  // Media file upload helper
-  document.getElementById('media-file-input').addEventListener('change', async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    try {
-      const res = await uploadFile(file);
-      document.getElementById('media-url').value = res.url;
-      document.getElementById('media-url').dataset.mediaType = res.media_type;
-      updateMediaPreview(res.url, res.media_type);
-      showToast('Ficheiro carregado');
-    } catch (err) {
-      alert(err.message);
-    }
-  });
-
-  document.getElementById('media-url').addEventListener('input', (e) => {
-    const url = e.target.value.trim();
-    const isVideo = /\.(mp4|webm)(\?|$)/i.test(url);
-    updateMediaPreview(url, isVideo ? 'video' : 'image');
-  });
-
   document.getElementById('artist-hero-upload').addEventListener('change', async (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -282,43 +230,6 @@ function setupForms() {
     document.getElementById('set-about-photo').value = res.url;
     showToast('Foto da equipa carregada');
   });
-
-  // Media form submit
-  document.getElementById('media-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const id = document.getElementById('media-id').value;
-    const urlInput = document.getElementById('media-url');
-    const url = urlInput.value.trim();
-    const isVideo = urlInput.dataset.mediaType === 'video' || /\.(mp4|webm)(\?|$)/i.test(url);
-
-    const selectedStyles = Array.from(
-      document.querySelectorAll('#media-styles-boxes input[type="checkbox"]:checked')
-    ).map((cb) => cb.value);
-
-    const payload = {
-      url,
-      media_type: isVideo ? 'video' : 'image',
-      artist_id: document.getElementById('media-artist').value,
-      styles: selectedStyles,
-      style: selectedStyles.join(', '),
-      title_phrase: document.getElementById('media-phrase').value.trim(),
-      show_carousel: false,
-      show_gallery: document.getElementById('media-show-gallery').checked,
-      show_artist_profile: document.getElementById('media-show-artist').checked,
-      active: document.getElementById('media-active').checked
-    };
-
-    if (id) {
-      await api(`/api/admin/media/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
-    } else {
-      await api('/api/admin/media', { method: 'POST', body: JSON.stringify(payload) });
-    }
-    resetMediaForm();
-    showToast('Imagem guardada na biblioteca');
-    await loadOverview();
-  });
-
-  document.getElementById('media-reset-btn').addEventListener('click', resetMediaForm);
 
   // Artist form submit
   document.getElementById('artist-form').addEventListener('submit', async (e) => {
@@ -432,7 +343,7 @@ function populateArtistSelects() {
   const opts = ['<option value="">— Geral / Estúdio —</option>']
     .concat(adminData.artists.map((a) => `<option value="${a.id}">${a.name}</option>`))
     .join('');
-  document.getElementById('media-artist').innerHTML = opts;
+  document.getElementById('ms-artist').innerHTML = opts;
   document.getElementById('test-artist').innerHTML = opts;
 }
 
@@ -440,7 +351,7 @@ function populateStyleSelects() {
   const activeStyles = (adminData.styles || []).filter((s) => s.active);
   const allStyles = activeStyles.length ? activeStyles : adminData.styles || [];
 
-  const mediaBoxesWrap = document.getElementById('media-styles-boxes');
+  const mediaBoxesWrap = document.getElementById('ms-styles-boxes');
   if (mediaBoxesWrap) {
     const checked = new Set(
       Array.from(mediaBoxesWrap.querySelectorAll('input[type="checkbox"]:checked')).map((cb) => cb.value)
@@ -549,6 +460,12 @@ function renderCarousel() {
     el.innerHTML = '<div class="admin-panel"><p>Sem slides no carrossel inicial.</p></div>';
     return;
   }
+  const posLabels = {
+    left: 'Frase: Esquerda',
+    right: 'Frase: Direita',
+    bottom: 'Frase: Em Baixo',
+    top: 'Frase: Em Cima'
+  };
   el.innerHTML = adminData.carousel
     .map(
       (s) => `
@@ -556,13 +473,15 @@ function renderCarousel() {
       <div class="admin-media-thumb">
         ${
           s.media_type === 'video'
-            ? `<video src="${s.url}" muted playsinline loop autoplay></video>`
+            ? `<video src="${s.url}" muted playsinline loop preload="metadata" onmouseenter="this.play().catch(()=>{})" onmouseleave="this.pause();this.currentTime=0;"></video>`
             : `<img src="${s.url}" alt="${s.phrase || 'Slide Carrossel'}" loading="lazy">`
         }
       </div>
       <div class="admin-media-body">
         <div class="admin-tag-row">
-          <span class="admin-pill-tag ${s.active ? 'on' : ''}">${s.active ? 'Activo' : 'Inactivo'}</span>
+          <span class="admin-pill-tag ${s.active ? 'on' : ''}">${s.active ? 'Carrossel: Activo' : 'Carrossel: Inactivo'}</span>
+          <span class="admin-pill-tag">${posLabels[s.phrase_position] || 'Frase: Em Baixo'}</span>
+          ${s.mobile_url ? '<span class="admin-pill-tag on">Telemóvel ✓</span>' : ''}
         </div>
         <strong style="font-size: 0.9rem;">${s.phrase || 'Sem frase'}</strong>
         <div class="admin-actions-row">
@@ -585,13 +504,7 @@ window.toggleCarouselActive = async (id, nextActive) => {
 window.editCarousel = (id) => {
   const s = adminData.carousel.find((x) => x.id === id);
   if (!s) return;
-  document.getElementById('carousel-id').value = s.id;
-  document.getElementById('carousel-url').value = s.url;
-  document.getElementById('carousel-url').dataset.mediaType = s.media_type;
-  document.getElementById('carousel-phrase').value = s.phrase || '';
-  document.getElementById('carousel-active').checked = !!s.active;
-  document.getElementById('carousel-reset-btn').style.display = 'inline-flex';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  openMediaStudio({ destination: 'carousel', item: s });
 };
 
 window.deleteCarousel = async (id) => {
@@ -599,14 +512,6 @@ window.deleteCarousel = async (id) => {
   await api(`/api/admin/carousel/${id}`, { method: 'DELETE' });
   await loadOverview();
 };
-
-function resetCarouselForm() {
-  document.getElementById('carousel-form').reset();
-  document.getElementById('carousel-id').value = '';
-  document.getElementById('carousel-url').dataset.mediaType = '';
-  document.getElementById('carousel-active').checked = true;
-  document.getElementById('carousel-reset-btn').style.display = 'none';
-}
 
 function renderStyles() {
   const el = document.getElementById('styles-admin-list');
@@ -672,7 +577,7 @@ function renderMedia() {
       <div class="admin-media-thumb">
         ${
           m.media_type === 'video'
-            ? `<video src="${m.url}" muted playsinline loop autoplay></video>`
+            ? `<video src="${m.url}" muted playsinline loop preload="metadata" onmouseenter="this.play().catch(()=>{})" onmouseleave="this.pause();this.currentTime=0;"></video>`
             : `<img src="${m.url}" alt="${m.title_phrase || m.style}" loading="lazy">`
         }
       </div>
@@ -701,42 +606,10 @@ window.toggleMediaActive = async (id, nextActive) => {
   await loadOverview();
 };
 
-function updateMediaPreview(url, mediaType = 'image') {
-  const box = document.getElementById('media-preview-box');
-  if (!box) return;
-  const cleanUrl = String(url || '').trim();
-  if (!cleanUrl) {
-    box.innerHTML = 'Sem imagem';
-    return;
-  }
-  const isVideo = mediaType === 'video' || /\.(mp4|webm)(\?|$)/i.test(cleanUrl);
-  box.innerHTML = isVideo
-    ? `<video src="${cleanUrl}" muted playsinline loop autoplay style="width: 100%; height: 100%; object-fit: cover;"></video>`
-    : `<img src="${cleanUrl}" alt="Pré-visualização" style="width: 100%; height: 100%; object-fit: cover;">`;
-}
-
 window.editMedia = (id) => {
   const m = adminData.media.find((x) => x.id === id);
   if (!m) return;
-  document.getElementById('media-id').value = m.id;
-  document.getElementById('media-url').value = m.url;
-  document.getElementById('media-url').dataset.mediaType = m.media_type;
-  updateMediaPreview(m.url, m.media_type);
-  document.getElementById('media-artist').value = m.artist_id || '';
-  const selectedStyles = new Set(
-    Array.isArray(m.styles) && m.styles.length
-      ? m.styles
-      : String(m.style || '').split(',').map((s) => s.trim()).filter(Boolean)
-  );
-  document.querySelectorAll('#media-styles-boxes input[type="checkbox"]').forEach((cb) => {
-    cb.checked = selectedStyles.has(cb.value);
-  });
-  document.getElementById('media-phrase').value = m.title_phrase || '';
-  document.getElementById('media-show-gallery').checked = !!m.show_gallery;
-  document.getElementById('media-show-artist').checked = !!m.show_artist_profile;
-  document.getElementById('media-active').checked = !!m.active;
-  document.getElementById('media-reset-btn').style.display = 'inline-flex';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  openMediaStudio({ destination: 'library', item: m });
 };
 
 window.deleteMedia = async (id) => {
@@ -744,20 +617,6 @@ window.deleteMedia = async (id) => {
   await api(`/api/admin/media/${id}`, { method: 'DELETE' });
   await loadOverview();
 };
-
-function resetMediaForm() {
-  document.getElementById('media-form').reset();
-  document.getElementById('media-id').value = '';
-  document.getElementById('media-url').dataset.mediaType = '';
-  updateMediaPreview('');
-  document.querySelectorAll('#media-styles-boxes input[type="checkbox"]').forEach((cb) => {
-    cb.checked = false;
-  });
-  document.getElementById('media-show-gallery').checked = true;
-  document.getElementById('media-show-artist').checked = true;
-  document.getElementById('media-active').checked = true;
-  document.getElementById('media-reset-btn').style.display = 'none';
-}
 
 function renderArtists() {
   const el = document.getElementById('artists-admin-list');
@@ -954,4 +813,671 @@ function renderSettings() {
   document.getElementById('set-about-photo').value = adminData.settings.about_photo || '';
   document.getElementById('set-google-api-key').value = adminData.settings.google_places_api_key || '';
   document.getElementById('set-google-place-id').value = adminData.settings.google_place_id || '';
+}
+
+// ==========================================
+// UNIFIED MEDIA STUDIO (Import & Framing)
+// ==========================================
+const DEFAULT_FRAME = () => ({ offsetX: 0, offsetY: 0, zoom: 1, rotate: 0, fillMode: 'dark' });
+
+const msState = {
+  open: false,
+  editId: null,
+  destination: 'carousel', // 'carousel' | 'library'
+  device: 'desktop', // 'desktop' | 'mobile'
+  mediaType: 'image', // 'image' | 'video'
+  pendingFile: null,
+  previewObjectUrl: '',
+  sourceUrl: '',
+  originalUrl: '',
+  phrasePosition: 'bottom',
+  mobileCustomized: false,
+  desktop: DEFAULT_FRAME(),
+  mobile: DEFAULT_FRAME(),
+  img: null,
+  imgCorsOk: true,
+  dragging: false,
+  dragStartX: 0,
+  dragStartY: 0,
+  dragOriginOffX: 0,
+  dragOriginOffY: 0
+};
+
+function getMsProfile(device = msState.device) {
+  return device === 'mobile' ? msState.mobile : msState.desktop;
+}
+
+function syncMobileFromDesktop() {
+  if (msState.mobileCustomized) return;
+  msState.mobile = {
+    offsetX: msState.desktop.offsetX * 0.6,
+    offsetY: msState.desktop.offsetY,
+    zoom: 1,
+    rotate: msState.desktop.rotate,
+    fillMode: msState.desktop.fillMode
+  };
+}
+
+function setupMediaStudio() {
+  const modal = document.getElementById('media-studio-modal');
+  if (!modal) return;
+
+  document.getElementById('ms-close-btn').addEventListener('click', closeMediaStudio);
+  document.getElementById('ms-cancel-btn').addEventListener('click', closeMediaStudio);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeMediaStudio();
+  });
+
+  // Destination switch (Carousel vs Library)
+  document.querySelectorAll('#ms-dest-switch .ms-seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      msState.destination = btn.dataset.dest;
+      updateMsDestinationUI();
+    });
+  });
+
+  // Device tabs (Desktop 16:9 vs Mobile 4:5)
+  document.querySelectorAll('.ms-device-tabs .ms-tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      msState.device = btn.dataset.device;
+      updateMsControlsUI();
+      renderMsCanvas();
+    });
+  });
+
+  document.getElementById('ms-reset-mobile-btn').addEventListener('click', () => {
+    msState.mobileCustomized = false;
+    syncMobileFromDesktop();
+    updateMsControlsUI();
+    renderMsCanvas();
+  });
+
+  // File input
+  document.getElementById('ms-file-input').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (msState.previewObjectUrl) {
+      URL.revokeObjectURL(msState.previewObjectUrl);
+    }
+    msState.pendingFile = file;
+    msState.previewObjectUrl = URL.createObjectURL(file);
+    msState.originalUrl = '';
+    const isVideo = /^video\//.test(file.type || '') || /\.(mp4|webm)$/i.test(file.name);
+    msState.mediaType = isVideo ? 'video' : 'image';
+    document.getElementById('ms-url-input').value = file.name;
+    loadMsMediaSource(msState.previewObjectUrl, msState.mediaType);
+  });
+
+  // URL input
+  document.getElementById('ms-url-input').addEventListener('input', (e) => {
+    const val = e.target.value.trim();
+    if (msState.pendingFile && val === msState.pendingFile.name) return;
+    msState.pendingFile = null;
+    if (msState.previewObjectUrl) {
+      URL.revokeObjectURL(msState.previewObjectUrl);
+      msState.previewObjectUrl = '';
+    }
+    msState.sourceUrl = val;
+    msState.originalUrl = val;
+    const isVideo = /\.(mp4|webm)(\?|$)/i.test(val);
+    msState.mediaType = isVideo ? 'video' : 'image';
+    loadMsMediaSource(val, msState.mediaType);
+  });
+
+  // Zoom & Rotate sliders
+  document.getElementById('ms-zoom-range').addEventListener('input', (e) => {
+    const p = getMsProfile();
+    p.zoom = Number(e.target.value);
+    if (msState.device === 'mobile') msState.mobileCustomized = true;
+    else syncMobileFromDesktop();
+    updateMsControlsUI();
+    renderMsCanvas();
+  });
+
+  document.getElementById('ms-rotate-range').addEventListener('input', (e) => {
+    const p = getMsProfile();
+    p.rotate = Number(e.target.value);
+    if (msState.device === 'mobile') msState.mobileCustomized = true;
+    else syncMobileFromDesktop();
+    updateMsControlsUI();
+    renderMsCanvas();
+  });
+
+  document.querySelectorAll('[data-rot]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = getMsProfile();
+      p.rotate = Number(btn.dataset.rot);
+      if (msState.device === 'mobile') msState.mobileCustomized = true;
+      else syncMobileFromDesktop();
+      updateMsControlsUI();
+      renderMsCanvas();
+    });
+  });
+
+  // Quick fit buttons
+  document.getElementById('ms-fit-contain').addEventListener('click', () => applyQuickFit('contain'));
+  document.getElementById('ms-fit-cover').addEventListener('click', () => applyQuickFit('cover'));
+
+  // Fill mode buttons
+  document.querySelectorAll('#ms-fill-mode-row [data-fill]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = getMsProfile();
+      p.fillMode = btn.dataset.fill;
+      if (msState.device === 'mobile') msState.mobileCustomized = true;
+      else syncMobileFromDesktop();
+      updateMsControlsUI();
+      renderMsCanvas();
+    });
+  });
+
+  // Phrase position buttons (sync both image & video grids)
+  document.querySelectorAll('#ms-phrase-pos-grid [data-pos], #ms-video-pos-grid [data-pos]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      msState.phrasePosition = btn.dataset.pos;
+      updateMsControlsUI();
+      renderMsCanvas();
+    });
+  });
+
+  document.getElementById('ms-carousel-phrase').addEventListener('input', () => renderMsCanvas());
+
+  // Canvas pan + wheel zoom
+  const stage = document.getElementById('ms-canvas-stage');
+  stage.addEventListener('pointerdown', (e) => {
+    if (!msState.img) return;
+    msState.dragging = true;
+    msState.dragStartX = e.clientX;
+    msState.dragStartY = e.clientY;
+    const p = getMsProfile();
+    msState.dragOriginOffX = p.offsetX;
+    msState.dragOriginOffY = p.offsetY;
+    stage.setPointerCapture(e.pointerId);
+  });
+
+  stage.addEventListener('pointermove', (e) => {
+    if (!msState.dragging) return;
+    const canvas = document.getElementById('ms-canvas');
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const p = getMsProfile();
+    p.offsetX = msState.dragOriginOffX + (e.clientX - msState.dragStartX) / rect.width;
+    p.offsetY = msState.dragOriginOffY + (e.clientY - msState.dragStartY) / rect.height;
+    if (msState.device === 'mobile') msState.mobileCustomized = true;
+    else syncMobileFromDesktop();
+    renderMsCanvas();
+  });
+
+  const endDrag = () => { msState.dragging = false; };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  stage.addEventListener('wheel', (e) => {
+    if (!msState.img) return;
+    e.preventDefault();
+    const p = getMsProfile();
+    p.zoom = Math.max(0.3, Math.min(3.0, p.zoom - e.deltaY * 0.001));
+    if (msState.device === 'mobile') msState.mobileCustomized = true;
+    else syncMobileFromDesktop();
+    updateMsControlsUI();
+    renderMsCanvas();
+  }, { passive: false });
+
+  // Video metadata dimension checker
+  const vidEl = document.getElementById('ms-video-preview');
+  vidEl.addEventListener('loadedmetadata', () => {
+    const w = vidEl.videoWidth;
+    const h = vidEl.videoHeight;
+    const statusEl = document.getElementById('ms-video-status');
+    if (!w || !h) return;
+    const ratio = w / h;
+    const is169 = Math.abs(ratio - 16 / 9) <= 0.15;
+    statusEl.className = `ms-video-status ${is169 ? 'ok' : 'warn'}`;
+    statusEl.textContent = is169
+      ? `✓ Formato 16:9 (${w}×${h}) — Ideal para o Carrossel`
+      : `⚠ Formato ${w}×${h} (não é 16:9) — em computador pode cortar; recomenda-se exportar em 16:9.`;
+  });
+
+  document.getElementById('ms-save-btn').addEventListener('click', saveMediaStudio);
+}
+
+window.openMediaStudio = function ({ destination = 'carousel', item = null } = {}) {
+  const modal = document.getElementById('media-studio-modal');
+  if (!modal) return;
+
+  if (msState.previewObjectUrl) {
+    URL.revokeObjectURL(msState.previewObjectUrl);
+    msState.previewObjectUrl = '';
+  }
+
+  msState.open = true;
+  msState.editId = item ? item.id : null;
+  msState.destination = destination;
+  msState.device = 'desktop';
+  msState.pendingFile = null;
+  msState.img = null;
+  msState.imgCorsOk = true;
+  document.getElementById('ms-file-input').value = '';
+  document.getElementById('ms-save-status').textContent = '';
+
+  const destSwitch = document.getElementById('ms-dest-switch');
+  destSwitch.style.display = item ? 'none' : 'grid';
+
+  document.getElementById('ms-modal-title').textContent = item
+    ? destination === 'carousel'
+      ? 'Editar Slide do Carrossel'
+      : 'Editar Item da Biblioteca'
+    : 'Importar Imagem / Vídeo';
+
+  if (item && destination === 'carousel') {
+    const crop = item.crop_data && typeof item.crop_data === 'object' ? item.crop_data : {};
+    msState.originalUrl = item.original_url || item.url || '';
+    msState.sourceUrl = item.url || '';
+    msState.mediaType = item.media_type === 'video' ? 'video' : 'image';
+    msState.phrasePosition = item.phrase_position || 'bottom';
+    msState.desktop = { ...DEFAULT_FRAME(), ...(crop.desktop || {}) };
+    msState.mobileCustomized = Boolean(crop.mobileCustomized);
+    msState.mobile = crop.mobile ? { ...DEFAULT_FRAME(), ...crop.mobile } : DEFAULT_FRAME();
+    if (!msState.mobileCustomized) syncMobileFromDesktop();
+
+    document.getElementById('ms-url-input').value = msState.originalUrl;
+    document.getElementById('ms-carousel-phrase').value = item.phrase || '';
+    document.getElementById('ms-carousel-active').checked = !!item.active;
+    loadMsMediaSource(msState.originalUrl, msState.mediaType);
+  } else if (item && destination === 'library') {
+    msState.originalUrl = item.url || '';
+    msState.sourceUrl = item.url || '';
+    msState.mediaType = item.media_type === 'video' ? 'video' : 'image';
+    document.getElementById('ms-url-input').value = item.url || '';
+    document.getElementById('ms-artist').value = item.artist_id || '';
+    const selectedStyles = new Set(
+      Array.isArray(item.styles) && item.styles.length
+        ? item.styles
+        : String(item.style || '').split(',').map((s) => s.trim()).filter(Boolean)
+    );
+    document.querySelectorAll('#ms-styles-boxes input[type="checkbox"]').forEach((cb) => {
+      cb.checked = selectedStyles.has(cb.value);
+    });
+    document.getElementById('ms-lib-phrase').value = item.title_phrase || '';
+    document.getElementById('ms-show-gallery').checked = !!item.show_gallery;
+    document.getElementById('ms-show-artist').checked = !!item.show_artist_profile;
+    document.getElementById('ms-lib-active').checked = !!item.active;
+    loadMsMediaSource(item.url || '', msState.mediaType);
+  } else {
+    msState.originalUrl = '';
+    msState.sourceUrl = '';
+    msState.mediaType = 'image';
+    msState.phrasePosition = 'bottom';
+    msState.mobileCustomized = false;
+    msState.desktop = DEFAULT_FRAME();
+    msState.mobile = DEFAULT_FRAME();
+
+    document.getElementById('ms-url-input').value = '';
+    document.getElementById('ms-carousel-phrase').value = '';
+    document.getElementById('ms-carousel-active').checked = false; // Unchecked by default
+    document.getElementById('ms-artist').value = '';
+    document.querySelectorAll('#ms-styles-boxes input[type="checkbox"]').forEach((cb) => {
+      cb.checked = false;
+    });
+    document.getElementById('ms-lib-phrase').value = '';
+    document.getElementById('ms-show-gallery').checked = true;
+    document.getElementById('ms-show-artist').checked = true;
+    document.getElementById('ms-lib-active').checked = true;
+    loadMsMediaSource('', 'image');
+  }
+
+  updateMsDestinationUI();
+  updateMsControlsUI();
+  modal.style.display = 'flex';
+};
+
+function closeMediaStudio() {
+  const modal = document.getElementById('media-studio-modal');
+  if (modal) modal.style.display = 'none';
+  const vid = document.getElementById('ms-video-preview');
+  if (vid) vid.pause();
+  msState.open = false;
+}
+
+function updateMsDestinationUI() {
+  const isCarousel = msState.destination === 'carousel';
+  document.querySelectorAll('#ms-dest-switch .ms-seg-btn').forEach((b) => {
+    b.classList.toggle('active', b.dataset.dest === msState.destination);
+  });
+  document.getElementById('ms-carousel-section').style.display = isCarousel ? 'block' : 'none';
+  document.getElementById('ms-library-section').style.display = isCarousel ? 'none' : 'block';
+
+  const isVideo = msState.mediaType === 'video';
+  document.getElementById('ms-image-editor').style.display = isCarousel && !isVideo ? 'grid' : 'none';
+  document.getElementById('ms-video-editor').style.display = isCarousel && isVideo ? 'grid' : 'none';
+}
+
+function updateMsControlsUI() {
+  const p = getMsProfile();
+  document.querySelectorAll('.ms-device-tabs .ms-tab-btn').forEach((b) => {
+    b.classList.toggle('active', b.dataset.device === msState.device);
+  });
+  document.getElementById('ms-reset-mobile-btn').style.display =
+    msState.device === 'mobile' && msState.mobileCustomized ? 'inline-flex' : 'none';
+
+  document.getElementById('ms-zoom-range').value = p.zoom;
+  document.getElementById('ms-zoom-val').textContent = `${Math.round(p.zoom * 100)}%`;
+  document.getElementById('ms-rotate-range').value = p.rotate;
+  document.getElementById('ms-rotate-val').textContent = `${p.rotate}°`;
+
+  document.querySelectorAll('#ms-fill-mode-row [data-fill]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.fill === p.fillMode);
+  });
+  document.querySelectorAll('#ms-phrase-pos-grid [data-pos], #ms-video-pos-grid [data-pos]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.pos === msState.phrasePosition);
+  });
+}
+
+function loadMsMediaSource(url, mediaType) {
+  updateMsDestinationUI();
+  const libPrev = document.getElementById('ms-lib-preview');
+  const emptyStage = document.getElementById('ms-empty-stage');
+  const vidEl = document.getElementById('ms-video-preview');
+
+  if (!url) {
+    msState.img = null;
+    if (libPrev) libPrev.innerHTML = 'Sem imagem';
+    if (emptyStage) emptyStage.style.display = 'flex';
+    if (vidEl) vidEl.removeAttribute('src');
+    renderMsCanvas();
+    return;
+  }
+
+  if (mediaType === 'video') {
+    msState.img = null;
+    if (libPrev) {
+      libPrev.innerHTML = `<video src="${url}" muted playsinline loop autoplay style="width:100%;height:100%;object-fit:cover;"></video>`;
+    }
+    if (vidEl) {
+      document.getElementById('ms-video-status').className = 'ms-video-status';
+      document.getElementById('ms-video-status').textContent = 'A ler dimensões do vídeo...';
+      vidEl.src = url;
+    }
+    return;
+  }
+
+  if (libPrev) {
+    libPrev.innerHTML = `<img src="${url}" alt="Pré-visualização" style="width:100%;height:100%;object-fit:cover;">`;
+  }
+
+  const isLocalOrBlob = url.startsWith('/') || url.startsWith('blob:') || url.startsWith('data:') || url.startsWith(location.origin);
+  const img = new Image();
+  if (!isLocalOrBlob) {
+    img.crossOrigin = 'anonymous';
+  }
+  img.onload = () => {
+    msState.img = img;
+    msState.imgCorsOk = true;
+    if (emptyStage) emptyStage.style.display = 'none';
+    renderMsCanvas();
+  };
+  img.onerror = () => {
+    if (!isLocalOrBlob && img.crossOrigin) {
+      // Retry without CORS for preview-only external images
+      const imgNoCors = new Image();
+      imgNoCors.onload = () => {
+        msState.img = imgNoCors;
+        msState.imgCorsOk = false;
+        if (emptyStage) emptyStage.style.display = 'none';
+        renderMsCanvas();
+      };
+      imgNoCors.src = url;
+      return;
+    }
+    msState.img = null;
+    if (emptyStage) emptyStage.style.display = 'flex';
+    renderMsCanvas();
+  };
+  img.src = url;
+}
+
+function getTargetDimensions(device) {
+  return device === 'mobile'
+    ? { prevW: 360, prevH: 450, expW: 1080, expH: 1350 }
+    : { prevW: 720, prevH: 405, expW: 1920, expH: 1080 };
+}
+
+function drawFramedImageToCanvas(ctx, w, h, img, profile, showOverlay = false) {
+  ctx.save();
+  ctx.fillStyle = '#050506';
+  ctx.fillRect(0, 0, w, h);
+
+  if (img) {
+    const iw = img.naturalWidth || img.width;
+    const ih = img.naturalHeight || img.height;
+
+    if (profile.fillMode === 'blur') {
+      const bgScale = Math.max((w + 80) / iw, (h + 80) / ih);
+      const bw = iw * bgScale;
+      const bh = ih * bgScale;
+      ctx.save();
+      ctx.filter = `blur(${Math.round(w * 0.032)}px) brightness(0.32) saturate(1.18)`;
+      ctx.drawImage(img, (w - bw) * 0.5, (h - bh) * 0.5, bw, bh);
+      ctx.restore();
+    }
+
+    const baseCover = Math.max(w / iw, h / ih);
+    const scale = baseCover * profile.zoom;
+
+    ctx.save();
+    ctx.translate(w * (0.5 + profile.offsetX), h * (0.5 + profile.offsetY));
+    ctx.rotate((profile.rotate * Math.PI) / 180);
+    ctx.scale(scale, scale);
+    ctx.drawImage(img, -iw * 0.5, -ih * 0.5, iw, ih);
+    ctx.restore();
+  }
+
+  if (showOverlay) {
+    const pos = msState.phrasePosition;
+    const phrase = document.getElementById('ms-carousel-phrase').value.trim() || 'A sua frase aqui';
+
+    // Adaptive scrim matching site CSS
+    let grad;
+    let box;
+    if (pos === 'left') {
+      grad = ctx.createLinearGradient(0, 0, w, 0);
+      grad.addColorStop(0, 'rgba(5,5,6,0.88)');
+      grad.addColorStop(0.55, 'rgba(5,5,6,0.28)');
+      grad.addColorStop(1, 'rgba(5,5,6,0)');
+      box = { x: w * 0.05, y: h * 0.25, bw: w * 0.44, bh: h * 0.50, align: 'left' };
+    } else if (pos === 'right') {
+      grad = ctx.createLinearGradient(w, 0, 0, 0);
+      grad.addColorStop(0, 'rgba(5,5,6,0.88)');
+      grad.addColorStop(0.55, 'rgba(5,5,6,0.28)');
+      grad.addColorStop(1, 'rgba(5,5,6,0)');
+      box = { x: w * 0.51, y: h * 0.25, bw: w * 0.44, bh: h * 0.50, align: 'right' };
+    } else if (pos === 'top') {
+      grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, 'rgba(5,5,6,0.86)');
+      grad.addColorStop(0.42, 'rgba(5,5,6,0.22)');
+      grad.addColorStop(1, 'rgba(5,5,6,0)');
+      box = { x: w * 0.05, y: h * 0.07, bw: w * 0.90, bh: h * 0.24, align: 'left' };
+    } else {
+      grad = ctx.createLinearGradient(0, h, 0, 0);
+      grad.addColorStop(0, 'rgba(5,5,6,0.90)');
+      grad.addColorStop(0.45, 'rgba(5,5,6,0.25)');
+      grad.addColorStop(1, 'rgba(5,5,6,0)');
+      box = { x: w * 0.05, y: h * 0.68, bw: w * 0.90, bh: h * 0.24, align: 'left' };
+    }
+
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Safe phrase box guide
+    ctx.save();
+    ctx.strokeStyle = 'rgba(200, 164, 100, 0.55)';
+    ctx.setLineDash([6, 5]);
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(box.x, box.y, box.bw, box.bh);
+
+    ctx.fillStyle = 'rgba(244, 243, 240, 0.92)';
+    ctx.font = `400 ${Math.round(h * 0.062)}px Georgia, serif`;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = box.align;
+    const tx = box.align === 'right' ? box.x + box.bw - 14 : box.x + 14;
+    ctx.fillText(phrase, tx, box.y + box.bh * 0.5, box.bw - 28);
+    ctx.restore();
+  }
+
+  ctx.restore();
+}
+
+function renderMsCanvas() {
+  const canvas = document.getElementById('ms-canvas');
+  if (!canvas) return;
+  const dims = getTargetDimensions(msState.device);
+  if (canvas.width !== dims.prevW || canvas.height !== dims.prevH) {
+    canvas.width = dims.prevW;
+    canvas.height = dims.prevH;
+  }
+  const ctx = canvas.getContext('2d');
+  drawFramedImageToCanvas(ctx, dims.prevW, dims.prevH, msState.img, getMsProfile(), true);
+}
+
+function applyQuickFit(mode) {
+  if (!msState.img) return;
+  const dims = getTargetDimensions(msState.device);
+  const iw = msState.img.naturalWidth || msState.img.width;
+  const ih = msState.img.naturalHeight || msState.img.height;
+  const p = getMsProfile();
+  p.offsetX = 0;
+  p.offsetY = 0;
+
+  if (mode === 'cover') {
+    p.zoom = 1;
+  } else {
+    const rad = Math.abs((p.rotate * Math.PI) / 180);
+    const rotW = iw * Math.abs(Math.cos(rad)) + ih * Math.abs(Math.sin(rad));
+    const rotH = iw * Math.abs(Math.sin(rad)) + ih * Math.abs(Math.cos(rad));
+    const baseCover = Math.max(dims.prevW / iw, dims.prevH / ih);
+    const containScale = Math.min(dims.prevW / rotW, dims.prevH / rotH);
+    p.zoom = Math.max(0.3, Math.min(3.0, Number((containScale / baseCover).toFixed(2))));
+  }
+
+  if (msState.device === 'mobile') msState.mobileCustomized = true;
+  else syncMobileFromDesktop();
+  updateMsControlsUI();
+  renderMsCanvas();
+}
+
+async function renderExportBlob(device) {
+  const dims = getTargetDimensions(device);
+  const off = document.createElement('canvas');
+  off.width = dims.expW;
+  off.height = dims.expH;
+  const ctx = off.getContext('2d');
+  drawFramedImageToCanvas(ctx, dims.expW, dims.expH, msState.img, getMsProfile(device), false);
+  return new Promise((resolve, reject) => {
+    off.toBlob(
+      (blob) => (blob ? resolve(blob) : reject(new Error('Falha ao gerar imagem cortada.'))),
+      'image/jpeg',
+      0.92
+    );
+  });
+}
+
+async function saveMediaStudio() {
+  const saveBtn = document.getElementById('ms-save-btn');
+  const statusEl = document.getElementById('ms-save-status');
+  saveBtn.disabled = true;
+  statusEl.textContent = 'A processar...';
+
+  try {
+    let baseUrl = document.getElementById('ms-url-input').value.trim();
+    if (!msState.pendingFile && !baseUrl) {
+      throw new Error('Escolha um ficheiro ou cole um URL primeiro.');
+    }
+
+    // 1. Upload original file if selected
+    if (msState.pendingFile) {
+      statusEl.textContent = 'A carregar ficheiro original...';
+      const upOrig = await uploadFile(msState.pendingFile);
+      baseUrl = upOrig.url;
+      msState.mediaType = upOrig.media_type;
+      msState.originalUrl = upOrig.url;
+    } else if (!msState.originalUrl) {
+      msState.originalUrl = baseUrl;
+    }
+
+    if (msState.destination === 'library') {
+      const selectedStyles = Array.from(
+        document.querySelectorAll('#ms-styles-boxes input[type="checkbox"]:checked')
+      ).map((cb) => cb.value);
+
+      const payload = {
+        url: baseUrl,
+        media_type: msState.mediaType,
+        artist_id: document.getElementById('ms-artist').value,
+        styles: selectedStyles,
+        style: selectedStyles.join(', '),
+        title_phrase: document.getElementById('ms-lib-phrase').value.trim(),
+        show_carousel: false,
+        show_gallery: document.getElementById('ms-show-gallery').checked,
+        show_artist_profile: document.getElementById('ms-show-artist').checked,
+        active: document.getElementById('ms-lib-active').checked
+      };
+
+      if (msState.editId) {
+        await api(`/api/admin/media/${msState.editId}`, { method: 'PUT', body: JSON.stringify(payload) });
+      } else {
+        await api('/api/admin/media', { method: 'POST', body: JSON.stringify(payload) });
+      }
+      closeMediaStudio();
+      showToast('Item guardado na biblioteca');
+      await loadOverview();
+      return;
+    }
+
+    // Carousel destination
+    let desktopUrl = baseUrl;
+    let mobileUrl = '';
+
+    if (msState.mediaType === 'image' && msState.img && msState.imgCorsOk) {
+      statusEl.textContent = 'A gerar versão Computador (16:9)...';
+      const desktopBlob = await renderExportBlob('desktop');
+      const desktopFile = new File([desktopBlob], 'carousel-desktop.jpg', { type: 'image/jpeg' });
+      const upDesk = await uploadFile(desktopFile);
+      desktopUrl = upDesk.url;
+
+      statusEl.textContent = 'A gerar versão Telemóvel (4:5)...';
+      const mobileBlob = await renderExportBlob('mobile');
+      const mobileFile = new File([mobileBlob], 'carousel-mobile.jpg', { type: 'image/jpeg' });
+      const upMob = await uploadFile(mobileFile);
+      mobileUrl = upMob.url;
+    }
+
+    const payload = {
+      url: desktopUrl,
+      media_type: msState.mediaType,
+      phrase: document.getElementById('ms-carousel-phrase').value.trim(),
+      original_url: msState.originalUrl || baseUrl,
+      mobile_url: mobileUrl,
+      phrase_position: msState.phrasePosition,
+      crop_data: {
+        desktop: msState.desktop,
+        mobile: msState.mobile,
+        mobileCustomized: msState.mobileCustomized
+      },
+      active: document.getElementById('ms-carousel-active').checked
+    };
+
+    if (msState.editId) {
+      await api(`/api/admin/carousel/${msState.editId}`, { method: 'PUT', body: JSON.stringify(payload) });
+    } else {
+      await api('/api/admin/carousel', { method: 'POST', body: JSON.stringify(payload) });
+    }
+
+    closeMediaStudio();
+    showToast('Slide do carrossel guardado');
+    await loadOverview();
+  } catch (err) {
+    alert(err.message || 'Erro ao guardar.');
+    statusEl.textContent = '';
+  } finally {
+    saveBtn.disabled = false;
+  }
 }

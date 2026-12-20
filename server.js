@@ -189,15 +189,32 @@ app.get('/api/site-data', (_req, res) => {
     };
   });
 
+function mapCarouselSlide(s) {
+  let cropData = {};
+  try {
+    cropData = JSON.parse(s.crop_data_json || '{}');
+  } catch {
+    cropData = {};
+  }
+  return {
+    id: s.id,
+    url: s.url,
+    media_type: s.media_type,
+    phrase: s.phrase,
+    original_url: s.original_url || '',
+    mobile_url: s.mobile_url || '',
+    phrase_position: s.phrase_position || 'bottom',
+    crop_data: cropData,
+    active: s.active,
+    sort_order: s.sort_order,
+    created_at: s.created_at
+  };
+}
+
   const carousel = db
     .prepare('SELECT * FROM carousel_slides WHERE active = 1 ORDER BY sort_order ASC, id DESC')
     .all()
-    .map((s) => ({
-      id: s.id,
-      url: s.url,
-      media_type: s.media_type,
-      phrase: s.phrase
-    }));
+    .map(mapCarouselSlide);
 
   const styles = db.prepare('SELECT id, name FROM styles WHERE active = 1 ORDER BY sort_order ASC, name ASC').all();
 
@@ -357,7 +374,10 @@ app.get('/api/admin/overview', requireAdmin, (_req, res) => {
   const highlights = db.prepare('SELECT * FROM highlights ORDER BY sort_order ASC, id ASC').all();
   const testimonials = db.prepare('SELECT * FROM testimonials ORDER BY sort_order ASC, id DESC').all();
   const quotes = db.prepare('SELECT * FROM quotes ORDER BY id DESC').all();
-  const carousel = db.prepare('SELECT * FROM carousel_slides ORDER BY sort_order ASC, id DESC').all();
+  const carousel = db
+    .prepare('SELECT * FROM carousel_slides ORDER BY sort_order ASC, id DESC')
+    .all()
+    .map(mapCarouselSlide);
   const styles = db.prepare('SELECT * FROM styles ORDER BY sort_order ASC, name ASC').all();
 
   res.json({
@@ -508,15 +528,34 @@ app.delete('/api/admin/media/:id', requireAdmin, (req, res) => {
 // ==========================================
 // ADMIN CAROUSEL (Carrossel Inicial Separado)
 // ==========================================
+function serializeCropData(val) {
+  if (val === undefined || val === null) return null;
+  if (typeof val === 'string') return val;
+  try {
+    return JSON.stringify(val);
+  } catch {
+    return '{}';
+  }
+}
+
 app.post('/api/admin/carousel', requireAdmin, (req, res) => {
   const b = req.body || {};
   if (!b.url) return res.status(400).json({ error: 'Imagem ou vídeo obrigatório.' });
+  const cropJson = serializeCropData(b.crop_data ?? b.crop_data_json) || '{}';
   const info = db
-    .prepare('INSERT INTO carousel_slides (url, media_type, phrase, active, sort_order) VALUES (?, ?, ?, ?, ?)')
+    .prepare(
+      `INSERT INTO carousel_slides (
+        url, media_type, phrase, original_url, mobile_url, phrase_position, crop_data_json, active, sort_order
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    )
     .run(
       String(b.url).trim(),
       b.media_type === 'video' ? 'video' : 'image',
       String(b.phrase || '').trim(),
+      String(b.original_url || '').trim(),
+      String(b.mobile_url || '').trim(),
+      ['left', 'right', 'top', 'bottom'].includes(b.phrase_position) ? b.phrase_position : 'bottom',
+      cropJson,
       b.active !== false ? 1 : 0,
       Number(b.sort_order || 0)
     );
@@ -525,11 +564,21 @@ app.post('/api/admin/carousel', requireAdmin, (req, res) => {
 
 app.put('/api/admin/carousel/:id', requireAdmin, (req, res) => {
   const b = req.body || {};
+  const cropJson = b.crop_data !== undefined || b.crop_data_json !== undefined
+    ? serializeCropData(b.crop_data ?? b.crop_data_json)
+    : null;
+  const phrasePos = b.phrase_position !== undefined
+    ? (['left', 'right', 'top', 'bottom'].includes(b.phrase_position) ? b.phrase_position : 'bottom')
+    : null;
   db.prepare(
     `UPDATE carousel_slides SET
       url = COALESCE(?, url),
       media_type = COALESCE(?, media_type),
       phrase = COALESCE(?, phrase),
+      original_url = COALESCE(?, original_url),
+      mobile_url = COALESCE(?, mobile_url),
+      phrase_position = COALESCE(?, phrase_position),
+      crop_data_json = COALESCE(?, crop_data_json),
       active = COALESCE(?, active),
       sort_order = COALESCE(?, sort_order)
      WHERE id = ?`
@@ -537,6 +586,10 @@ app.put('/api/admin/carousel/:id', requireAdmin, (req, res) => {
     b.url ?? null,
     b.media_type ?? null,
     b.phrase ?? null,
+    b.original_url ?? null,
+    b.mobile_url ?? null,
+    phrasePos,
+    cropJson,
     b.active !== undefined ? (b.active ? 1 : 0) : null,
     b.sort_order !== undefined ? Number(b.sort_order) : null,
     Number(req.params.id)
