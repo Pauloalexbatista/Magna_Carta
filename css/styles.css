@@ -1422,7 +1422,7 @@ textarea.form-control {
   margin: auto;
   padding: 1.5rem;
   background: transparent;
-  opacity: 0.24;
+  opacity: 0.85;
 }
 
 @media (max-aspect-ratio: 1/1) {

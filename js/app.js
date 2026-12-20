@@ -174,7 +174,7 @@ function renderHeroCarousel() {
           {
             url: DEFAULT_LOGO_FALLBACK,
             media_type: 'logo_fallback',
-            phrase: 'Precisão Anatómica. Arte na Pele.'
+            phrase: ''
           }
         ];
 
