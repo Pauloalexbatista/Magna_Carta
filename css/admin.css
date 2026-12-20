@@ -815,7 +815,8 @@
 @media (max-width: 860px) {
   .ms-editor-grid,
   .ms-video-editor,
-  .ms-dest-switch {
+  .ms-dest-switch,
+  .tools-grid {
     grid-template-columns: 1fr;
   }
 
@@ -823,4 +824,70 @@
     flex-direction: column;
     align-items: stretch;
   }
+}
+
+/* ========================================== */
+/* STUDIO TOOLS (PAPEL->PELE & TRY-ON)        */
+/* ========================================== */
+.tools-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.tools-sub-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.1rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.tools-sub-btn.active {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  background: rgba(200, 164, 100, 0.12);
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.tools-stage-col {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  padding: 1rem;
+}
+
+.tools-canvas-stage {
+  background: #050506;
+  border: 1px solid var(--border-strong);
+  min-height: 360px;
+  max-height: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+
+.tools-canvas-stage:active {
+  cursor: grabbing;
+}
+
+.tools-canvas-stage canvas {
+  max-width: 100%;
+  max-height: 520px;
+  display: block;
 }

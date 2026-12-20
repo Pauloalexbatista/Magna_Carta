@@ -18,6 +18,7 @@ const TAB_TITLES = {
   artists: 'Artistas & Fichas',
   guests: 'Guest Artists & Visibilidade',
   testimonials: 'Testemunhos de Clientes',
+  tools: 'Ferramentas do Estúdio',
   settings: 'Definições Gerais'
 };
 

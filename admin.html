@@ -72,6 +72,10 @@
           <span class="material-symbols-outlined">format_quote</span>
           <span>Testemunhos</span>
         </button>
+        <button class="admin-nav-btn" data-tab="tools">
+          <span class="material-symbols-outlined">auto_fix_high</span>
+          <span>Ferramentas</span>
+        </button>
         <button class="admin-nav-btn" data-tab="settings">
           <span class="material-symbols-outlined">tune</span>
           <span>Definições</span>
@@ -341,6 +345,178 @@
             </form>
           </div>
           <div id="testimonials-admin-list" class="admin-cards-list"></div>
+        </section>
+
+        <!-- TAB: TOOLS (Ferramentas Criativas) -->
+        <section id="tab-tools" class="admin-tab">
+          <div class="tools-subnav">
+            <button type="button" class="tools-sub-btn active" data-tool="morph">
+              <span class="material-symbols-outlined" style="font-size: 18px;">movie_edit</span>
+              <span>Gerador de Vídeos "Papel → Pele"</span>
+            </button>
+            <button type="button" class="tools-sub-btn" data-tool="tryon">
+              <span class="material-symbols-outlined" style="font-size: 18px;">accessibility_new</span>
+              <span>Simulador / Try-On na Pele</span>
+            </button>
+          </div>
+
+          <!-- TOOL 1: PAPEL -> PELE VIDEO GENERATOR -->
+          <div id="tool-panel-morph" class="tool-panel active">
+            <div class="tools-grid">
+              <div class="tools-stage-col">
+                <div class="ms-stage-toolbar">
+                  <div class="ms-device-tabs" id="morph-format-tabs">
+                    <button type="button" class="ms-tab-btn active" data-format="4:5">Redes Sociais (4:5)</button>
+                    <button type="button" class="ms-tab-btn" data-format="16:9">Hero Site (16:9)</button>
+                  </div>
+                  <div style="display: flex; gap: 0.45rem; align-items: center;">
+                    <button type="button" id="morph-play-btn" class="admin-btn-sm">▶ Pré-visualizar</button>
+                    <button type="button" id="morph-half-btn" class="admin-btn-sm">50% Alinhar</button>
+                  </div>
+                </div>
+                <div class="tools-canvas-stage">
+                  <canvas id="morph-canvas"></canvas>
+                </div>
+                <div class="ms-ctrl-group" style="margin-top: 0.75rem;">
+                  <div class="ms-ctrl-label">
+                    <span>Transição Papel → Pele</span>
+                    <strong id="morph-progress-val">50%</strong>
+                  </div>
+                  <input type="range" id="morph-progress-range" min="0" max="100" step="1" value="50">
+                </div>
+              </div>
+
+              <div class="ms-controls-col">
+                <div class="ms-ctrl-group">
+                  <div class="ms-ctrl-label"><span>1. Desenho Original (Papel)</span></div>
+                  <input type="file" id="morph-paper-file" accept="image/*" class="form-control" style="padding: 0.45rem;">
+                </div>
+                <div class="ms-ctrl-group">
+                  <div class="ms-ctrl-label"><span>2. Tatuagem Real (Pele)</span></div>
+                  <input type="file" id="morph-skin-file" accept="image/*" class="form-control" style="padding: 0.45rem;">
+                </div>
+
+                <div class="ms-ctrl-group">
+                  <div class="ms-ctrl-label"><span>Camada a Ajustar (Arrastar no Ecrã)</span></div>
+                  <div class="ms-quick-row" id="morph-layer-switch">
+                    <button type="button" class="admin-btn-sm active" data-layer="paper">Desenho (Papel)</button>
+                    <button type="button" class="admin-btn-sm" data-layer="skin">Tatuagem (Pele)</button>
+                  </div>
+                </div>
+
+                <div class="ms-ctrl-group">
+                  <div class="ms-ctrl-label">
+                    <span>Zoom da Camada</span>
+                    <strong id="morph-zoom-val">100%</strong>
+                  </div>
+                  <input type="range" id="morph-zoom-range" min="0.4" max="2.5" step="0.01" value="1">
+                </div>
+
+                <div class="ms-ctrl-group">
+                  <div class="ms-ctrl-label">
+                    <span>Rotação da Camada</span>
+                    <strong id="morph-rot-val">0°</strong>
+                  </div>
+                  <input type="range" id="morph-rot-range" min="-180" max="180" step="1" value="0">
+                </div>
+
+                <label class="admin-check">
+                  <input type="checkbox" id="morph-paper-tex" checked>
+                  <span>Papel de atelier automático (textura algodão)</span>
+                </label>
+
+                <div class="ms-ctrl-group" style="border-top: 1px solid var(--border-subtle); padding-top: 0.85rem;">
+                  <div class="ms-ctrl-label"><span>Exportar &amp; Publicar</span></div>
+                  <div id="morph-export-status" style="font-size: 0.8rem; color: var(--accent-gold); min-height: 1.1rem;"></div>
+                  <div class="ms-quick-row">
+                    <button type="button" id="morph-export-45" class="btn-outline" style="font-size: 0.72rem; padding: 0.55rem 0.85rem;">Descarregar 4:5 (.webm)</button>
+                    <button type="button" id="morph-export-169" class="btn-outline" style="font-size: 0.72rem; padding: 0.55rem 0.85rem;">Descarregar 16:9 (.webm)</button>
+                    <button type="button" id="morph-publish-hero" class="btn-primary" style="font-size: 0.72rem; padding: 0.55rem 0.9rem;">Publicar no Carrossel Hero</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TOOL 2: SKIN TRY-ON SIMULATOR -->
+          <div id="tool-panel-tryon" class="tool-panel" style="display: none;">
+            <div class="tools-grid">
+              <div class="tools-stage-col">
+                <div class="ms-stage-toolbar">
+                  <span class="ms-hint-text">Arraste o desenho sobre a pele • Roda do rato para redimensionar</span>
+                  <button type="button" id="tryon-before-btn" class="admin-btn-sm">Ver Antes (Sem Tattoo)</button>
+                </div>
+                <div class="tools-canvas-stage">
+                  <canvas id="tryon-canvas"></canvas>
+                </div>
+              </div>
+
+              <div class="ms-controls-col">
+                <div class="ms-ctrl-group">
+                  <div class="ms-ctrl-label"><span>1. Base Anatómica (Foto do Cliente ou Modelo)</span></div>
+                  <input type="file" id="tryon-body-file" accept="image/*" class="form-control" style="padding: 0.45rem;">
+                  <div class="ms-quick-row" id="tryon-preset-models" style="margin-top: 0.35rem;">
+                    <button type="button" class="admin-btn-sm active" data-model="forearm">Antebraço</button>
+                    <button type="button" class="admin-btn-sm" data-model="arm">Braço / Ombro</button>
+                    <button type="button" class="admin-btn-sm" data-model="back">Costas</button>
+                    <button type="button" class="admin-btn-sm" data-model="leg">Coxa / Perna</button>
+                  </div>
+                </div>
+
+                <div class="ms-ctrl-group">
+                  <div class="ms-ctrl-label"><span>2. Desenho da Tatuagem (PNG ou Fundo Claro)</span></div>
+                  <input type="file" id="tryon-design-file" accept="image/*" class="form-control" style="padding: 0.45rem;">
+                </div>
+
+                <div class="ms-ctrl-group">
+                  <div class="ms-ctrl-label">
+                    <span>Tamanho</span>
+                    <strong id="tryon-scale-val">45%</strong>
+                  </div>
+                  <input type="range" id="tryon-scale-range" min="10" max="120" step="1" value="45">
+                </div>
+
+                <div class="ms-ctrl-group">
+                  <div class="ms-ctrl-label">
+                    <span>Rotação</span>
+                    <strong id="tryon-rot-val">0°</strong>
+                  </div>
+                  <input type="range" id="tryon-rot-range" min="-180" max="180" step="1" value="0">
+                </div>
+
+                <div class="ms-ctrl-group">
+                  <div class="ms-ctrl-label">
+                    <span>Opacidade / Intensidade</span>
+                    <strong id="tryon-opacity-val">88%</strong>
+                  </div>
+                  <input type="range" id="tryon-opacity-range" min="20" max="100" step="1" value="88">
+                </div>
+
+                <div class="ms-ctrl-group">
+                  <div class="ms-ctrl-label">
+                    <span>Perspetiva / Curvatura</span>
+                    <strong id="tryon-curve-val">0°</strong>
+                  </div>
+                  <input type="range" id="tryon-curve-range" min="-35" max="35" step="1" value="0">
+                </div>
+
+                <div class="ms-ctrl-group">
+                  <div class="ms-ctrl-label"><span>Acabamento na Pele</span></div>
+                  <div class="ms-quick-row" id="tryon-finish-row">
+                    <button type="button" class="admin-btn-sm active" data-finish="fresh">Tinta Fresca</button>
+                    <button type="button" class="admin-btn-sm" data-finish="healed">Cicatrizado</button>
+                  </div>
+                </div>
+
+                <div class="ms-ctrl-group" style="border-top: 1px solid var(--border-subtle); padding-top: 0.85rem;">
+                  <div class="ms-quick-row">
+                    <button type="button" id="tryon-download-btn" class="btn-primary" style="font-size: 0.74rem; padding: 0.6rem 1rem;">Descarregar Simulação (.png)</button>
+                    <button type="button" id="tryon-save-lib-btn" class="btn-outline" style="font-size: 0.74rem; padding: 0.6rem 0.9rem;">Guardar na Biblioteca</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <!-- TAB: SETTINGS -->
@@ -664,5 +840,6 @@
   </div>
 
   <script src="js/admin.js"></script>
+  <script src="js/admin-tools.js"></script>
 </body>
 </html>
