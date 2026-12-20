@@ -204,10 +204,7 @@ function seedIfEmpty() {
     'about_text',
     'A Magna Carta é um estúdio profissional de tatuagens fundado em 2023.\n\nMergulhamos na individualidade artística e na procura pela excelência.\nAcreditamos que uma tatuagem não é apenas um desenho na pele, mas uma expressão que fala sobre nós.\nO nosso compromisso é dar vida à tua ideia e entregar-te a melhor tattoo possível.\n\nVamos falar sobre a tua próxima tattoo!'
   );
-  setSettingIfMissing(
-    'about_photo',
-    'https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=1200&q=80'
-  );
+  setSettingIfMissing('about_photo', '');
   setSettingIfMissing('admin_username', 'admin');
   setSettingIfMissing('admin_password_hash', hashPassword(process.env.ADMIN_PASSWORD || 'magnacarta2026'));
 
@@ -257,95 +254,6 @@ function seedIfEmpty() {
     }
   }
 
-  const mediaCount = db.prepare('SELECT COUNT(*) AS c FROM media').get().c;
-  if (mediaCount === 0) {
-    const insertMedia = db.prepare(`
-      INSERT INTO media (
-        url, media_type, poster_url, title_phrase, style, artist_id,
-        show_carousel, show_gallery, show_artist_profile, active, sort_order
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `);
-
-    const initialMedia = [
-      {
-        url: 'https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=1600&q=85',
-        title_phrase: 'Precisão Anatómica. Arte na Pele.',
-        style: 'Black & Grey',
-        artist_id: 'suarez',
-        show_carousel: 1,
-        show_gallery: 1,
-        show_artist_profile: 1,
-        sort_order: 1
-      },
-      {
-        url: 'https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?auto=format&fit=crop&w=1600&q=85',
-        title_phrase: 'Traço Cirúrgico & Fine Line de Galeria.',
-        style: 'Fine Line',
-        artist_id: 'cat',
-        show_carousel: 1,
-        show_gallery: 1,
-        show_artist_profile: 1,
-        sort_order: 2
-      },
-      {
-        url: 'https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=1600&q=85',
-        title_phrase: 'Cada Obra é Pensada para a Eternidade.',
-        style: 'Micro-Realismo',
-        artist_id: 'suarez',
-        show_carousel: 1,
-        show_gallery: 1,
-        show_artist_profile: 1,
-        sort_order: 3
-      },
-      {
-        url: 'https://images.unsplash.com/photo-1562962230-16e4623d36e6?auto=format&fit=crop&w=1200&q=80',
-        title_phrase: 'Retrato Realista Sombreado',
-        style: 'Micro-Realismo',
-        artist_id: 'ferraz',
-        show_carousel: 0,
-        show_gallery: 1,
-        show_artist_profile: 1,
-        sort_order: 4
-      },
-      {
-        url: 'https://images.unsplash.com/photo-1542856391-010fb87dcfed?auto=format&fit=crop&w=1200&q=80',
-        title_phrase: 'Composição Botânica & Orgânica',
-        style: 'Botânica & Floral',
-        artist_id: 'patricia',
-        show_carousel: 0,
-        show_gallery: 1,
-        show_artist_profile: 1,
-        sort_order: 5
-      },
-      {
-        url: 'https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=1000&q=80',
-        title_phrase: 'Blackwork Neoclássico',
-        style: 'Blackwork',
-        artist_id: 'marta',
-        show_carousel: 0,
-        show_gallery: 1,
-        show_artist_profile: 1,
-        sort_order: 6
-      }
-    ];
-
-    initialMedia.forEach((m) => {
-      insertMedia.run(
-        m.url,
-        'image',
-        '',
-        m.title_phrase,
-        m.style,
-        m.artist_id,
-        m.show_carousel,
-        m.show_gallery,
-        m.show_artist_profile,
-        1,
-        m.sort_order
-      );
-    });
-  }
-
   const testimonialCount = db.prepare('SELECT COUNT(*) AS c FROM testimonials').get().c;
   if (testimonialCount === 0) {
     const insertTestimonial = db.prepare(`
@@ -353,7 +261,7 @@ function seedIfEmpty() {
       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     `);
     insertTestimonial.run(
-      'https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=800&q=80',
+      '',
       'Precisão além do imaginado',
       '"Desde a primeira consulta senti um cuidado absoluto com a anatomia do braço. O detalhe do micro-realismo superou todas as expectativas."',
       'Diogo M.',
@@ -363,7 +271,7 @@ function seedIfEmpty() {
       1
     );
     insertTestimonial.run(
-      'https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?auto=format&fit=crop&w=800&q=80',
+      '',
       'Traço fino e ambiente sereno',
       '"Um espaço que parece uma galeria de arte privada. A equipa transmitiu-me tranquilidade do início ao fim e a cicatrização foi impecável."',
       'Inês S.',
@@ -373,7 +281,7 @@ function seedIfEmpty() {
       2
     );
     insertTestimonial.run(
-      'https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=800&q=80',
+      '',
       'Blackwork com alma neoclássica',
       '"Viajei de propósito até ao Parque das Nações para este projeto e voltaria sem hesitar. Profissionalismo raro em cada detalhe."',
       'Rafael C.',
@@ -446,28 +354,6 @@ function seedIfEmpty() {
       existingCarouselMedia.forEach((m, idx) => {
         insertSlide.run(m.url, m.media_type || 'image', m.title_phrase || '', m.active ?? 1, m.sort_order ?? idx + 1);
       });
-    } else {
-      insertSlide.run(
-        'https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=1600&q=85',
-        'image',
-        'Precisão Anatómica. Arte na Pele.',
-        1,
-        1
-      );
-      insertSlide.run(
-        'https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?auto=format&fit=crop&w=1600&q=85',
-        'image',
-        'Traço Cirúrgico & Fine Line de Galeria.',
-        1,
-        2
-      );
-      insertSlide.run(
-        'https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=1600&q=85',
-        'image',
-        'Cada Obra é Pensada para a Eternidade.',
-        1,
-        3
-      );
     }
   }
 }

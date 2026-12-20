@@ -80,14 +80,27 @@ function applyWhatsAppLinks() {
   });
 }
 
+const DEFAULT_LOGO_FALLBACK = 'assets/images/logo_horizontal_light.png';
+
 function applyAboutText() {
   const el = document.getElementById('about-us-text');
   if (el && siteState.settings && siteState.settings.about_text) {
     el.textContent = siteState.settings.about_text;
   }
   const photoEl = document.getElementById('about-us-photo');
-  if (photoEl && siteState.settings && siteState.settings.about_photo) {
-    photoEl.src = siteState.settings.about_photo;
+  const frameEl = photoEl ? photoEl.closest('.about-photo-frame') : null;
+  const gridEl = frameEl ? frameEl.closest('.about-grid') : null;
+  const photoUrl = siteState.settings && siteState.settings.about_photo ? siteState.settings.about_photo.trim() : '';
+  if (frameEl) frameEl.style.display = '';
+  if (gridEl) gridEl.style.gridTemplateColumns = '';
+  if (photoEl) {
+    if (photoUrl) {
+      photoEl.src = photoUrl;
+      photoEl.classList.remove('logo-fallback-img');
+    } else {
+      photoEl.src = DEFAULT_LOGO_FALLBACK;
+      photoEl.classList.add('logo-fallback-img');
+    }
   }
 }
 
@@ -159,8 +172,8 @@ function renderHeroCarousel() {
       ? siteState.carousel
       : [
           {
-            url: 'https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=1600&q=85',
-            media_type: 'image',
+            url: DEFAULT_LOGO_FALLBACK,
+            media_type: 'logo_fallback',
             phrase: 'Precisão Anatómica. Arte na Pele.'
           }
         ];
@@ -169,11 +182,13 @@ function renderHeroCarousel() {
     .map((s, idx) => {
       const pos = ['left', 'right', 'top', 'bottom'].includes(s.phrase_position) ? s.phrase_position : 'bottom';
       const mediaHtml =
-        s.media_type === 'video'
-          ? `<video class="hero-slide-media" src="${s.url}" poster="${s.poster_url || ''}" autoplay muted playsinline ${slides.length === 1 ? 'loop' : ''} preload="auto"></video>`
-          : s.mobile_url
-            ? `<picture><source media="(max-aspect-ratio: 1/1)" srcset="${s.mobile_url}"><img class="hero-slide-media" src="${s.url}" alt="${s.phrase || 'Magna Carta Tattoo'}" loading="${idx === 0 ? 'eager' : 'lazy'}"></picture>`
-            : `<img class="hero-slide-media" src="${s.url}" alt="${s.phrase || 'Magna Carta Tattoo'}" loading="${idx === 0 ? 'eager' : 'lazy'}">`;
+        s.media_type === 'logo_fallback' || !s.url
+          ? `<img class="hero-slide-media logo-fallback-img" src="${DEFAULT_LOGO_FALLBACK}" alt="Magna Carta Tattoo">`
+          : s.media_type === 'video'
+            ? `<video class="hero-slide-media" src="${s.url}" poster="${s.poster_url || ''}" autoplay muted playsinline ${slides.length === 1 ? 'loop' : ''} preload="auto"></video>`
+            : s.mobile_url
+              ? `<picture><source media="(max-aspect-ratio: 1/1)" srcset="${s.mobile_url}"><img class="hero-slide-media" src="${s.url}" alt="${s.phrase || 'Magna Carta Tattoo'}" loading="${idx === 0 ? 'eager' : 'lazy'}"></picture>`
+              : `<img class="hero-slide-media" src="${s.url}" alt="${s.phrase || 'Magna Carta Tattoo'}" loading="${idx === 0 ? 'eager' : 'lazy'}">`;
       return `
     <div class="hero-slide hero-phrase-pos--${pos} ${s.media_type === 'video' ? 'hero-slide--video' : ''} ${idx === 0 ? 'active' : ''}" data-slide="${idx}">
       ${mediaHtml}
@@ -367,7 +382,7 @@ function renderHighlights() {
       (item) => `
     <article class="highlight-card">
       <div class="highlight-image-box">
-        <img src="${item.image}" alt="${item.title}" loading="lazy">
+        <img class="${item.image ? '' : 'logo-fallback-img'}" src="${item.image || DEFAULT_LOGO_FALLBACK}" alt="${item.title}" loading="lazy">
       </div>
       <div class="highlight-content">
         <div>
@@ -397,11 +412,9 @@ function renderTestimonials() {
     .map(
       (t) => `
     <article class="testimonial-card">
-      ${
-        t.photo_url
-          ? `<div class="testimonial-photo-wrap"><img src="${t.photo_url}" alt="${t.title}" loading="lazy"></div>`
-          : ''
-      }
+      <div class="testimonial-photo-wrap">
+        <img class="${t.photo_url ? '' : 'logo-fallback-img'}" src="${t.photo_url || DEFAULT_LOGO_FALLBACK}" alt="${t.title}" loading="lazy">
+      </div>
       <div class="testimonial-body">
         <div>
           <h3 class="testimonial-title">${t.title}</h3>

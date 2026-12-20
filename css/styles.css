@@ -1409,6 +1409,22 @@ textarea.form-control {
   z-index: 1;
 }
 
+.logo-fallback-img {
+  object-fit: contain !important;
+  background: #0c0c0e;
+  padding: 2.25rem;
+  opacity: 0.72;
+}
+
+.hero-slide-media.logo-fallback-img {
+  max-width: 440px;
+  max-height: 180px;
+  margin: auto;
+  padding: 1.5rem;
+  background: transparent;
+  opacity: 0.24;
+}
+
 @media (max-aspect-ratio: 1/1) {
   video.hero-slide-media {
     object-position: 68% center;

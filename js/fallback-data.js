@@ -20,23 +20,7 @@ window.MAGNA_FALLBACK_ARTISTS = [
       "style_core": "Micro-Realismo & Black & Grey de Galeria",
       "avg_session": "Sessões de 3h a 6h"
     },
-    "portfolio": [
-      {
-        "title": "Escultura Clássica & Chiaroscuro",
-        "category": "Black & Grey",
-        "image": "https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        "title": "Retrato Realista Sombreado",
-        "category": "Micro-Realismo",
-        "image": "https://images.unsplash.com/photo-1562962230-16e4623d36e6?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        "title": "Composição Mitológica",
-        "category": "Neoclássico",
-        "image": "https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=800&q=80"
-      }
-    ]
+    "portfolio": []
   },
   {
     "id": "cat",
@@ -58,23 +42,7 @@ window.MAGNA_FALLBACK_ARTISTS = [
       "style_core": "Fine Line & Botânica de Precisão",
       "avg_session": "Sessões de 2h a 4h"
     },
-    "portfolio": [
-      {
-        "title": "Ramo Botânico & Geometria Delicada",
-        "category": "Fine Line",
-        "image": "https://images.unsplash.com/photo-1590246814883-578336d39695?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        "title": "Gravura Floral de Precisão",
-        "category": "Botânica",
-        "image": "https://images.unsplash.com/photo-1542382257-80dedb725088?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        "title": "Micro-Ilustração Anatómica",
-        "category": "Micro-Tattoo",
-        "image": "https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?auto=format&fit=crop&w=800&q=80"
-      }
-    ]
+    "portfolio": []
   },
   {
     "id": "patricia",
@@ -96,23 +64,7 @@ window.MAGNA_FALLBACK_ARTISTS = [
       "style_core": "Ornamental Sagrado & Blackwork",
       "avg_session": "Sessões de 3h a 5h"
     },
-    "portfolio": [
-      {
-        "title": "Composição Ornamental Antebraço",
-        "category": "Ornamental",
-        "image": "https://images.unsplash.com/photo-1560707303-4e980ce876ad?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        "title": "Padrão Geométrico & Dotwork",
-        "category": "Blackwork",
-        "image": "https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        "title": "Mandala de Alta Densidade",
-        "category": "Geometria",
-        "image": "https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=800&q=80"
-      }
-    ]
+    "portfolio": []
   },
   {
     "id": "marta",
@@ -134,23 +86,7 @@ window.MAGNA_FALLBACK_ARTISTS = [
       "style_core": "Neo Tradicional & Cor Sólida",
       "avg_session": "Sessões de 3h a 6h"
     },
-    "portfolio": [
-      {
-        "title": "Peça Neo Tradicional Figurativa",
-        "category": "Neo Tradicional",
-        "image": "https://images.unsplash.com/photo-1565058379802-dd1020299f2b?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        "title": "Composição Floral em Cores Vivas",
-        "category": "Color Tattoo",
-        "image": "https://images.unsplash.com/photo-1542382257-80dedb725088?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        "title": "Ilustração Estilizada de Alto Contraste",
-        "category": "Ilustração",
-        "image": "https://images.unsplash.com/photo-1590246814883-578336d39695?auto=format&fit=crop&w=800&q=80"
-      }
-    ]
+    "portfolio": []
   },
   {
     "id": "ferraz",
@@ -172,23 +108,7 @@ window.MAGNA_FALLBACK_ARTISTS = [
       "style_core": "Dark Lettering & Black & Grey",
       "avg_session": "Sessões de 3h a 7h"
     },
-    "portfolio": [
-      {
-        "title": "Caligrafia Gótica & Chicano Peito",
-        "category": "Lettering",
-        "image": "https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        "title": "Lettering Customizado Antebraço",
-        "category": "Dark Lettering",
-        "image": "https://images.unsplash.com/photo-1562962230-16e4623d36e6?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        "title": "Composição de Grande Escala Costas",
-        "category": "Black & Grey",
-        "image": "https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=800&q=80"
-      }
-    ]
+    "portfolio": []
   }
 ];
 
@@ -200,7 +120,7 @@ window.MAGNA_FALLBACK_HIGHLIGHTS = [
     "dates": "15 a 28 de Novembro 2026",
     "category": "Micro-Realismo Anatómico & Escultura Clássica",
     "description": "Mestre internacional de micro-realismo e chiaroscuro greco-romano. Residência exclusiva de apenas 2 semanas na Magna Carta Tattoo Lisboa.",
-    "image": "https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=1200&q=80",
+    "image": "",
     "slots_left": "3 Vagas Restantes",
     "cta_text": "Candidatura a Vaga Privada",
     "cta_link": "#orcamento",
