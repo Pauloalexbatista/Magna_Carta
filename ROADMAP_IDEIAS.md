@@ -33,3 +33,23 @@ Ferramenta de consulta e pré-visualização para ajudar o cliente a imaginar co
   - Opcional: filtro suave de tom "cicatrizado" vs "tinta fresca" e comparação antes/depois.
 - **Partilha**: guardar/descarregar a pré-visualização para enviar ao cliente ou anexar diretamente ao pedido de orçamento no Backoffice.
 - *(Fase futura opcional)*: versão simplificada pública para os clientes experimentarem no próprio site e enviarem a simulação junto com o pedido de orçamento.
+
+---
+
+## 3. Caixa de Texto Livre & WYSIWYG no Editor do Carrossel (`/admin`)
+
+Evolução do editor de enquadramento do Carrossel Inicial para substituir as 4 zonas fixas por uma experiência fiel ao ecrã final:
+
+- **Caixa única arrastável e redimensionável**: poder arrastar a caixa da frase para qualquer ponto do ecrã e ajustar largura/altura com pegas nos cantos/bordas (independente para **Computador 16:9** e **Telemóvel 4:5**).
+- **Pré-visualização 100% fiel (WYSIWYG)**: mostrar o texto exatamente como fica no site público — com quebra de linha real, escala exata da fonte e sombra de leitura aplicada na zona da caixa, em vez de espremer numa linha só.
+- **Controlos completos de tipografia**:
+  - **Alinhamento horizontal**: Esquerda, Centro, Direita, Justificado.
+  - **Alinhamento vertical**: Cima, Centro, Baixo.
+  - **Tipo de letra**: escolha entre as fontes do estúdio (Editorial *Cormorant Garamond*, Display *Cinzel*, Sans *Inter*, etc.) e tamanho.
+
+---
+
+## 4. Corrigir Largura / Overflow Horizontal no Telemóvel
+
+- **Problema observado na captura de telemóvel (`magnacartatattoo.com`):** existe algum elemento na página mais largo que o ecrã do telemóvel, o que força o browser a fazer zoom out para mostrar o cabeçalho completo e deixa uma margem creme vazia à direita do carrossel e do texto "Sobre Nós".
+- **A fazer:** identificar o elemento que ultrapassa `100vw` no mobile (header/nav, grid ou secção abaixo), garantir `max-width: 100%` / `overflow-x: clip` sem cortes e validar num ecrã `390×844`.

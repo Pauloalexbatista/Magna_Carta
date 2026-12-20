@@ -548,7 +548,7 @@ app.post('/api/admin/carousel', requireAdmin, (req, res) => {
       String(b.phrase || '').trim(),
       String(b.original_url || '').trim(),
       String(b.mobile_url || '').trim(),
-      ['left', 'right', 'top', 'bottom'].includes(b.phrase_position) ? b.phrase_position : 'bottom',
+      ['left', 'right', 'top', 'bottom', 'custom'].includes(b.phrase_position) ? b.phrase_position : 'bottom',
       cropJson,
       b.active !== false ? 1 : 0,
       Number(b.sort_order || 0)
@@ -562,7 +562,7 @@ app.put('/api/admin/carousel/:id', requireAdmin, (req, res) => {
     ? serializeCropData(b.crop_data ?? b.crop_data_json)
     : null;
   const phrasePos = b.phrase_position !== undefined
-    ? (['left', 'right', 'top', 'bottom'].includes(b.phrase_position) ? b.phrase_position : 'bottom')
+    ? (['left', 'right', 'top', 'bottom', 'custom'].includes(b.phrase_position) ? b.phrase_position : 'bottom')
     : null;
   db.prepare(
     `UPDATE carousel_slides SET

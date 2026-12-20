@@ -522,9 +522,157 @@
 
 .ms-canvas-stage canvas {
   display: block;
-  max-width: 100%;
-  max-height: 420px;
+  width: 100%;
+  height: 100%;
+}
+
+.ms-phrase-top-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.ms-active-top-check {
+  padding-bottom: 0.65rem;
+  white-space: nowrap;
+}
+
+.ms-wysiwyg-frame {
+  position: relative;
+  background: #050506;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+.ms-wysiwyg-frame.ratio-desktop {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 410px;
+}
+
+.ms-wysiwyg-frame.ratio-mobile {
+  height: 400px;
+  max-height: 100%;
+  aspect-ratio: 4 / 5;
+}
+
+.ms-text-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.ms-text-overlay::after {
+  content: '';
+  position: absolute;
+  top: 4%;
+  bottom: 4%;
+  left: 3%;
+  right: 3%;
+  border: 1px dotted rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+}
+
+.ms-text-box {
+  position: absolute;
+  pointer-events: auto;
+  cursor: move;
+  display: flex;
+  flex-direction: column;
+  padding: 1.8cqw 2.2cqw;
+  border: 1.5px dashed rgba(200, 164, 100, 0.85);
+  background: radial-gradient(ellipse at center, rgba(10, 10, 12, 0.62) 0%, rgba(10, 10, 12, 0.25) 65%, rgba(10, 10, 12, 0) 95%);
+  user-select: none;
+  touch-action: none;
+}
+
+.ms-text-box.v-top { justify-content: flex-start; }
+.ms-text-box.v-center { justify-content: center; }
+.ms-text-box.v-bottom { justify-content: flex-end; }
+
+.ms-text-box .hero-custom-phrase {
+  margin: 0;
+  pointer-events: none;
+}
+
+.ms-wysiwyg-frame.ratio-mobile .hero-custom-phrase {
+  font-size: calc(6.8cqw * var(--phrase-scale, 1));
+}
+
+.ms-tb-handle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #c8a464;
+  border: 1px solid #111112;
+  z-index: 2;
+}
+
+.ms-tb-handle.nw { top: -5px; left: -5px; cursor: nwse-resize; }
+.ms-tb-handle.ne { top: -5px; right: -5px; cursor: nesw-resize; }
+.ms-tb-handle.sw { bottom: -5px; left: -5px; cursor: nesw-resize; }
+.ms-tb-handle.se { bottom: -5px; right: -5px; cursor: nwse-resize; }
+.ms-tb-handle.n  { top: -5px; left: 50%; transform: translateX(-50%); cursor: ns-resize; }
+.ms-tb-handle.s  { bottom: -5px; left: 50%; transform: translateX(-50%); cursor: ns-resize; }
+.ms-tb-handle.w  { top: 50%; left: -5px; transform: translateY(-50%); cursor: ew-resize; }
+.ms-tb-handle.e  { top: 50%; right: -5px; transform: translateY(-50%); cursor: ew-resize; }
+
+.ms-text-controls-bar {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.9rem;
+  align-items: end;
+}
+
+.ms-color-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.ms-color-swatch {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.ms-color-swatch.active {
+  border: 2px solid var(--accent-gold);
+  transform: scale(1.1);
+}
+
+.ms-color-picker {
+  width: 28px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  cursor: pointer;
+}
+
+.ms-text-controls-bar .admin-btn-sm.active {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  background: rgba(200, 164, 100, 0.14);
+}
+
+@media (max-width: 1024px) {
+  .ms-text-controls-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .ms-empty-stage {
@@ -600,7 +748,8 @@
 .ms-video-preview-wrap {
   background: #050506;
   border: 1px solid var(--border-strong);
-  aspect-ratio: 16 / 9;
+  min-height: 300px;
+  max-height: 440px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -610,7 +759,7 @@
 .ms-video-preview-wrap video {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .ms-video-meta {

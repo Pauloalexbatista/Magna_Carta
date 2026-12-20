@@ -3,7 +3,7 @@
    Inspired by Haute Horlogerie, Swiss Art Monographs & Antique European Ateliers
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bebas+Neue&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=UnifrakturMaguntia&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
 
 :root {
@@ -64,6 +64,8 @@ body.light-theme {
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -74,7 +76,16 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.4s ease, color 0.4s ease;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+main,
+.section-editorial,
+.quote-section,
+.footer-editorial {
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 /* Typography Utilities */
@@ -109,6 +120,7 @@ a {
 
 /* Layout Containers */
 .container {
+  width: 100%;
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 2rem;
@@ -1073,6 +1085,9 @@ body.light-theme .logo-for-light {
 }
 
 .form-control {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   background: var(--bg-canvas);
   border: 1px solid var(--border-strong);
   color: var(--text-primary);
@@ -1374,6 +1389,7 @@ textarea.form-control {
   display: flex;
   align-items: flex-end;
   background: #050506;
+  container-type: inline-size;
 }
 
 .hero-slide.active {
@@ -1386,6 +1402,7 @@ textarea.form-control {
 .hero-slide-content {
   position: relative;
   z-index: 3;
+  width: 100%;
   padding-bottom: 5rem;
   padding-top: 3rem;
   max-width: 900px;
@@ -1450,6 +1467,7 @@ textarea.form-control {
   color: #F4F3F0;
   margin-bottom: 1rem;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+  overflow-wrap: break-word;
 }
 
 /* Adaptive Phrase Position Variants */
@@ -1529,6 +1547,90 @@ textarea.form-control {
   color: rgba(244, 243, 240, 0.88);
   margin-bottom: 1.5rem;
 }
+
+/* Custom Free-Positioned WYSIWYG Text Box */
+.hero-custom-textbox {
+  position: absolute;
+  z-index: 4;
+  left: var(--tb-x, 5%);
+  top: var(--tb-y, 66%);
+  width: var(--tb-w, 90%);
+  height: var(--tb-h, 24%);
+  text-align: var(--tb-halign, left);
+  display: flex;
+  flex-direction: column;
+  padding: 1.8cqw 2.2cqw;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+@media (max-aspect-ratio: 1/1), (max-width: 768px) {
+  .hero-custom-textbox {
+    left: var(--tb-mx, var(--tb-x, 6%));
+    top: var(--tb-my, var(--tb-y, 62%));
+    width: var(--tb-mw, var(--tb-w, 88%));
+    height: var(--tb-mh, var(--tb-h, 26%));
+    text-align: var(--tb-mhalign, var(--tb-halign, left));
+  }
+  .hero-custom-textbox.mv-top { justify-content: flex-start; }
+  .hero-custom-textbox.mv-center { justify-content: center; }
+  .hero-custom-textbox.mv-bottom { justify-content: flex-end; }
+}
+
+.hero-slide.active .hero-custom-textbox {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.15s;
+}
+
+.hero-custom-textbox::before {
+  content: '';
+  position: absolute;
+  inset: -14%;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, rgba(10, 10, 12, 0.68) 0%, rgba(10, 10, 12, 0.32) 55%, rgba(10, 10, 12, 0) 80%);
+  pointer-events: none;
+}
+
+.hero-custom-textbox.v-top { justify-content: flex-start; }
+.hero-custom-textbox.v-center { justify-content: center; }
+.hero-custom-textbox.v-bottom { justify-content: flex-end; }
+
+.hero-custom-phrase {
+  margin: 0;
+  padding: 0.12em 0.08em;
+  color: var(--tb-color, #F4F3F0);
+  line-height: 1.18;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  font-size: calc(4.1cqw * var(--phrase-scale, 1));
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+@media (max-aspect-ratio: 1/1), (max-width: 768px) {
+  .hero-custom-phrase {
+    font-size: calc(6.8cqw * var(--phrase-mscale, var(--phrase-scale, 1)));
+  }
+}
+
+.hero-custom-phrase.font-editorial { font-family: 'Bodoni Moda', 'Playfair Display', serif; }
+.hero-custom-phrase.font-cormorant { font-family: 'Cormorant Garamond', Georgia, serif; }
+.hero-custom-phrase.font-playfair { font-family: 'Playfair Display', Georgia, serif; }
+.hero-custom-phrase.font-lora { font-family: 'Lora', Georgia, serif; }
+.hero-custom-phrase.font-libre { font-family: 'Libre Baskerville', Georgia, serif; }
+.hero-custom-phrase.font-cinzel { font-family: 'Cinzel', Georgia, serif; letter-spacing: 0.04em; }
+.hero-custom-phrase.font-cinzel-dec { font-family: 'Cinzel Decorative', Georgia, serif; letter-spacing: 0.04em; }
+.hero-custom-phrase.font-unifraktur { font-family: 'UnifrakturMaguntia', Georgia, serif; letter-spacing: 0.02em; }
+.hero-custom-phrase.font-great-vibes { font-family: 'Great Vibes', cursive; line-height: 1.18; letter-spacing: 0.01em; }
+.hero-custom-phrase.font-pinyon { font-family: 'Pinyon Script', cursive; line-height: 1.18; letter-spacing: 0.01em; }
+.hero-custom-phrase.font-alex-brush { font-family: 'Alex Brush', cursive; line-height: 1.18; letter-spacing: 0.01em; }
+.hero-custom-phrase.font-inter { font-family: 'Inter', -apple-system, sans-serif; font-weight: 300; letter-spacing: -0.02em; }
+.hero-custom-phrase.font-montserrat { font-family: 'Montserrat', sans-serif; font-weight: 300; letter-spacing: 0.04em; }
+.hero-custom-phrase.font-bebas { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.06em; line-height: 1.02; }
 
 /* Keep hero overlay controls high-contrast in both Dark and Light themes */
 .hero-slide-content .hero-meta-badge {
@@ -2046,6 +2148,18 @@ textarea.form-control {
     width: 50px;
     height: 50px;
   }
+}
+
+/* Prevent CSS Grid tracks from expanding past viewport on mobile */
+.about-split-grid > *,
+.artists-grid > *,
+.gallery-works-grid > *,
+.testimonials-grid > *,
+.form-grid > *,
+.footer-grid > *,
+.highlight-card > *,
+.section-head > * {
+  min-width: 0;
 }
 
 /* ========================================== */

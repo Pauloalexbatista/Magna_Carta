@@ -433,6 +433,14 @@
 
         <!-- CAROUSEL EDITOR SECTION -->
         <div id="ms-carousel-section" class="ms-section">
+          <div class="ms-phrase-top-bar">
+            <div class="form-group" style="margin-bottom: 0; flex: 1;">
+              <label class="form-label" for="ms-carousel-phrase">Frase no Carrossel (opcional)</label>
+              <input type="text" id="ms-carousel-phrase" class="form-control" placeholder="Ex: Precisão Anatómica. Arte na Pele.">
+            </div>
+            <label class="admin-check ms-active-top-check"><input type="checkbox" id="ms-carousel-active"> Activo no Carrossel</label>
+          </div>
+
           <div id="ms-image-editor" class="ms-editor-grid">
             <div class="ms-stage-col">
               <div class="ms-stage-toolbar">
@@ -441,11 +449,26 @@
                   <button type="button" class="ms-tab-btn" data-device="mobile">Telemóvel (4:5)</button>
                 </div>
                 <button type="button" id="ms-reset-mobile-btn" class="admin-btn-sm" style="display: none;">Auto-ajustar Telemóvel</button>
-                <span class="ms-hint-text">Arraste para mover • Roda do rato para zoom</span>
+                <span class="ms-hint-text">Arraste a imagem ou a caixa de texto</span>
               </div>
 
               <div class="ms-canvas-stage" id="ms-canvas-stage">
-                <canvas id="ms-canvas"></canvas>
+                <div class="ms-wysiwyg-frame ratio-desktop" id="ms-image-wysiwyg-frame">
+                  <canvas id="ms-canvas"></canvas>
+                  <div id="ms-text-overlay" class="ms-text-overlay">
+                    <div id="ms-text-box" class="ms-text-box v-center">
+                      <div id="ms-text-preview" class="hero-custom-phrase font-editorial"></div>
+                      <span class="ms-tb-handle nw" data-handle="nw"></span>
+                      <span class="ms-tb-handle n" data-handle="n"></span>
+                      <span class="ms-tb-handle ne" data-handle="ne"></span>
+                      <span class="ms-tb-handle e" data-handle="e"></span>
+                      <span class="ms-tb-handle se" data-handle="se"></span>
+                      <span class="ms-tb-handle s" data-handle="s"></span>
+                      <span class="ms-tb-handle sw" data-handle="sw"></span>
+                      <span class="ms-tb-handle w" data-handle="w"></span>
+                    </div>
+                  </div>
+                </div>
                 <div id="ms-empty-stage" class="ms-empty-stage">
                   <span class="material-symbols-outlined" style="font-size: 36px; opacity: 0.5;">crop_free</span>
                   <span>Escolha uma imagem ou cole um URL acima para enquadrar na moldura 16:9</span>
@@ -490,46 +513,108 @@
                   <button type="button" class="admin-btn-sm" data-fill="blur">Foto Desfocada</button>
                 </div>
               </div>
-
-              <div class="ms-ctrl-group">
-                <div class="ms-ctrl-label"><span>Zona da Frase no Ecrã</span></div>
-                <div class="ms-pos-grid" id="ms-phrase-pos-grid">
-                  <button type="button" class="admin-btn-sm" data-pos="left">Metade Esquerda</button>
-                  <button type="button" class="admin-btn-sm" data-pos="right">Metade Direita</button>
-                  <button type="button" class="admin-btn-sm active" data-pos="bottom">Faixa em Baixo</button>
-                  <button type="button" class="admin-btn-sm" data-pos="top">Faixa em Cima</button>
-                </div>
-              </div>
             </div>
           </div>
 
           <!-- Video Sub-Editor -->
           <div id="ms-video-editor" class="ms-video-editor" style="display: none;">
-            <div class="ms-video-preview-wrap">
-              <video id="ms-video-preview" controls muted playsinline></video>
+            <div class="ms-stage-col">
+              <div class="ms-stage-toolbar">
+                <div class="ms-device-tabs">
+                  <button type="button" class="ms-tab-btn active" data-device="desktop">Computador (16:9)</button>
+                  <button type="button" class="ms-tab-btn" data-device="mobile">Telemóvel (4:5)</button>
+                </div>
+                <span class="ms-hint-text">Arraste e redimensione a caixa da frase sobre o vídeo</span>
+              </div>
+              <div class="ms-video-preview-wrap">
+                <div class="ms-wysiwyg-frame ratio-desktop" id="ms-video-wysiwyg-frame">
+                  <video id="ms-video-preview" controls muted playsinline></video>
+                </div>
+              </div>
             </div>
             <div class="ms-video-meta">
               <div id="ms-video-status" class="ms-video-status">A ler dimensões do vídeo...</div>
               <p class="ms-hint-text" style="margin: 0;">Para vídeos panorâmicos 16:9 a partir de pares Papel → Pele, pode usar o gerador <a href="webgl-morph-demo.html" target="_blank" style="color: var(--accent-gold); text-decoration: underline;">Lab · WebGL → Hero 16:9</a>.</p>
-              <div class="ms-ctrl-group" style="margin-top: 0.75rem;">
-                <div class="ms-ctrl-label"><span>Zona da Frase no Ecrã</span></div>
-                <div class="ms-pos-grid" id="ms-video-pos-grid">
-                  <button type="button" class="admin-btn-sm" data-pos="left">Metade Esquerda</button>
-                  <button type="button" class="admin-btn-sm" data-pos="right">Metade Direita</button>
-                  <button type="button" class="admin-btn-sm active" data-pos="bottom">Faixa em Baixo</button>
-                  <button type="button" class="admin-btn-sm" data-pos="top">Faixa em Cima</button>
-                </div>
-              </div>
             </div>
           </div>
 
-          <div class="admin-grid-form" style="margin-top: 1rem;">
-            <div class="form-group full-width">
-              <label class="form-label">Frase no Carrossel (opcional)</label>
-              <input type="text" id="ms-carousel-phrase" class="form-control" placeholder="Ex: Precisão Anatómica. Arte na Pele.">
+          <!-- Shared WYSIWYG Text Box & Typography Controls -->
+          <div id="ms-text-controls" class="ms-text-controls-bar">
+            <div class="ms-ctrl-group">
+              <div class="ms-ctrl-label"><span>Posição Rápida</span></div>
+              <div class="ms-quick-row" id="ms-phrase-pos-grid">
+                <button type="button" class="admin-btn-sm" data-pos="left">Esquerda</button>
+                <button type="button" class="admin-btn-sm" data-pos="right">Direita</button>
+                <button type="button" class="admin-btn-sm active" data-pos="bottom">Em Baixo</button>
+                <button type="button" class="admin-btn-sm" data-pos="top">Em Cima</button>
+              </div>
             </div>
-            <div class="form-group full-width">
-              <label class="admin-check"><input type="checkbox" id="ms-carousel-active"> Activo no Carrossel</label>
+
+            <div class="ms-ctrl-group">
+              <div class="ms-ctrl-label"><span>Alinhamento Horizontal</span></div>
+              <div class="ms-quick-row" id="ms-halign-row">
+                <button type="button" class="admin-btn-sm active" data-halign="left" title="Esquerda"><span class="material-symbols-outlined" style="font-size:16px;">format_align_left</span></button>
+                <button type="button" class="admin-btn-sm" data-halign="center" title="Centro"><span class="material-symbols-outlined" style="font-size:16px;">format_align_center</span></button>
+                <button type="button" class="admin-btn-sm" data-halign="right" title="Direita"><span class="material-symbols-outlined" style="font-size:16px;">format_align_right</span></button>
+                <button type="button" class="admin-btn-sm" data-halign="justify" title="Justificado"><span class="material-symbols-outlined" style="font-size:16px;">format_align_justify</span></button>
+              </div>
+            </div>
+
+            <div class="ms-ctrl-group">
+              <div class="ms-ctrl-label"><span>Alinhamento Vertical</span></div>
+              <div class="ms-quick-row" id="ms-valign-row">
+                <button type="button" class="admin-btn-sm" data-valign="top" title="Cima"><span class="material-symbols-outlined" style="font-size:16px;">vertical_align_top</span></button>
+                <button type="button" class="admin-btn-sm active" data-valign="center" title="Centro"><span class="material-symbols-outlined" style="font-size:16px;">vertical_align_center</span></button>
+                <button type="button" class="admin-btn-sm" data-valign="bottom" title="Baixo"><span class="material-symbols-outlined" style="font-size:16px;">vertical_align_bottom</span></button>
+              </div>
+            </div>
+
+            <div class="ms-ctrl-group">
+              <div class="ms-ctrl-label"><span>Tipo de Letra</span></div>
+              <select id="ms-font-family" class="form-control" style="padding: 0.45rem 0.65rem; font-size: 0.82rem;">
+                <optgroup label="Editorial &amp; Serifas">
+                  <option value="editorial">Bodoni Moda (Padrão)</option>
+                  <option value="cormorant">Cormorant Garamond</option>
+                  <option value="playfair">Playfair Display</option>
+                  <option value="lora">Lora</option>
+                  <option value="libre">Libre Baskerville</option>
+                </optgroup>
+                <optgroup label="Display &amp; Gótico">
+                  <option value="cinzel">Cinzel (Display)</option>
+                  <option value="cinzel-dec">Cinzel Decorative</option>
+                  <option value="unifraktur">Unifraktur (Gótico)</option>
+                  <option value="bebas">Bebas Neue</option>
+                </optgroup>
+                <optgroup label="Caligrafia &amp; Script">
+                  <option value="great-vibes">Great Vibes</option>
+                  <option value="pinyon">Pinyon Script</option>
+                  <option value="alex-brush">Alex Brush</option>
+                </optgroup>
+                <optgroup label="Minimalista &amp; Sans">
+                  <option value="inter">Inter</option>
+                  <option value="montserrat">Montserrat</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="ms-ctrl-group">
+              <div class="ms-ctrl-label">
+                <span>Tamanho da Letra</span>
+                <strong id="ms-font-size-val">100%</strong>
+              </div>
+              <input type="range" id="ms-font-size-range" min="60" max="160" step="5" value="100">
+            </div>
+
+            <div class="ms-ctrl-group">
+              <div class="ms-ctrl-label"><span>Cor da Letra</span></div>
+              <div class="ms-color-row" id="ms-color-swatches">
+                <button type="button" class="ms-color-swatch active" data-color="#f4f3f0" style="background:#f4f3f0;" title="Marfim"></button>
+                <button type="button" class="ms-color-swatch" data-color="#d2c4b7" style="background:#d2c4b7;" title="Champagne"></button>
+                <button type="button" class="ms-color-swatch" data-color="#c8a464" style="background:#c8a464;" title="Ouro"></button>
+                <button type="button" class="ms-color-swatch" data-color="#ffffff" style="background:#ffffff;" title="Branco"></button>
+                <button type="button" class="ms-color-swatch" data-color="#111112" style="background:#111112;" title="Preto"></button>
+                <input type="color" id="ms-text-color" class="ms-color-picker" value="#f4f3f0" title="Escolher cor personalizada">
+              </div>
             </div>
           </div>
         </div>

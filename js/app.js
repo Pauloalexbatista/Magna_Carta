@@ -180,7 +180,8 @@ function renderHeroCarousel() {
 
   track.innerHTML = slides
     .map((s, idx) => {
-      const pos = ['left', 'right', 'top', 'bottom'].includes(s.phrase_position) ? s.phrase_position : 'bottom';
+      const pos = ['left', 'right', 'top', 'bottom', 'custom'].includes(s.phrase_position) ? s.phrase_position : 'bottom';
+      const tb = s.crop_data && s.crop_data.textBox ? s.crop_data.textBox : null;
       const mediaHtml =
         s.media_type === 'logo_fallback' || !s.url
           ? `<img class="hero-slide-media logo-fallback-img" src="${DEFAULT_LOGO_FALLBACK}" alt="Magna Carta Tattoo">`
@@ -189,13 +190,44 @@ function renderHeroCarousel() {
             : s.mobile_url
               ? `<picture><source media="(max-aspect-ratio: 1/1)" srcset="${s.mobile_url}"><img class="hero-slide-media" src="${s.url}" alt="${s.phrase || 'Magna Carta Tattoo'}" loading="${idx === 0 ? 'eager' : 'lazy'}"></picture>`
               : `<img class="hero-slide-media" src="${s.url}" alt="${s.phrase || 'Magna Carta Tattoo'}" loading="${idx === 0 ? 'eager' : 'lazy'}">`;
+
+      let phraseHtml = '';
+      if (s.phrase && tb && tb.desktop) {
+        const d = tb.desktop;
+        const m = tb.mobile || d;
+        const validV = ['top', 'center', 'bottom'];
+        const validH = ['left', 'center', 'right', 'justify'];
+        const dVAlign = validV.includes(d.vAlign) ? d.vAlign : (validV.includes(tb.vAlign) ? tb.vAlign : 'center');
+        const mVAlign = validV.includes(m.vAlign) ? m.vAlign : dVAlign;
+        const dHAlign = validH.includes(d.hAlign) ? d.hAlign : (validH.includes(tb.hAlign) ? tb.hAlign : 'left');
+        const mHAlign = validH.includes(m.hAlign) ? m.hAlign : dHAlign;
+        const allowedFonts = [
+          'editorial', 'cormorant', 'playfair', 'lora', 'libre',
+          'cinzel', 'cinzel-dec', 'unifraktur', 'bebas',
+          'great-vibes', 'pinyon', 'alex-brush',
+          'inter', 'montserrat'
+        ];
+        const font = allowedFonts.includes(tb.fontFamily) ? tb.fontFamily : 'editorial';
+        const color = /^#[0-9a-f]{3,8}$/i.test(tb.textColor || '') ? tb.textColor : '#f4f3f0';
+        const dScale = Math.max(0.5, Math.min(2, (Number(d.fontSize ?? tb.fontSize) || 100) / 100));
+        const mScale = Math.max(0.5, Math.min(2, (Number(m.fontSize ?? tb.fontSize) || 100) / 100));
+        const styleVars = `--tb-x:${d.x}%;--tb-y:${d.y}%;--tb-w:${d.w}%;--tb-h:${d.h}%;--tb-mx:${m.x}%;--tb-my:${m.y}%;--tb-mw:${m.w}%;--tb-mh:${m.h}%;--tb-halign:${dHAlign};--tb-mhalign:${mHAlign};--phrase-scale:${dScale};--phrase-mscale:${mScale};--tb-color:${color};`;
+        phraseHtml = `
+          <div class="hero-custom-textbox v-${dVAlign} mv-${mVAlign}" style="${styleVars}">
+            <h1 class="hero-custom-phrase font-${font}">${s.phrase}</h1>
+          </div>`;
+      } else if (s.phrase) {
+        phraseHtml = `
+          <div class="container hero-slide-content">
+            <h1 class="hero-carousel-phrase">${s.phrase}</h1>
+          </div>`;
+      }
+
       return `
     <div class="hero-slide hero-phrase-pos--${pos} ${s.media_type === 'video' ? 'hero-slide--video' : ''} ${idx === 0 ? 'active' : ''}" data-slide="${idx}">
       ${mediaHtml}
-      <div class="hero-slide-overlay"></div>
-      <div class="container hero-slide-content">
-        ${s.phrase ? `<h1 class="hero-carousel-phrase">${s.phrase}</h1>` : ''}
-      </div>
+      ${tb ? '' : '<div class="hero-slide-overlay"></div>'}
+      ${phraseHtml}
     </div>`;
     })
     .join('');

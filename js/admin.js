@@ -464,7 +464,8 @@ function renderCarousel() {
     left: 'Frase: Esquerda',
     right: 'Frase: Direita',
     bottom: 'Frase: Em Baixo',
-    top: 'Frase: Em Cima'
+    top: 'Frase: Em Cima',
+    custom: 'Frase: Caixa Livre'
   };
   el.innerHTML = adminData.carousel
     .map(
@@ -819,6 +820,13 @@ function renderSettings() {
 // UNIFIED MEDIA STUDIO (Import & Framing)
 // ==========================================
 const DEFAULT_FRAME = () => ({ offsetX: 0, offsetY: 0, zoom: 1, rotate: 0, fillMode: 'dark' });
+const DEFAULT_TEXT_BOX = () => ({
+  desktop: { x: 5, y: 66, w: 90, h: 24, fontSize: 100, hAlign: 'left', vAlign: 'bottom' },
+  mobile: { x: 6, y: 62, w: 88, h: 26, fontSize: 100, hAlign: 'left', vAlign: 'bottom' },
+  mobileCustomized: false,
+  fontFamily: 'editorial',
+  textColor: '#f4f3f0'
+});
 
 const msState = {
   open: false,
@@ -834,14 +842,69 @@ const msState = {
   mobileCustomized: false,
   desktop: DEFAULT_FRAME(),
   mobile: DEFAULT_FRAME(),
+  textBox: DEFAULT_TEXT_BOX(),
   img: null,
   imgCorsOk: true,
   dragging: false,
   dragStartX: 0,
   dragStartY: 0,
   dragOriginOffX: 0,
-  dragOriginOffY: 0
+  dragOriginOffY: 0,
+  tbDrag: null
 };
+
+function getActiveTextBox(device = msState.device) {
+  return device === 'mobile' ? msState.textBox.mobile : msState.textBox.desktop;
+}
+
+function syncMobileTextBoxFromDesktop() {
+  if (msState.textBox.mobileCustomized) return;
+  const d = msState.textBox.desktop;
+  msState.textBox.mobile = {
+    x: Math.max(2, Math.min(96 - Math.min(88, Math.max(40, d.w)), d.x)),
+    y: d.y,
+    w: Math.min(92, Math.max(48, d.w)),
+    h: Math.min(60, Math.max(18, d.h)),
+    fontSize: d.fontSize ?? 100,
+    hAlign: d.hAlign || 'left',
+    vAlign: d.vAlign || 'bottom'
+  };
+}
+
+function applyTextBoxPreset(pos) {
+  msState.phrasePosition = pos;
+  const presets = {
+    left:   { desktop: { x: 5, y: 20, w: 46, h: 58 }, mobile: { x: 6, y: 28, w: 88, h: 44 }, hAlign: 'left',  vAlign: 'center' },
+    right:  { desktop: { x: 49, y: 20, w: 46, h: 58 }, mobile: { x: 6, y: 28, w: 88, h: 44 }, hAlign: 'right', vAlign: 'center' },
+    top:    { desktop: { x: 5, y: 7,  w: 90, h: 24 }, mobile: { x: 6, y: 8,  w: 88, h: 24 }, hAlign: 'left',  vAlign: 'top' },
+    bottom: { desktop: { x: 5, y: 66, w: 90, h: 24 }, mobile: { x: 6, y: 62, w: 88, h: 26 }, hAlign: 'left',  vAlign: 'bottom' }
+  };
+  const p = presets[pos] || presets.bottom;
+  if (msState.device === 'mobile') {
+    msState.textBox.mobile = {
+      ...msState.textBox.mobile,
+      ...p.mobile,
+      hAlign: p.hAlign,
+      vAlign: p.vAlign
+    };
+    msState.textBox.mobileCustomized = true;
+  } else {
+    msState.textBox.desktop = {
+      ...msState.textBox.desktop,
+      ...p.desktop,
+      hAlign: p.hAlign,
+      vAlign: p.vAlign
+    };
+    if (!msState.textBox.mobileCustomized) {
+      msState.textBox.mobile = {
+        ...msState.textBox.mobile,
+        ...p.mobile,
+        hAlign: p.hAlign,
+        vAlign: p.vAlign
+      };
+    }
+  }
+}
 
 function getMsProfile(device = msState.device) {
   return device === 'mobile' ? msState.mobile : msState.desktop;
@@ -970,16 +1033,145 @@ function setupMediaStudio() {
     });
   });
 
-  // Phrase position buttons (sync both image & video grids)
-  document.querySelectorAll('#ms-phrase-pos-grid [data-pos], #ms-video-pos-grid [data-pos]').forEach((btn) => {
+  // Phrase position presets
+  document.querySelectorAll('#ms-phrase-pos-grid [data-pos]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      msState.phrasePosition = btn.dataset.pos;
+      applyTextBoxPreset(btn.dataset.pos);
       updateMsControlsUI();
-      renderMsCanvas();
+      renderMsTextOverlay();
     });
   });
 
-  document.getElementById('ms-carousel-phrase').addEventListener('input', () => renderMsCanvas());
+  // Horizontal alignment
+  document.querySelectorAll('#ms-halign-row [data-halign]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      getActiveTextBox().hAlign = btn.dataset.halign;
+      if (msState.device === 'mobile') msState.textBox.mobileCustomized = true;
+      else syncMobileTextBoxFromDesktop();
+      updateMsControlsUI();
+      renderMsTextOverlay();
+    });
+  });
+
+  // Vertical alignment
+  document.querySelectorAll('#ms-valign-row [data-valign]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      getActiveTextBox().vAlign = btn.dataset.valign;
+      if (msState.device === 'mobile') msState.textBox.mobileCustomized = true;
+      else syncMobileTextBoxFromDesktop();
+      updateMsControlsUI();
+      renderMsTextOverlay();
+    });
+  });
+
+  // Font family & size
+  document.getElementById('ms-font-family').addEventListener('change', (e) => {
+    msState.textBox.fontFamily = e.target.value;
+    renderMsTextOverlay();
+  });
+
+  document.getElementById('ms-font-size-range').addEventListener('input', (e) => {
+    const val = Number(e.target.value) || 100;
+    getActiveTextBox().fontSize = val;
+    if (msState.device === 'mobile') msState.textBox.mobileCustomized = true;
+    else syncMobileTextBoxFromDesktop();
+    document.getElementById('ms-font-size-val').textContent = `${val}%`;
+    renderMsTextOverlay();
+  });
+
+  // Text color swatches + native picker
+  document.querySelectorAll('#ms-color-swatches .ms-color-swatch').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      msState.textBox.textColor = btn.dataset.color;
+      updateMsControlsUI();
+      renderMsTextOverlay();
+    });
+  });
+
+  document.getElementById('ms-text-color').addEventListener('input', (e) => {
+    msState.textBox.textColor = e.target.value;
+    updateMsControlsUI();
+    renderMsTextOverlay();
+  });
+
+  document.getElementById('ms-carousel-phrase').addEventListener('input', () => renderMsTextOverlay());
+
+  // WYSIWYG Text Box Drag & Resize
+  const textBoxEl = document.getElementById('ms-text-box');
+  if (textBoxEl) {
+    textBoxEl.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      const frameEl = textBoxEl.closest('.ms-wysiwyg-frame');
+      if (!frameEl) return;
+      const rect = frameEl.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const handleEl = e.target.closest('.ms-tb-handle');
+      const tb = getActiveTextBox();
+      msState.tbDrag = {
+        mode: handleEl ? handleEl.dataset.handle : 'move',
+        startX: e.clientX,
+        startY: e.clientY,
+        rectW: rect.width,
+        rectH: rect.height,
+        orig: { ...tb }
+      };
+      textBoxEl.setPointerCapture(e.pointerId);
+    });
+
+    textBoxEl.addEventListener('pointermove', (e) => {
+      if (!msState.tbDrag) return;
+      e.stopPropagation();
+      const d = msState.tbDrag;
+      const dxPct = ((e.clientX - d.startX) / d.rectW) * 100;
+      const dyPct = ((e.clientY - d.startY) / d.rectH) * 100;
+      const tb = getActiveTextBox();
+      const minW = 18;
+      const minH = 10;
+      const safeX = 3;
+      const safeY = 4;
+      const maxRight = 100 - safeX;
+      const maxBottom = 100 - safeY;
+
+      if (d.mode === 'move') {
+        tb.x = Math.max(safeX, Math.min(maxRight - tb.w, Number((d.orig.x + dxPct).toFixed(1))));
+        tb.y = Math.max(safeY, Math.min(maxBottom - tb.h, Number((d.orig.y + dyPct).toFixed(1))));
+      } else {
+        let { x, y, w, h } = d.orig;
+        if (d.mode.includes('e')) {
+          w = Math.max(minW, Math.min(maxRight - x, w + dxPct));
+        }
+        if (d.mode.includes('s')) {
+          h = Math.max(minH, Math.min(maxBottom - y, h + dyPct));
+        }
+        if (d.mode.includes('w')) {
+          const maxLeft = x + w - minW;
+          const nextX = Math.max(safeX, Math.min(maxLeft, x + dxPct));
+          w = w + (x - nextX);
+          x = nextX;
+        }
+        if (d.mode.includes('n')) {
+          const maxTop = y + h - minH;
+          const nextY = Math.max(safeY, Math.min(maxTop, y + dyPct));
+          h = h + (y - nextY);
+          y = nextY;
+        }
+        tb.x = Number(x.toFixed(1));
+        tb.y = Number(y.toFixed(1));
+        tb.w = Number(w.toFixed(1));
+        tb.h = Number(h.toFixed(1));
+      }
+
+      msState.phrasePosition = 'custom';
+      if (msState.device === 'mobile') msState.textBox.mobileCustomized = true;
+      else syncMobileTextBoxFromDesktop();
+      updateMsControlsUI();
+      renderMsTextOverlay();
+    });
+
+    const endTbDrag = () => { msState.tbDrag = null; };
+    textBoxEl.addEventListener('pointerup', endTbDrag);
+    textBoxEl.addEventListener('pointercancel', endTbDrag);
+  }
 
   // Canvas pan + wheel zoom
   const stage = document.getElementById('ms-canvas-stage');
@@ -1078,6 +1270,21 @@ window.openMediaStudio = function ({ destination = 'carousel', item = null } = {
     msState.mobileCustomized = Boolean(crop.mobileCustomized);
     msState.mobile = crop.mobile ? { ...DEFAULT_FRAME(), ...crop.mobile } : DEFAULT_FRAME();
     if (!msState.mobileCustomized) syncMobileFromDesktop();
+    if (crop.textBox) {
+      const defTb = DEFAULT_TEXT_BOX();
+      const legH = crop.textBox.hAlign || 'left';
+      const legV = crop.textBox.vAlign || 'bottom';
+      const legSize = crop.textBox.fontSize ?? 100;
+      msState.textBox = {
+        ...defTb,
+        ...crop.textBox,
+        desktop: { ...defTb.desktop, hAlign: legH, vAlign: legV, fontSize: legSize, ...(crop.textBox.desktop || {}) },
+        mobile: { ...defTb.mobile, hAlign: legH, vAlign: legV, fontSize: legSize, ...(crop.textBox.mobile || {}) }
+      };
+    } else {
+      msState.textBox = DEFAULT_TEXT_BOX();
+      applyTextBoxPreset(msState.phrasePosition);
+    }
 
     document.getElementById('ms-url-input').value = msState.originalUrl;
     document.getElementById('ms-carousel-phrase').value = item.phrase || '';
@@ -1110,6 +1317,7 @@ window.openMediaStudio = function ({ destination = 'carousel', item = null } = {
     msState.mobileCustomized = false;
     msState.desktop = DEFAULT_FRAME();
     msState.mobile = DEFAULT_FRAME();
+    msState.textBox = DEFAULT_TEXT_BOX();
 
     document.getElementById('ms-url-input').value = '';
     document.getElementById('ms-carousel-phrase').value = '';
@@ -1167,9 +1375,32 @@ function updateMsControlsUI() {
   document.querySelectorAll('#ms-fill-mode-row [data-fill]').forEach((b) => {
     b.classList.toggle('active', b.dataset.fill === p.fillMode);
   });
-  document.querySelectorAll('#ms-phrase-pos-grid [data-pos], #ms-video-pos-grid [data-pos]').forEach((b) => {
+  document.querySelectorAll('#ms-phrase-pos-grid [data-pos]').forEach((b) => {
     b.classList.toggle('active', b.dataset.pos === msState.phrasePosition);
   });
+  const activeTb = getActiveTextBox();
+  document.querySelectorAll('#ms-halign-row [data-halign]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.halign === (activeTb.hAlign || 'left'));
+  });
+  document.querySelectorAll('#ms-valign-row [data-valign]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.valign === (activeTb.vAlign || 'bottom'));
+  });
+  const fontSel = document.getElementById('ms-font-family');
+  if (fontSel) fontSel.value = msState.textBox.fontFamily || 'editorial';
+  const activeSize = activeTb.fontSize ?? 100;
+  const fontRange = document.getElementById('ms-font-size-range');
+  if (fontRange) fontRange.value = activeSize;
+  const fontVal = document.getElementById('ms-font-size-val');
+  if (fontVal) fontVal.textContent = `${activeSize}%`;
+
+  const color = (msState.textBox.textColor || '#f4f3f0').toLowerCase();
+  const colorPicker = document.getElementById('ms-text-color');
+  if (colorPicker && /^#[0-9a-f]{6}$/i.test(color)) colorPicker.value = color;
+  document.querySelectorAll('#ms-color-swatches .ms-color-swatch').forEach((b) => {
+    b.classList.toggle('active', b.dataset.color.toLowerCase() === color);
+  });
+
+  renderMsTextOverlay();
 }
 
 function loadMsMediaSource(url, mediaType) {
@@ -1326,6 +1557,45 @@ function drawFramedImageToCanvas(ctx, w, h, img, profile, showOverlay = false) {
   ctx.restore();
 }
 
+function renderMsTextOverlay() {
+  const overlay = document.getElementById('ms-text-overlay');
+  const boxEl = document.getElementById('ms-text-box');
+  const prevEl = document.getElementById('ms-text-preview');
+  const imgFrame = document.getElementById('ms-image-wysiwyg-frame');
+  const vidFrame = document.getElementById('ms-video-wysiwyg-frame');
+  if (!overlay || !boxEl || !prevEl) return;
+
+  const isMobile = msState.device === 'mobile';
+  [imgFrame, vidFrame].forEach((f) => {
+    if (!f) return;
+    f.classList.toggle('ratio-desktop', !isMobile);
+    f.classList.toggle('ratio-mobile', isMobile);
+  });
+
+  const targetFrame = msState.mediaType === 'video' ? vidFrame : imgFrame;
+  if (targetFrame && overlay.parentElement !== targetFrame) {
+    targetFrame.appendChild(overlay);
+  }
+
+  const tb = getActiveTextBox();
+  boxEl.style.left = `${tb.x}%`;
+  boxEl.style.top = `${tb.y}%`;
+  boxEl.style.width = `${tb.w}%`;
+  boxEl.style.height = `${tb.h}%`;
+  boxEl.style.textAlign = tb.hAlign || 'left';
+  boxEl.classList.remove('v-top', 'v-center', 'v-bottom');
+  boxEl.classList.add(`v-${tb.vAlign || 'center'}`);
+
+  const scale = (Number(tb.fontSize) || 100) / 100;
+  prevEl.style.setProperty('--phrase-scale', String(scale));
+  prevEl.style.setProperty('--tb-color', msState.textBox.textColor || '#f4f3f0');
+  prevEl.className = `hero-custom-phrase font-${msState.textBox.fontFamily || 'editorial'}`;
+  const phraseInput = document.getElementById('ms-carousel-phrase');
+  const txt = phraseInput ? phraseInput.value.trim() : '';
+  prevEl.textContent = txt || 'A sua frase aqui';
+  prevEl.style.opacity = txt ? '1' : '0.55';
+}
+
 function renderMsCanvas() {
   const canvas = document.getElementById('ms-canvas');
   if (!canvas) return;
@@ -1335,7 +1605,8 @@ function renderMsCanvas() {
     canvas.height = dims.prevH;
   }
   const ctx = canvas.getContext('2d');
-  drawFramedImageToCanvas(ctx, dims.prevW, dims.prevH, msState.img, getMsProfile(), true);
+  drawFramedImageToCanvas(ctx, dims.prevW, dims.prevH, msState.img, getMsProfile(), false);
+  renderMsTextOverlay();
 }
 
 function applyQuickFit(mode) {
@@ -1460,7 +1731,8 @@ async function saveMediaStudio() {
       crop_data: {
         desktop: msState.desktop,
         mobile: msState.mobile,
-        mobileCustomized: msState.mobileCustomized
+        mobileCustomized: msState.mobileCustomized,
+        textBox: msState.textBox
       },
       active: document.getElementById('ms-carousel-active').checked
     };
