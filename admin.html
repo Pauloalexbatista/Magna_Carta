@@ -599,10 +599,13 @@
 
             <div class="ms-ctrl-group">
               <div class="ms-ctrl-label">
-                <span>Tamanho da Letra</span>
+                <span>Tamanho &amp; Peso</span>
                 <strong id="ms-font-size-val">100%</strong>
               </div>
-              <input type="range" id="ms-font-size-range" min="60" max="160" step="5" value="100">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <input type="range" id="ms-font-size-range" min="60" max="160" step="5" value="100" style="flex: 1;">
+                <button type="button" id="ms-font-bold-btn" class="admin-btn-sm" title="Negrito (Bold)" style="font-weight: 700; min-width: 32px;">B</button>
+              </div>
             </div>
 
             <div class="ms-ctrl-group">

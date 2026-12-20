@@ -1561,9 +1561,8 @@ textarea.form-control {
   flex-direction: column;
   padding: 1.8cqw 2.2cqw;
   pointer-events: none;
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  opacity: 1;
+  transform: none;
 }
 
 @media (max-aspect-ratio: 1/1), (max-width: 768px) {
@@ -1581,8 +1580,7 @@ textarea.form-control {
 
 .hero-slide.active .hero-custom-textbox {
   opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.15s;
+  transform: none;
 }
 
 .hero-custom-textbox::before {
@@ -1631,6 +1629,7 @@ textarea.form-control {
 .hero-custom-phrase.font-inter { font-family: 'Inter', -apple-system, sans-serif; font-weight: 300; letter-spacing: -0.02em; }
 .hero-custom-phrase.font-montserrat { font-family: 'Montserrat', sans-serif; font-weight: 300; letter-spacing: 0.04em; }
 .hero-custom-phrase.font-bebas { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.06em; line-height: 1.02; }
+.hero-custom-phrase.is-bold { font-weight: 700 !important; }
 
 /* Keep hero overlay controls high-contrast in both Dark and Light themes */
 .hero-slide-content .hero-meta-badge {

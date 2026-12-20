@@ -825,7 +825,8 @@ const DEFAULT_TEXT_BOX = () => ({
   mobile: { x: 6, y: 62, w: 88, h: 26, fontSize: 100, hAlign: 'left', vAlign: 'bottom' },
   mobileCustomized: false,
   fontFamily: 'editorial',
-  textColor: '#f4f3f0'
+  textColor: '#f4f3f0',
+  bold: false
 });
 
 const msState = {
@@ -1076,6 +1077,12 @@ function setupMediaStudio() {
     if (msState.device === 'mobile') msState.textBox.mobileCustomized = true;
     else syncMobileTextBoxFromDesktop();
     document.getElementById('ms-font-size-val').textContent = `${val}%`;
+    renderMsTextOverlay();
+  });
+
+  document.getElementById('ms-font-bold-btn').addEventListener('click', () => {
+    msState.textBox.bold = !msState.textBox.bold;
+    updateMsControlsUI();
     renderMsTextOverlay();
   });
 
@@ -1393,6 +1400,9 @@ function updateMsControlsUI() {
   const fontVal = document.getElementById('ms-font-size-val');
   if (fontVal) fontVal.textContent = `${activeSize}%`;
 
+  const boldBtn = document.getElementById('ms-font-bold-btn');
+  if (boldBtn) boldBtn.classList.toggle('active', !!msState.textBox.bold);
+
   const color = (msState.textBox.textColor || '#f4f3f0').toLowerCase();
   const colorPicker = document.getElementById('ms-text-color');
   if (colorPicker && /^#[0-9a-f]{6}$/i.test(color)) colorPicker.value = color;
@@ -1589,7 +1599,7 @@ function renderMsTextOverlay() {
   const scale = (Number(tb.fontSize) || 100) / 100;
   prevEl.style.setProperty('--phrase-scale', String(scale));
   prevEl.style.setProperty('--tb-color', msState.textBox.textColor || '#f4f3f0');
-  prevEl.className = `hero-custom-phrase font-${msState.textBox.fontFamily || 'editorial'}`;
+  prevEl.className = `hero-custom-phrase font-${msState.textBox.fontFamily || 'editorial'}${msState.textBox.bold ? ' is-bold' : ''}`;
   const phraseInput = document.getElementById('ms-carousel-phrase');
   const txt = phraseInput ? phraseInput.value.trim() : '';
   prevEl.textContent = txt || 'A sua frase aqui';

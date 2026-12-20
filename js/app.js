@@ -214,7 +214,7 @@ function renderHeroCarousel() {
         const styleVars = `--tb-x:${d.x}%;--tb-y:${d.y}%;--tb-w:${d.w}%;--tb-h:${d.h}%;--tb-mx:${m.x}%;--tb-my:${m.y}%;--tb-mw:${m.w}%;--tb-mh:${m.h}%;--tb-halign:${dHAlign};--tb-mhalign:${mHAlign};--phrase-scale:${dScale};--phrase-mscale:${mScale};--tb-color:${color};`;
         phraseHtml = `
           <div class="hero-custom-textbox v-${dVAlign} mv-${mVAlign}" style="${styleVars}">
-            <h1 class="hero-custom-phrase font-${font}">${s.phrase}</h1>
+            <h1 class="hero-custom-phrase font-${font}${tb.bold ? ' is-bold' : ''}">${s.phrase}</h1>
           </div>`;
       } else if (s.phrase) {
         phraseHtml = `
