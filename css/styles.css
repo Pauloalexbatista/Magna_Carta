@@ -1365,18 +1365,18 @@ textarea.form-control {
 /* ========================================== */
 .hero-carousel-section {
   position: relative;
-  min-height: 92svh;
+  min-height: 100svh;
   display: flex;
   align-items: flex-end;
   overflow: hidden;
   background: #050506;
-  padding-top: 84px;
+  padding-top: 80px;
 }
 
 .hero-carousel-track {
   position: relative;
   width: 100%;
-  min-height: calc(92svh - 84px);
+  min-height: calc(100svh - 80px);
 }
 
 .hero-slide {
@@ -1423,12 +1423,31 @@ textarea.form-control {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   z-index: 1;
 }
 
+.hero-slide-backdrop {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(28px) brightness(0.36) saturate(1.15);
+  transform: scale(1.12);
+  z-index: 1;
+  pointer-events: none;
+}
+
 @media (min-width: 769px) and (min-aspect-ratio: 1/1) {
-  .hero-slide-media {
+  .hero-slide.hero-slide--portrait-video > .hero-slide-backdrop {
+    display: block;
+  }
+
+  .hero-slide.hero-slide--portrait-video > video.hero-slide-media {
     object-fit: contain;
+    z-index: 2;
   }
 }
 
@@ -1913,11 +1932,11 @@ textarea.form-control {
 
 @media (max-width: 640px) {
   .hero-carousel-section {
-    min-height: 84svh;
+    min-height: 100svh;
   }
 
   .hero-carousel-track {
-    min-height: calc(84svh - 84px);
+    min-height: calc(100svh - 80px);
   }
 
   .hero-slide-content {

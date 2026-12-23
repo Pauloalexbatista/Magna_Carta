@@ -1231,10 +1231,11 @@ function setupMediaStudio() {
     if (!w || !h) return;
     const ratio = w / h;
     const is169 = Math.abs(ratio - 16 / 9) <= 0.15;
+    vidEl.classList.toggle('is-portrait-video', ratio < 1.25);
     statusEl.className = `ms-video-status ${is169 ? 'ok' : 'warn'}`;
     statusEl.textContent = is169
       ? `✓ Formato 16:9 (${w}×${h}) — Ideal para o Carrossel`
-      : `⚠ Formato ${w}×${h} (não é 16:9) — em computador pode cortar; recomenda-se exportar em 16:9.`;
+      : `⚠ Formato ${w}×${h} — em computador terá fundo desfocado para evitar cortes; recomenda-se 16:9 para ecrã inteiro.`;
   });
 
   document.getElementById('ms-save-btn').addEventListener('click', saveMediaStudio);
@@ -1437,6 +1438,7 @@ function loadMsMediaSource(url, mediaType) {
     if (vidEl) {
       document.getElementById('ms-video-status').className = 'ms-video-status';
       document.getElementById('ms-video-status').textContent = 'A ler dimensões do vídeo...';
+      vidEl.classList.remove('is-portrait-video');
       vidEl.src = url;
     }
     return;

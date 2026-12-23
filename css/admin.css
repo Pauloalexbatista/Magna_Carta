@@ -762,7 +762,7 @@
   object-fit: cover;
 }
 
-.ms-video-preview-wrap .ms-wysiwyg-frame.ratio-desktop video {
+.ms-video-preview-wrap .ms-wysiwyg-frame.ratio-desktop video.is-portrait-video {
   object-fit: contain;
 }
 
